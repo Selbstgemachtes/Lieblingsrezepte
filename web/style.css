@@ -111,6 +111,8 @@ button:disabled { opacity: .4; cursor: default; }
 .schritte li::before { content: counter(s) "."; font-size: 1.2rem; line-height: 1.3; }
 .tipps { margin-top: 1.5rem; }
 .tipps h2 { font-size: 1.2rem; margin-bottom: .25rem; }
+.rueckmeldung { margin-top: 1.5rem; }
+.rueckmeldung a { display: inline-block; padding: .6rem 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1.5rem; }
 .tags a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .leiste {

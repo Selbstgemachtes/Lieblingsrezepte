@@ -9,6 +9,7 @@ import sys
 import unicodedata
 from pathlib import Path
 from string import Template
+from urllib.parse import quote
 
 import yaml
 
@@ -329,6 +330,7 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
         schritte="".join(f"<li><p>{inline(text)}</p></li>" for _, text in recipe["Zubereitung"]),
         tipps=f'<section class="tipps"><h2>Tipps</h2>{tips}</section>' if tips else "",
         reste=leftovers_html(leftovers),
+        rueckmeldung=html.escape(f"{site['rueckmeldung']}?rezept={quote(recipe['titel'])}"),
         tags=tags,
     )
 

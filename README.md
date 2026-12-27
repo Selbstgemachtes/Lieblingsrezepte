@@ -1,0 +1,59 @@
+# Lieblingsrezepte
+
+Rezeptsammlung als Webseite fürs Handy. Jede Datei in `rezepte/` ist ein Rezept.
+Bei jedem Push auf `main` baut GitHub Actions die Seite neu und veröffentlicht sie.
+
+## Neues Rezept
+
+Datei `rezepte/mein-rezept.md` anlegen (Dateiname ohne Umlaute und Leerzeichen):
+
+```markdown
+---
+titel: Mein Rezept
+kategorie: Backen          # eine der Kategorien aus seite.yml
+zeit: 45                   # Minuten
+portionen: 40
+einheit: Stück             # optional, sonst "Portionen"
+wartezeit: 1 Std. kühlen   # optional
+tags: [vegan, Grillen]     # optional, nur Tags aus seite.yml
+bild: mein-rezept.jpg      # optional, liegt in rezepte/bilder/
+gekocht: true              # erst eintragen, wenn das Rezept nachgekocht ist
+---
+Ein Satz zum Rezept.
+
+## Zutaten
+### Teig
+- 300 g Mehl
+- 1/2 TL Salz
+
+## Zubereitung
+1. Erster Schritt.
+2. Zweiter Schritt.
+
+## Tipps
+- Optional.
+```
+
+- Mengen am Zeilenanfang der Zutaten werden umgerechnet, Mengen in der Zubereitung nicht.
+  Dort also besser "das Mehl" statt "300 g Mehl" schreiben.
+- Ohne `gekocht: true` ist ein Rezept auf der Seite als "Neu" markiert. Die Zeile kommt dazu, sobald jemand
+  es nachgekocht hat und Fehler korrigiert sind.
+- Die Einkaufsliste zählt Zutaten mit gleichem Namen zusammen. Mehrzahl ("Zwiebel", "Zwiebeln") und andere
+  Schreibweisen stehen in `seite.yml` unter `einkaufsliste`. Fehlt eine Mehrzahl, meldet das der Build.
+- Die Seite ist öffentlich: Texte und Fotos aus Büchern oder von anderen Seiten nicht übernehmen,
+  Zubereitung in eigenen Worten schreiben. Handyfotos vorher ohne Standortdaten exportieren und verkleinern.
+
+Mit Claude geht es einfacher: das Repository in Claude Code öffnen und einen Link oder ein Foto schicken.
+Den Ablauf dafür beschreibt `CLAUDE.md`.
+
+## Lokal ansehen
+
+```bash
+pip install pyyaml
+python3 build.py
+python3 -m http.server -d _site
+```
+
+## Veröffentlichen
+
+Einmalig im Repository unter Settings → Pages als Source "GitHub Actions" wählen.

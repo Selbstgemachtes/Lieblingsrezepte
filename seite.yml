@@ -1,0 +1,59 @@
+titel: Lieblingsrezepte
+untertitel: Was bei uns immer wieder auf den Tisch kommt
+
+# Reihenfolge = Reihenfolge der Reiter auf der Startseite.
+# Farben dunkel genug wählen: darauf steht weiße Schrift.
+kategorien:
+  Frühstück: "#966200"
+  Suppen: "#b8450f"
+  Salate: "#3f7528"
+  Fingerfood: "#2f5fa8"
+  Hauptgerichte: "#0f6b78"
+  Backen: "#a8325e"
+  Desserts: "#6d4a9c"
+
+# Nur diese Tags sind erlaubt. "vegetarisch" kommt bei veganen Rezepten von selbst dazu,
+# "schnell" bei höchstens 30 Minuten ohne Wartezeit, "neu" bis im Rezept "gekocht: true" steht.
+tags: [vegan, vegetarisch, Grillen, Weihnachten]
+
+# Damit die Einkaufsliste gleiche Zutaten zusammenzählt.
+einkaufsliste:
+  # Zutaten, die man stückweise zählt: Einzahl und Mehrzahl.
+  mehrzahl:
+    Apfel: Äpfel
+    Biozitrone: Biozitronen
+    Blumenkohl: Blumenkohle
+    Ei: Eier
+    Eigelb: Eigelb
+    Eiweiß: Eiweiß
+    Entenbrustfilet: Entenbrustfilets
+    Frühlingszwiebel: Frühlingszwiebeln
+    Gemüsezwiebel: Gemüsezwiebeln
+    Kartoffel: Kartoffeln
+    Knoblauchzehe: Knoblauchzehen
+    Möhre: Möhren
+    Schalotte: Schalotten
+    Thai-Chili: Thai-Chilis
+    Weißkohl: Weißkohle
+    Zucchini: Zucchini
+    Zwiebel: Zwiebeln
+  # Andere Schreibweisen, die beim Einkaufen dasselbe sind.
+  gleich:
+    feines Salz: Salz
+    frisch gemahlener Pfeffer: Pfeffer
+    schwarzer Pfeffer: Pfeffer
+    frisch geriebener Ingwer: Ingwer
+    frische Petersilie: Petersilie
+    frische Thai-Chili: Thai-Chili
+    frischer Ingwer: Ingwer
+    Frischer Ingwer: Ingwer
+    glatte Petersilie: Petersilie
+    gehobelte Mandeln: Mandelblättchen
+    gelbe Zwiebel: Zwiebel
+    heißes Wasser: Wasser
+    kleine Möhren: Möhre
+    kleiner Apfel: Apfel
+    kleiner Weißkohl: Weißkohl
+    Knoblauch: Knoblauchzehe
+    längliche Schalotten: Schalotte
+    mittelgroße Kartoffeln: Kartoffel

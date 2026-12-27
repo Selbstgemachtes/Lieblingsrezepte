@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4a39" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12301f" media="(prefers-color-scheme: dark)">
+<title>Einkaufsliste – $seite</title>
+<link rel="stylesheet" href="style.css?v=$version">
+<script src="app.js?v=$version" defer></script>
+</head>
+<body class="rezept einkaufsliste">
+<nav><a href="index.html">‹ Alle Rezepte</a></nav>
+<main>
+  <header><h1>Einkaufsliste</h1></header>
+  <div id="leer" hidden>
+    <p>Noch nichts auf der Liste. So geht es:</p>
+    <ol class="schritte">
+      <li><p>Ein Rezept öffnen und die Portionen einstellen.</p></li>
+      <li><p>Auf „Auf die Einkaufsliste“ tippen, gern bei mehreren Rezepten.</p></li>
+      <li><p>Hier stehen dann alle Zutaten zusammengezählt zum Abhaken.</p></li>
+    </ol>
+    <a class="knopf" href="index.html">Rezepte ansehen</a>
+  </div>
+  <div id="inhalt" class="spalten" hidden>
+    <section>
+      <ul id="kaufen" class="zutaten"></ul>
+      <div id="vorrat-teil">
+        <h2>Vorrat prüfen</h2>
+        <ul id="vorrat" class="zutaten"></ul>
+      </div>
+    </section>
+    <section>
+      <h2>Rezepte</h2>
+      <ul id="rezepte"></ul>
+      <button type="button" id="leeren">Liste leeren</button>
+    </section>
+  </div>
+</main>
+<div id="teilen-leiste" class="leiste" hidden><button type="button" id="teilen">Liste teilen</button></div>
+<div id="meldung" class="meldung" role="status" hidden><span></span><button type="button" id="rueckgaengig">Rückgängig</button></div>
+<script type="application/json" id="daten">$daten</script>
+</body>
+</html>

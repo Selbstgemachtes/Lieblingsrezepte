@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4a39" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12301f" media="(prefers-color-scheme: dark)">
+<meta name="description" content="$beschreibung">
+<title>$titel – $seite</title>
+<link rel="stylesheet" href="../style.css?v=$version">
+<script src="../app.js?v=$version" defer></script>
+</head>
+<body class="rezept" style="--k:$farbe">
+<nav><a id="zurueck" href="../index.html">‹ Alle Rezepte</a><button type="button" id="anlassen" aria-pressed="false" hidden>Bildschirm anlassen</button></nav>
+<p class="register">$kategorie</p>
+<main>
+  <header>
+    <h1>$titel</h1>
+    <p>$intro</p>
+    <ul class="daten"><li>$zeit</li>$wartezeit</ul>
+    $hinweis
+  </header>
+  $bild
+  <div class="spalten">
+    <section>
+      <h2>Zutaten</h2>
+      <div class="menge" data-basis="$portionen" data-rezept="$slug">
+        <div class="zaehler">
+          <button type="button" data-schritt="-1" aria-label="Weniger">−</button>
+          <output><b id="portionen">$portionen</b> $einheit</output>
+          <button type="button" data-schritt="1" aria-label="Mehr">+</button>
+        </div>
+        <div class="faktoren" role="group" aria-label="Menge umrechnen">
+          <button type="button" data-faktor="0.5" aria-pressed="false">½×</button>
+          <button type="button" data-faktor="1" aria-pressed="true">1×</button>
+          <button type="button" data-faktor="2" aria-pressed="false">2×</button>
+          <button type="button" data-faktor="3" aria-pressed="false">3×</button>
+        </div>
+      </div>
+      <button type="button" id="einkaufen">Auf die Einkaufsliste</button>
+      <div id="zutaten">$zutaten</div>
+    </section>
+    <section>
+      <h2>Zubereitung</h2>
+      <ol class="schritte">$schritte</ol>
+      $tipps
+    </section>
+  </div>
+  <p class="tags">$tags</p>
+</main>
+<div class="leiste zwei"><a id="zur-liste" class="knopf leise" href="../einkaufsliste.html">Einkaufsliste</a><button type="button" id="kochen">Kochmodus starten</button></div>
+<dialog id="kochmodus" aria-label="Kochmodus">
+  <div class="kopfzeile">
+    <span id="stand" role="status"></span>
+    <button type="button" id="schliessen">Beenden</button>
+  </div>
+  <div id="schritt" tabindex="-1"></div>
+  <p id="wach" hidden>Der Bildschirm bleibt an.</p>
+  <div class="knoepfe">
+    <button type="button" id="vor">Zurück</button>
+    <button type="button" id="liste">Zutaten</button>
+    <button type="button" id="weiter">Weiter</button>
+  </div>
+</dialog>
+</body>
+</html>

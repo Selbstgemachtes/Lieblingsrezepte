@@ -26,12 +26,14 @@
   $bild
   <div class="spalten">
     <section>
-      <h2>Zutaten</h2>
       <div class="menge" data-basis="$portionen" data-rezept="$slug">
-        <div class="zaehler">
-          <button type="button" data-schritt="-1" aria-label="Weniger">−</button>
-          <output><b id="portionen">$portionen</b> <span id="einheit">$einheit</span></output>
-          <button type="button" data-schritt="1" aria-label="Mehr">+</button>
+        <div class="titelzeile">
+          <h2>Zutaten</h2>
+          <div class="zaehler">
+            <button type="button" data-schritt="-1" aria-label="Weniger">−</button>
+            <output><b id="portionen">$portionen</b> <span id="einheit">$einheit</span></output>
+            <button type="button" data-schritt="1" aria-label="Mehr">+</button>
+          </div>
         </div>
         $formen
       </div>

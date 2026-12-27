@@ -4,6 +4,7 @@
   color-scheme: light;
   --grund: #fff; --feld: #f3f3f0; --schrift: #1d1f1c; --leise: #5c625a; --linie: #e6e7e2; --fokus: #1c4fa0;
   --knopf: #1c6b48; /* buttons and ticks, on every page */
+  --blass: color-mix(in srgb, #1c6b48 13%, #fff); /* small buttons, with text in --marke */
   --marke: #1c6b48; /* the green part of the site's title */
   --k: #1c6b48; /* the category's colour, from seite.yml; this green where there is none */
 }
@@ -16,7 +17,7 @@
 @media screen {
   [data-modus="dunkel"] {
     color-scheme: dark;
-    --grund: #141614; --feld: #252825; --schrift: #eff1ec; --leise: #adb4aa; --linie: #30342f; --fokus: #a9c8ff; --marke: #7fc7a4;
+    --grund: #141614; --feld: #252825; --schrift: #eff1ec; --leise: #adb4aa; --linie: #30342f; --fokus: #a9c8ff; --marke: #7fc7a4; --blass: #22382e;
   }
   [data-modus="dunkel"], [data-modus="dunkel"] :is(.karte, .rezept, .reiter button) {
     --ton: color-mix(in srgb, var(--k) 9%, #222522);
@@ -128,18 +129,22 @@ button:disabled { opacity: .4; cursor: default; }
 .rezept .foto { display: block; width: 100%; height: min(60vw, 24rem); object-fit: cover; margin-top: 1rem; border-radius: 1.1rem; }
 .spalten { display: grid; gap: 2.5rem; margin-top: 1.5rem; }
 .spalten > * { min-width: 0; }
-.menge { display: grid; gap: .5rem; margin-bottom: .5rem; }
-.zaehler { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem; border-radius: .8rem; background: var(--feld); }
-.zaehler button { width: 3.25rem; padding: 0; background: none; font-size: 1.5rem; }
-.zaehler b { font-size: 1.25rem; }
+.menge { display: grid; gap: .75rem; margin-bottom: .75rem; }
+.titelzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.titelzeile h2 { margin: 0; }
+.spalten > section > h2 { display: flex; align-items: center; min-height: 2.75rem; margin-bottom: .5rem; }
+/* What changes something is green, so that it can't be taken for a row of the list. */
+.zaehler { display: flex; align-items: center; gap: .6rem; }
+.zaehler button { width: 2.75rem; padding: 0; border-radius: 50%; font-size: 1.5rem; }
+.zaehler button, #einkaufen, .menge .formen button[aria-pressed="true"] { background: var(--blass); color: var(--marke); }
+.zaehler b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .formen { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .25rem; }
 .formen button { padding: 0; background: none; color: var(--leise); }
-.formen button[aria-pressed="true"] { background: var(--ton); color: var(--tief); }
 #backzeit { color: var(--leise); }
-/* Every other row is tinted, a little wider than the text, so that the text stays aligned with the rest. */
-.zutaten li, .schritte li { margin-inline: -.75rem; padding-inline: .75rem; border-radius: .8rem; }
-.zutaten li:nth-child(odd), .schritte li:nth-child(odd) { background: var(--ton); }
-.menge ~ #zutaten { margin-top: .75rem; }
+/* Every other row is tinted. */
+.zutaten li, .schritte li { padding-inline: .75rem; border-radius: .6rem; }
+.zutaten li:nth-child(odd), .schritte li:nth-child(odd) { background: color-mix(in srgb, var(--ton) 75%, var(--grund)); }
+.menge ~ #zutaten { margin-top: 1rem; }
 #rezepte li { border-bottom: 1px solid var(--linie); }
 #rezepte li:last-child { border: 0; }
 .zutaten label { display: flex; gap: .75rem; padding: .6rem 0; cursor: pointer; }
@@ -175,7 +180,6 @@ button:disabled { opacity: .4; cursor: default; }
 
 /* Shopping list */
 #einkaufen { width: 100%; }
-#einkaufen[aria-pressed="true"] { background: var(--ton); color: var(--tief); }
 .einkaufsliste #leer { padding-top: 1.25rem; }
 #leer .schritte { margin: .5rem 0 1.5rem; }
 #leer .knopf { max-width: 20rem; }
@@ -206,7 +210,6 @@ button:disabled { opacity: .4; cursor: default; }
 #schritt > .seite { margin-block: auto; }
 #schritt .gross { font-size: clamp(1.6rem, 7vw, 2.6rem); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; hyphens: auto; overflow-wrap: break-word; }
 #schritt .zutaten { font-size: 1.2rem; }
-#schritt .zutaten li { margin-inline: 0; }
 .dazu { margin-top: 1.25rem; padding: .8rem 1.1rem; border-radius: 1.1rem; background: var(--ton); font-size: 1.2rem; }
 .dazu li { padding: .15rem 0; }
 .zeiten { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
@@ -235,4 +238,4 @@ button:disabled { opacity: .4; cursor: default; }
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #einkaufen, .menge, nav, .tags, .timer, .rueckmeldung { display: none; } }
+@media print { .leiste, #einkaufen, .zaehler, .formen, nav, .tags, .timer, .rueckmeldung { display: none; } }

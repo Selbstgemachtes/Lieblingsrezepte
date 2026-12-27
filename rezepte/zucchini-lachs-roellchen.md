@@ -4,6 +4,7 @@ kategorie: Fingerfood
 zeit: 30
 aufwand: mittel
 portionen: 6
+frage: War die Creme pfeffrig genug?
 ---
 Gebratene Zucchinischeiben mit einer Creme aus Frischkäse und Räucherlachs.
 

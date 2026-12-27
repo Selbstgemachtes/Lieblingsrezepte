@@ -5,6 +5,7 @@ zeit: 75
 aufwand: mittel
 portionen: 1
 einheit: Springform (Ø 26 cm)
+frage: War der Belag nach 25 Minuten fest?
 ---
 Herzhafter Mürbeteigkuchen mit Speck, Käse und Lauch in einem Guss aus Eiern und Sahne.
 

@@ -5,6 +5,7 @@ zeit: 45
 aufwand: einfach
 portionen: 4
 tags: [vegan]
+frage: War der Blumenkohl nach 15 Minuten weich?
 ---
 Blumenkohlsuppe mit Kartoffeln, Lauch, Kokosmilch und Curry.
 

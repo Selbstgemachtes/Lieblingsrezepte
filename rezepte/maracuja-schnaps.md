@@ -7,6 +7,7 @@ portionen: 4
 einheit: Liter
 wartezeit: 12 Std. abkühlen und kühlen
 tags: [vegetarisch]
+frage: Ist die Sahne glatt geblieben und nicht geronnen?
 ---
 Cremiger Likör aus Maracujasaft, Sahne und Korn.
 

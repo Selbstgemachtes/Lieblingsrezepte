@@ -7,6 +7,7 @@ portionen: 100
 einheit: Stück
 wartezeit: 1 Std. kühlen
 tags: [vegetarisch, Weihnachten]
+frage: Sind etwa 100 Plätzchen herausgekommen?
 ---
 Ausgestochene Plätzchen aus Mürbeteig mit viel Butter.
 

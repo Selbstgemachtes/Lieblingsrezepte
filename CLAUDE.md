@@ -75,6 +75,11 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
   and `neu` are added by the build.
 - Leave `gekocht` out of new recipes; the page then marks them as new. Set `gekocht: true` only when a person says
   they cooked the recipe and any corrections are in.
+- `frage` asks the first cook about the one point of a new recipe we are least sure of, such as a baking time or a yield:
+  one short, friendly yes/no question they can answer from what they saw or tasted, where "Ja" means the recipe is right:
+  "War der Kuchen nach 40 Minuten durchgebacken?". Never say in it what was guessed. Leave it out if nothing is in doubt.
+  One credible answer settles it: put in the correction if there is one, then delete the line. It goes at the latest with
+  `gekocht: true`; the build rejects both together.
 - Tag `vegan` or `vegetarisch` only if every ingredient is. Watch out for broth, gelatine and cheese made with
   animal rennet, such as Parmesan. If the owner agrees, name the vegetarian kind instead: `- 150 g Feta (vegetarisch)`.
   The switch "Vegetarisch" on the start page hides every recipe without one of these

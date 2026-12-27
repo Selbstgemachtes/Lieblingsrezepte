@@ -18,7 +18,8 @@ einheit: Stück             # optional, sonst "Portionen"
 wartezeit: 1 Std. kühlen   # optional
 tags: [vegan, Grillen]     # optional, nur Tags aus seite.yml
 bild: mein-rezept.jpg      # optional, liegt in rezepte/bilder/
-gekocht: true              # erst eintragen, wenn das Rezept nachgekocht ist
+frage: Ist der Teig aufgegangen?  # optional, was wir von der ersten Person wissen wollen, die es kocht
+gekocht: true              # erst eintragen, wenn das Rezept nachgekocht ist, dann ohne frage
 ---
 Ein Satz zum Rezept.
 
@@ -44,6 +45,8 @@ Ein Satz zum Rezept.
 - Bei `einheit: Springform (Ø 26 cm)` lässt sich auf der Seite eine andere Größe wählen.
 - Ohne `gekocht: true` ist ein Rezept auf der Seite als "Neu" markiert. Die Zeile kommt dazu, sobald jemand
   es nachgekocht hat und Fehler korrigiert sind.
+- `frage` ist eine kurze Ja/Nein-Frage zur unsichersten Stelle eines neuen Rezepts, bei der "Ja" heißt: passt so.
+  Sie steht bei "Schon nachgekocht?", am Ende des Kochmodus und im Formular. Ist sie beantwortet, wird die Zeile gelöscht.
 - `aufwand` bewertet die Handarbeit, nicht die Zeit im Ofen. **einfach:** wenige Handgriffe, eine Schüssel oder ein Topf.
   **mittel:** mehrere Teile, viel Schneiden oder Schritte, bei denen man aufpassen muss. **aufwendig:** viele Stücke
   einzeln formen, füllen oder überziehen, oder mehrere anspruchsvolle Schritte.

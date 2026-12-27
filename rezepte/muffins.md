@@ -6,6 +6,7 @@ aufwand: einfach
 portionen: 8
 einheit: Stück
 tags: [vegetarisch]
+frage: Sind die Muffins gut aufgegangen?
 ---
 Einfacher Rührteig mit viel Butter, der sich mit Obst oder Schokolade abwandeln lässt.
 

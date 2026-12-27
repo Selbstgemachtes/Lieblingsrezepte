@@ -4,6 +4,7 @@ kategorie: Fingerfood
 zeit: 45
 aufwand: einfach
 portionen: 6
+frage: Ließ sich die Masse gut formen?
 ---
 Kleine Frikadellen aus dem Ofen, als Fingerfood oder zum Mittagessen.
 

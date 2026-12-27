@@ -130,6 +130,11 @@ def parse(path, categories, allowed_tags):
         raise RecipeError("'quelle' wird nicht veröffentlicht, bitte die Zeile löschen")
     if not isinstance(recipe.get("gekocht", False), bool):
         raise RecipeError("'gekocht' muss true oder false sein")
+    if "frage" in recipe:
+        if recipe.get("gekocht"):
+            raise RecipeError("'frage' ist mit 'gekocht: true' beantwortet, bitte die Zeile löschen")
+        if not isinstance(recipe["frage"], str) or not recipe["frage"].endswith("?"):
+            raise RecipeError("'frage' muss eine Frage mit Fragezeichen sein")
     if not isinstance(recipe.get("tags") or [], list):
         raise RecipeError("'tags' muss eine Liste sein, z. B. [vegan, Grillen]")
     if recipe.get("bild") and not (ROOT / "rezepte/bilder" / recipe["bild"]).is_file():
@@ -408,7 +413,8 @@ def ingredients_html(recipe):
 
 
 def feedback_url(recipe, site):
-    return html.escape(f"{site['rueckmeldung']}?rezept={quote(recipe['titel'])}")
+    question = f"&frage={quote(recipe['frage'])}" if recipe.get("frage") else ""
+    return html.escape(f"{site['rueckmeldung']}?rezept={quote(recipe['titel'])}{question}")
 
 
 def feedback_html(recipe, site):
@@ -416,9 +422,14 @@ def feedback_html(recipe, site):
     url = feedback_url(recipe, site)
     if recipe.get("gekocht"):
         return f'<p class="rueckmeldung"><a class="knopf leise" href="{url}">Rückmeldung geben</a></p>'
+    text = "<p>Dieses Rezept ist noch neu. Hat es geklappt, oder sollen wir etwas ändern?</p>"
+    if recipe.get("frage"):
+        text = (
+            "<p>Dieses Rezept ist noch neu. Uns interessiert besonders:</p>"
+            f'<p class="frage">{html.escape(recipe["frage"])}</p>'
+        )
     return (
-        '<section class="rueckmeldung neu"><h2>Schon nachgekocht?</h2>'
-        "<p>Dieses Rezept ist noch neu. Hat es geklappt, oder sollen wir etwas ändern?</p>"
+        f'<section class="rueckmeldung neu"><h2>Schon nachgekocht?</h2>{text}'
         f'<a class="knopf" href="{url}">Rückmeldung geben</a></section>'
     )
 

@@ -6,6 +6,7 @@ aufwand: einfach
 portionen: 4
 wartezeit: 30 Min. kühlen
 tags: [vegetarisch]
+frage: Hat der Teig für 4 Portionen gereicht?
 ---
 Dünne, leicht süße Pfannkuchen, in Butterschmalz gebraten.
 

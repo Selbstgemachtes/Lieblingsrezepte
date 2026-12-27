@@ -7,6 +7,7 @@ portionen: 55
 einheit: Stück
 wartezeit: 1 Std. ruhen lassen
 tags: [vegetarisch, Weihnachten]
+frage: Hat die Schokolade für alle Lebkuchen gereicht?
 ---
 Weiche Nusslebkuchen ohne Mehl auf Oblaten, mit Schokolade überzogen.
 

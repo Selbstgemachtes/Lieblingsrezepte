@@ -149,6 +149,7 @@ button:disabled { opacity: .4; cursor: default; }
 .rueckmeldung .leise { background: var(--feld); color: var(--schrift); }
 .rueckmeldung.neu { padding: 1.1rem; border-radius: 1.1rem; background: var(--ton); }
 .rueckmeldung.neu h2 { margin-bottom: .25rem; color: var(--tief); font-size: 1.2rem; }
+.rueckmeldung.neu .frage { margin-top: .4rem; font-weight: 600; }
 .rueckmeldung.neu .knopf { margin-top: .9rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1rem; color: var(--leise); }
 .tags a { display: inline-flex; align-items: center; min-height: 2.75rem; }
@@ -203,6 +204,7 @@ button:disabled { opacity: .4; cursor: default; }
 .zeiten { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .seite h2 { font-size: clamp(1.6rem, 7vw, 2.6rem); }
 .seite h2 + p { font-size: 1.2rem; }
+.seite .frage { margin-top: .5rem; font-size: 1.4rem; font-weight: 600; }
 .seite .knopf { max-width: 22rem; margin-top: 1.25rem; }
 .seite .backzeit { margin-top: 1rem; color: var(--leise); }
 #wach { text-align: center; font-size: .9rem; color: var(--leise); }

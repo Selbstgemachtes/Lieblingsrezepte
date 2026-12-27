@@ -7,6 +7,7 @@ portionen: 70
 einheit: Stück
 wartezeit: 30 Min. kühlen
 tags: [vegetarisch, Weihnachten]
+frage: Hatten die Dreiecke eine gute Größe?
 ---
 Mürbeteig mit karamelligem Mandelbelag und feinen Schokofäden.
 

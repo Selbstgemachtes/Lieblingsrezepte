@@ -7,6 +7,7 @@ portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 1 Std. abkühlen
 tags: [vegetarisch]
+frage: War der Kuchen nach 40 Minuten durchgebacken?
 ---
 Kuchen aus dunklem Kakaoteig, Quarkcreme und hellem Biskuit.
 

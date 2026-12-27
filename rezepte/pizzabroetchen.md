@@ -6,6 +6,7 @@ aufwand: einfach
 portionen: 40
 einheit: Hälften
 wartezeit: 30 Min. kühlen
+frage: Waren 15 Minuten im Ofen genug?
 ---
 Überbackene Brötchenhälften mit einer Creme aus Schinken, Salami und Käse.
 

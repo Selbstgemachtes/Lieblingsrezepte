@@ -7,6 +7,7 @@ portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 2 Std. abkühlen
 tags: [vegetarisch]
+frage: Ist die Füllung fest geworden?
 ---
 Käsekuchen auf Mürbeteig mit einer Haube aus Baiser.
 

@@ -6,6 +6,7 @@ aufwand: aufwendig
 portionen: 10
 einheit: Stück
 tags: [vegan]
+frage: Hat die Füllung für 10 Dumplings gereicht?
 ---
 Knusprig gebratene Reispapiertaschen mit Tofu, Pilzen und Gemüse.
 

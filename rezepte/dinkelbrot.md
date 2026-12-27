@@ -6,6 +6,7 @@ aufwand: einfach
 portionen: 1
 einheit: Kastenform (30 cm)
 tags: [vegan]
+frage: Ist das Brot innen locker und durchgebacken?
 ---
 Einfaches Vollkornbrot mit Saaten, das ohne Gehzeit in den kalten Ofen kommt.
 

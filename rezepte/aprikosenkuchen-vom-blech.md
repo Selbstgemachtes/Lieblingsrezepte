@@ -6,6 +6,7 @@ aufwand: einfach
 portionen: 24
 einheit: Stück
 tags: [vegetarisch]
+frage: War der Kuchen nach 40 Minuten durchgebacken?
 ---
 Weicher Rührkuchen mit halbierten Aprikosen und einer leichten Zuckerkruste.
 

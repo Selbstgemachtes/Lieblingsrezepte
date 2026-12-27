@@ -6,6 +6,7 @@ aufwand: einfach
 portionen: 1
 einheit: Springform (Ø 26 cm)
 tags: [vegetarisch]
+frage: Waren die Äpfel nach 50 bis 60 Minuten weich?
 ---
 Rührkuchen mit halben Äpfeln, Aprikosenmarmelade und Nussrand.
 

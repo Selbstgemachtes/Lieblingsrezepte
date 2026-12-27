@@ -7,6 +7,7 @@ portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 3 Std. abkühlen
 tags: [vegetarisch]
+frage: Ist die Creme nach dem Abkühlen fest geworden?
 ---
 Rührteigboden mit einer Creme aus Schmand und Vanillepudding und Mandarinen.
 

@@ -7,6 +7,7 @@ portionen: 12
 einheit: Stück
 wartezeit: 2 Std. 40 Min. gehen lassen
 tags: [vegetarisch, Weihnachten]
+frage: War der Kranz nach 15 bis 20 Minuten durchgebacken?
 ---
 Hefekranz mit Äpfeln, Zimt und Punschgewürz unter einer Zuckerglasur.
 

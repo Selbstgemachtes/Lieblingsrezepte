@@ -407,10 +407,17 @@ def ingredients_html(recipe):
     return "\n".join(parts) + "</ul>"
 
 
+def feedback_url(recipe, site):
+    return html.escape(f"{site['rueckmeldung']}?rezept={quote(recipe['titel'])}")
+
+
 def card(recipe, colour, site):
     ingredients = [text for kind, text in recipe["Zutaten"] if kind == "item"]
     words = [recipe["titel"], recipe["kategorie"], recipe["intro"], *recipe["tags"], *ingredients]
-    badge = "" if recipe.get("gekocht") else '<em class="neu">Neu</em>'
+    badge = "" if recipe.get("gekocht") else (
+        f'<a class="neu" href="{feedback_url(recipe, site)}" '
+        f'aria-label="Neu: {html.escape(recipe["titel"])} nachgekocht? Sag uns, wie es war">Neu</a>'
+    )
     wait = f" + {recipe['wartezeit']}" if recipe.get("wartezeit") else ""
     note = (
         f"{duration(recipe['zeit'])}{wait} · {recipe['aufwand']} · "
@@ -423,7 +430,7 @@ def card(recipe, colour, site):
         f'data-suche="{html.escape(search_text(words))}"><a href="rezepte/{recipe["slug"]}.html">'
         f'<strong>{html.escape(recipe["titel"])}</strong>{picture(recipe, "")}<span class="text">'
         f'<span>{html.escape(note)}<span class="zutatenzahl" hidden> · {count}&nbsp;Zutaten</span></span>'
-        f"<span>{html.escape(main_ingredients(recipe))}</span>{badge}</span></a></li>"
+        f"<span>{html.escape(main_ingredients(recipe))}</span></span></a>{badge}</li>"
     )
 
 
@@ -492,7 +499,7 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
         schritte=recipe["schritte"],
         tipps=f'<section class="tipps"><h2>Tipps</h2>{tips}</section>' if tips else "",
         reste=leftovers_html(leftovers),
-        rueckmeldung=html.escape(f"{site['rueckmeldung']}?rezept={quote(recipe['titel'])}"),
+        rueckmeldung=feedback_url(recipe, site),
         tags=tags,
     )
 

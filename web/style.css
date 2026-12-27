@@ -35,7 +35,6 @@ button {
 button[aria-pressed="true"] { background: var(--k); border-color: var(--k); color: #fff; }
 button:disabled { opacity: .4; cursor: default; }
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
-.neu { display: inline-block; padding: 0 .5rem; border: 1px solid; border-radius: .2rem; font: 600 .85rem/1.5 var(--bedienung); }
 
 /* Start page: the box, its divider tabs and the cards */
 .kopf, .suche, .start main { padding-inline: max(1rem, calc((100vw - 68rem) / 2)); }
@@ -64,7 +63,8 @@ button:disabled { opacity: .4; cursor: default; }
   background: var(--karte); color: var(--schrift); font: 600 1rem var(--bedienung);
 }
 .karten { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding-bottom: 2rem; }
-.karte a {
+.karte { position: relative; }
+.karte > a:first-child {
   display: grid; grid-template-columns: 1fr auto; align-content: start; height: 100%; padding: .7rem 1rem .8rem;
   background: var(--karte); border: 1px solid var(--rand); border-radius: .25rem; text-decoration: none;
 }
@@ -76,7 +76,10 @@ button:disabled { opacity: .4; cursor: default; }
 .karte .text { grid-column: 1; min-width: 0; font-size: 1rem; line-height: 1.45; }
 .karte .text > span { display: block; }
 .karte .text > span + span { color: var(--leise); }
-.karte .neu { margin-top: .4rem; }
+/* In the corner, with a larger area to tap than it looks; the text leaves room for it. */
+.karte .neu { position: absolute; right: 0; bottom: 0; padding: .8rem 1rem .85rem; color: var(--leise); font: .85rem/1.45 var(--bedienung); }
+.karte:has(.neu) .text > span:last-child { padding-right: 2.75rem; }
+.karte:has(.neu):has(.foto) > a:first-child { padding-bottom: 2.5rem; }
 .leer { padding: 2rem 0; text-align: center; }
 .leer button { margin-top: 1rem; }
 

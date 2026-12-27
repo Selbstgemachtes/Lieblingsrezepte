@@ -643,13 +643,25 @@ function cookingMode(screenOn, timers, { kept, keep, keepAmounts }) {
   if (kept.kochmodus) open(); // reloaded while cooking
 }
 
+// Nobody sells egg yolks: yolks and whites of one recipe come from the same eggs.
+function wholeEggs(parts) {
+  const isPart = (part) => ["Eigelb", "Eiweiß"].includes(part.name) && part.menge !== null;
+  const separate = parts.filter(isPart);
+  if (!separate.length) return parts;
+  const sum = (name) => separate.filter((part) => part.name === name).reduce((total, part) => total + part.menge, 0);
+  return [...parts.filter((part) => !isPart(part)), {
+    ...separate[0], name: "Ei", mehrzahl: "Eier", text: "Eier", menge: Math.max(sum("Eigelb"), sum("Eiweiß")),
+    hinweis: "Eigelb und Eiweiß eingerechnet",
+    wunsch: separate.every((part) => part.wunsch),
+  }];
+}
+
 // Add up the ingredients of all recipes on the list.
 function addUp(list, { einheiten, rezepte }) {
   const items = new Map();
   for (const [slug, portions] of Object.entries(list.rezepte)) {
     const recipe = rezepte[slug];
-    for (const part of recipe.zutaten) {
-      if (list.vorhanden[slug]?.includes(part.zeile)) continue;
+    for (const part of wholeEggs(recipe.zutaten.filter((item) => !list.vorhanden[slug]?.includes(item.zeile)))) {
       if (!items.has(part.name)) items.set(part.name, { ...part, mengen: new Map(), hinweise: new Set(), wunsch: true });
       const item = items.get(part.name);
       if (part.menge !== null) {
@@ -674,9 +686,10 @@ function addUp(list, { einheiten, rezepte }) {
   }
 
   return [...items.values()].map((item) => {
-    if (item.mengen.has("ml")) {
+    // Roughly right for ml and for g, and rather too much than too little.
+    for (const unit of ["ml", "g"].filter((name) => item.mengen.has(name))) {
       for (const [spoon, size] of [["EL", 15], ["TL", 5]]) {
-        item.mengen.set("ml", item.mengen.get("ml") + (item.mengen.get(spoon) || 0) * size);
+        item.mengen.set(unit, item.mengen.get(unit) + (item.mengen.get(spoon) || 0) * size);
         item.mengen.delete(spoon);
       }
     }

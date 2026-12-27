@@ -38,7 +38,7 @@ Knusprige Rollen mit Schweinehack, Glasnudeln und scharfem Limettendip.
 1. Möhre raspeln. Pilze, Schalotten und Knoblauch fein hacken.
 2. Nudeln mit kochendem Wasser übergießen und 1 bis 2 Minuten ziehen lassen, bis sie gar sind. Abgießen und in 2 cm lange Stücke schneiden.
 3. Hackfleisch mit Gemüse, Ingwer, Nudeln, Eiweiß, Fischsauce, Öl, Salz, Pfeffer und Zucker gründlich vermengen.
-4. Reispapier nacheinander 1 bis 2 Minuten in Wasser einweichen, bis es biegsam ist.
+4. Reispapier nacheinander nur kurz in Wasser tauchen, bis es biegsam wird. Zu lange eingeweicht klebt und reißt es.
 5. Je 1 EL Füllung als Streifen auf den unteren Rand des Reispapiers legen. Den Rand darüberschlagen und die Seiten einklappen. Straff aufrollen, damit keine Luft in der Rolle bleibt.
 6. Rollen in der Heißluftfritteuse bei 180 °C 15 Minuten knusprig garen, bei Bedarf in mehreren Durchgängen.
 7. Inzwischen für den Dip den Zucker im heißen Wasser auflösen. Knoblauch und Chili fein hacken und mit Fischsauce, Reisessig und Limettensaft unterrühren. {1 EL Zucker, Wasser, Fischsauce, Reisessig, Limettensaft, 1 Knoblauchzehe, Thai-Chili}

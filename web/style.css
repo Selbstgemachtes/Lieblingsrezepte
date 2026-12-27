@@ -36,7 +36,7 @@ h1 { font-size: clamp(2rem, 9vw, 3rem); font-weight: 800; line-height: 1.05; let
 h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: .75rem; }
 h3 { font-size: 1.0625rem; font-weight: 700; margin: 1.5rem 0 .25rem; }
 ul, ol { list-style: none; padding: 0; }
-a { color: inherit; text-underline-offset: .2em; }
+a { color: inherit; text-decoration: none; }
 b { font-weight: 700; }
 button, .knopf {
   min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: .8rem;
@@ -55,7 +55,7 @@ button:disabled { opacity: .4; cursor: default; }
 .kopf h1 b { color: var(--marke); font-weight: 800; }
 .kopf p { flex-basis: 100%; margin: .1rem 0 .25rem; color: var(--leise); font-size: .95rem; }
 .oben { display: flex; align-items: center; margin-right: -.75rem; }
-.oben a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .5rem; color: var(--leise); font-weight: 500; text-decoration: none; }
+.oben a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .5rem; color: var(--leise); font-weight: 500; }
 #modus { display: grid; place-items: center; width: 2.75rem; padding: 0; background: none; }
 #modus::before { content: ""; width: 1.2rem; height: 1.2rem; border: 2px solid var(--leise); border-radius: 50%; background: linear-gradient(90deg, var(--leise) 50%, transparent 50%); }
 .suche { position: sticky; top: 0; z-index: 2; padding-block: .5rem .25rem; background: var(--grund); }
@@ -87,14 +87,14 @@ button:disabled { opacity: .4; cursor: default; }
 .karte { position: relative; }
 .karte > a:first-child {
   display: grid; grid-template-columns: 1fr auto; align-content: start; height: 100%; padding: 1rem 1.1rem;
-  border-radius: 1.1rem; background: var(--ton); text-decoration: none;
+  border-radius: 1.1rem; background: var(--ton);
 }
 .karte strong { grid-column: 1 / -1; margin-bottom: .3rem; color: var(--tief); font-size: 1.3rem; font-weight: 700; line-height: 1.15; letter-spacing: -.015em; }
 .karte .foto { grid-column: 2; grid-row: 2; width: 4.5rem; height: 4.5rem; margin-left: .75rem; object-fit: cover; border-radius: .6rem; }
 .karte .text { grid-column: 1; min-width: 0; font-size: 1rem; line-height: 1.45; }
 .karte .text > span { display: block; }
 /* In the corner, with a larger area to tap than it looks; the text leaves room for it. */
-.karte .neu { position: absolute; right: 0; bottom: 0; padding: .9rem 1.1rem 1.05rem; border-radius: 1.1rem; color: var(--tief); font-size: .9rem; font-weight: 600; line-height: 1.45; text-decoration: none; }
+.karte .neu { position: absolute; right: 0; bottom: 0; padding: .9rem 1.1rem 1.05rem; border-radius: 1.1rem; color: var(--tief); font-size: .9rem; font-weight: 600; line-height: 1.45; }
 .karte:has(.neu) .text > span:last-child { padding-right: 2.75rem; }
 .karte:has(.neu):has(.foto) > a:first-child { padding-bottom: 2.75rem; }
 @media (hover: hover) {
@@ -104,6 +104,8 @@ button:disabled { opacity: .4; cursor: default; }
   .reiter button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
   .karte .neu:hover { background: radial-gradient(closest-side, color-mix(in srgb, var(--k) 24%, transparent), transparent); }
   .oben a:hover { color: var(--schrift); }
+  .tags a:hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
+  .tipps a:hover, .zeile a:hover { border-radius: .4rem; background: color-mix(in srgb, var(--k) 14%, var(--ton)); box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--k) 14%, var(--ton)); }
 }
 .leer { padding: 2rem 0; text-align: center; }
 .leer button { margin-top: 1rem; }
@@ -112,7 +114,7 @@ button:disabled { opacity: .4; cursor: default; }
 .rezept { padding-inline: max(1rem, calc((100vw - 58rem) / 2)); }
 .rezept nav, .register { position: relative; z-index: 1; }
 .rezept nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-top: calc(.5rem + env(safe-area-inset-top)); }
-.rezept nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; text-decoration: none; }
+.rezept nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; }
 .rezept nav button { background: none; margin-right: -.75rem; padding: 0 .75rem; font-weight: 500; }
 .rezept nav button[aria-pressed="true"] { background: var(--knopf); margin-right: 0; }
 .register { margin-top: .75rem; color: var(--tief); font-weight: 700; }
@@ -143,6 +145,7 @@ button:disabled { opacity: .4; cursor: default; }
 .schritte li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; padding: .7rem 0; }
 .schritte li::before { content: counter(s); color: var(--tief); font-weight: 800; }
 .tipps { margin-top: 1.75rem; }
+.tipps a { color: var(--tief); font-weight: 700; }
 .tipps h2 { font-size: 1.2rem; margin-bottom: .25rem; }
 .rueckmeldung { margin-top: 2rem; }
 .rueckmeldung .knopf { max-width: 22rem; }
@@ -151,15 +154,15 @@ button:disabled { opacity: .4; cursor: default; }
 .rueckmeldung.neu h2 { margin-bottom: .25rem; color: var(--tief); font-size: 1.2rem; }
 .rueckmeldung.neu .frage { margin-top: .4rem; font-weight: 600; }
 .rueckmeldung.neu .knopf { margin-top: .9rem; }
-.tags { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1rem; color: var(--leise); }
-.tags a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.tags a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 2rem; background: var(--ton); color: var(--tief); font-weight: 600; }
 /* The buttons float; the page fades out behind them. */
 .leiste {
   position: fixed; inset: auto 0 0; z-index: 1; display: flex; justify-content: center; gap: .5rem;
   padding: 2rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--grund) 2rem); pointer-events: none;
 }
 .leiste > * { pointer-events: auto; }
-.knopf { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.knopf { display: flex; align-items: center; justify-content: center; }
 .knopf, .leiste button, #weiter { min-height: 3.25rem; background: var(--knopf); color: #fff; }
 .leiste .knopf, .leiste button { min-width: 13rem; }
 .leiste .leise { background: var(--feld); color: var(--schrift); }
@@ -184,7 +187,7 @@ button:disabled { opacity: .4; cursor: default; }
   justify-content: space-between; gap: .75rem; max-width: 26rem; margin-inline: auto; padding: .4rem .4rem .4rem 1.1rem;
   border-radius: .8rem; background: var(--schrift); color: var(--grund);
 }
-.meldung button { flex: none; background: none; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.meldung button { flex: none; background: none; color: inherit; font-weight: 700; }
 
 /* Cooking mode: readable from the worktop, one step at a time. */
 #kochmodus {

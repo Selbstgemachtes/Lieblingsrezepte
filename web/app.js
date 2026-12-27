@@ -444,6 +444,8 @@ function cookingMode(screenOn, timers) {
   const ingredients = $("zutaten");
   const lines = [...ingredients.querySelectorAll("li")];
   const home = ingredients.parentElement;
+  const feedback = document.querySelector(".rueckmeldung.neu"); // only while nobody has confirmed the recipe
+  const pages = steps.length + (feedback ? 1 : 0); // a last page asks how it went
   let current = 0;
   let showList = false;
 
@@ -479,10 +481,22 @@ function cookingMode(screenOn, timers) {
     return parts;
   }
 
+  function lastPage() {
+    const page = feedback.cloneNode(true);
+    page.className = "seite";
+    page.querySelector("h2").textContent = "Guten Appetit!";
+    page.querySelector("a").target = "_blank"; // timers ring only while this page stays open
+    return page;
+  }
+
   function show() {
+    const atEnd = current === steps.length;
     // The real list moves into the dialog, so ticks and amounts stay in sync.
     if (showList) $("schritt").replaceChildren(ingredients);
-    else {
+    else if (atEnd) {
+      home.append(ingredients);
+      $("schritt").replaceChildren(lastPage());
+    } else {
       home.append(ingredients);
       const text = steps[current].cloneNode(true);
       text.className = "gross";
@@ -492,11 +506,12 @@ function cookingMode(screenOn, timers) {
       $("schritt").replaceChildren(page);
     }
     $("schritt").scrollTop = 0;
-    $("stand").textContent = showList ? "Zutaten" : `Schritt ${current + 1} von ${steps.length}`;
+    $("stand").textContent = showList ? "Zutaten" : atEnd ? "Fertig" : `Schritt ${current + 1} von ${steps.length}`;
     $("vor").disabled = showList || current === 0;
     $("liste").textContent = showList ? "Zum Schritt" : "Zutaten";
+    $("liste").disabled = atEnd;
     $("weiter").disabled = showList;
-    $("weiter").textContent = current === steps.length - 1 ? "Fertig" : "Weiter";
+    $("weiter").textContent = atEnd ? "Beenden" : current === steps.length - 1 ? "Fertig" : "Weiter";
   }
 
   function close() {
@@ -508,6 +523,7 @@ function cookingMode(screenOn, timers) {
 
   $("kochen").addEventListener("click", () => {
     showList = false;
+    if (current === steps.length) current = 0;
     dialog.showModal();
     timers.moveTo($("timer-kochmodus"));
     // A history entry lets the phone's back gesture leave cooking mode only.
@@ -523,7 +539,7 @@ function cookingMode(screenOn, timers) {
   $("vor").addEventListener("click", () => { current -= 1; show(); });
   $("liste").addEventListener("click", () => { showList = !showList; show(); });
   $("weiter").addEventListener("click", () => {
-    if (current === steps.length - 1) { current = 0; history.back(); return; }
+    if (current === pages - 1) { current = 0; history.back(); return; }
     current += 1;
     show();
   });

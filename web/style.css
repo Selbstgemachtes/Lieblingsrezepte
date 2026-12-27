@@ -201,6 +201,9 @@ button:disabled { opacity: .4; cursor: default; }
 .dazu { margin-top: 1.25rem; padding: .8rem 1.1rem; border-radius: 1.1rem; background: var(--ton); font-size: 1.2rem; }
 .dazu li { padding: .15rem 0; }
 .zeiten { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.seite h2 { font-size: clamp(1.6rem, 7vw, 2.6rem); }
+.seite h2 + p { font-size: 1.2rem; }
+.seite .knopf { max-width: 22rem; margin-top: 1.25rem; }
 .seite .backzeit { margin-top: 1rem; color: var(--leise); }
 #wach { text-align: center; font-size: .9rem; color: var(--leise); }
 .knoepfe { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: .5rem; }

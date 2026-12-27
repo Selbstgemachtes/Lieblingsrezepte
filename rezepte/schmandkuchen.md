@@ -2,6 +2,7 @@
 titel: Schmandkuchen
 kategorie: Backen
 zeit: 100
+aufwand: mittel
 portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 3 Std. abkühlen

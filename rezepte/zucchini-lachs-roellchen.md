@@ -2,6 +2,7 @@
 titel: Zucchini-Lachs-Röllchen
 kategorie: Fingerfood
 zeit: 30
+aufwand: mittel
 portionen: 6
 ---
 Gebratene Zucchinischeiben mit einer Creme aus Frischkäse und Räucherlachs.

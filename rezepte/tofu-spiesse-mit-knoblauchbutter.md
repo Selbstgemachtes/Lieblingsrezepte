@@ -2,6 +2,7 @@
 titel: Tofu-Spieße mit Knoblauchbutter
 kategorie: Hauptgerichte
 zeit: 50
+aufwand: mittel
 portionen: 4
 wartezeit: 20 Min. pressen
 tags: [vegan]

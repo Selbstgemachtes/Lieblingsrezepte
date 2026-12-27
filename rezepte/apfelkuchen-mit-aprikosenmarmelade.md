@@ -2,6 +2,7 @@
 titel: Apfelkuchen mit Aprikosenmarmelade
 kategorie: Backen
 zeit: 80
+aufwand: einfach
 portionen: 1
 einheit: Springform (Ø 26 cm)
 tags: [vegetarisch]

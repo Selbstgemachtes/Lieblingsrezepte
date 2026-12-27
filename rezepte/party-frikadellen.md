@@ -2,6 +2,7 @@
 titel: Party-Frikadellen
 kategorie: Fingerfood
 zeit: 45
+aufwand: einfach
 portionen: 6
 ---
 Kleine Frikadellen aus dem Ofen, als Fingerfood oder zum Mittagessen.

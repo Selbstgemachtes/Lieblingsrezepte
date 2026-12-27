@@ -18,7 +18,8 @@ OUT = ROOT / "_site"
 QUICK_MINUTES = 30
 TIN_SIZES = (20, 24, 26, 28)  # Springform diameters to choose from, in cm
 TIN = re.compile(r"^Springform \(Ø (\d+) cm\)$")
-REQUIRED = ("titel", "kategorie", "zeit", "portionen")
+REQUIRED = ("titel", "kategorie", "zeit", "aufwand", "portionen")
+EFFORT = ("einfach", "mittel", "aufwendig")
 NUMBER = r"\d+\s*/\s*\d+|\d+(?:[.,]\d+)?"
 AMOUNT = re.compile(rf"^({NUMBER})(?:\s*[-–]\s*({NUMBER}))?\s+(.+)$")
 
@@ -120,6 +121,8 @@ def parse(path, categories, allowed_tags):
     for key in ("zeit", "portionen"):
         if type(recipe[key]) is not int or recipe[key] < 1:
             raise RecipeError(f"'{key}' muss eine ganze Zahl sein")
+    if recipe["aufwand"] not in EFFORT:
+        raise RecipeError(f"unbekannter Aufwand '{recipe['aufwand']}' (erlaubt: {', '.join(EFFORT)})")
     if "entwurf" in recipe:
         raise RecipeError("'entwurf' gibt es nicht mehr: Rezept fertigstellen und die Zeile löschen")
     if "quelle" in recipe:
@@ -213,6 +216,20 @@ def ingredient_names(site):
         "einzahl": {many: one for one, many in plurals.items()},
         "gleich": settings.get("gleich") or {},
     }
+
+
+def count_ingredients(recipe, site):
+    """How many different ingredients a recipe needs, without basics and optional ones."""
+    names, basics = ingredient_names(site), site.get("grundzutaten") or []
+    found, optional = set(), False
+    for kind, text in recipe["Zutaten"]:
+        if kind == "group":
+            optional = "nach Wunsch" in text
+            continue
+        item = shopping_item(text, optional, names)
+        if not item["wunsch"] and item["name"] not in basics:
+            found.add(item["name"])
+    return len(found)
 
 
 def is_left_over(uses, pack):
@@ -389,16 +406,23 @@ def ingredients_html(recipe):
     return "\n".join(parts) + "</ul>"
 
 
-def card(recipe, colour):
+def card(recipe, colour, site):
     ingredients = [text for kind, text in recipe["Zutaten"] if kind == "item"]
     words = [recipe["titel"], recipe["kategorie"], recipe["intro"], *recipe["tags"], *ingredients]
     badge = "" if recipe.get("gekocht") else '<em class="neu">Neu</em>'
-    note = f"{duration(recipe['zeit'])} · {recipe['portionen']} {recipe.get('einheit', 'Portionen')}"
+    wait = f" + {recipe['wartezeit']}" if recipe.get("wartezeit") else ""
+    note = (
+        f"{duration(recipe['zeit'])}{wait} · {recipe['aufwand']} · "
+        f"{recipe['portionen']}\u00a0{recipe.get('einheit', 'Portionen')}"
+    )
+    count = count_ingredients(recipe, site)
     return (
         f'<li class="karte" style="--k:{colour}" data-kategorie="{html.escape(recipe["kategorie"])}" '
+        f'data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" '
         f'data-suche="{html.escape(search_text(words))}"><a href="rezepte/{recipe["slug"]}.html">'
         f'<strong>{html.escape(recipe["titel"])}</strong>{picture(recipe, "")}<span class="text">'
-        f"<span>{html.escape(note)}</span><span>{html.escape(main_ingredients(recipe))}</span>{badge}</span></a></li>"
+        f'<span>{html.escape(note)}<span class="zutatenzahl" hidden> · {count}&nbsp;Zutaten</span></span>'
+        f"<span>{html.escape(main_ingredients(recipe))}</span>{badge}</span></a></li>"
     )
 
 
@@ -458,6 +482,7 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
         beschreibung=html.escape(recipe["intro"]),
         zeit=duration(recipe["zeit"]),
         wartezeit=wait,
+        aufwand=html.escape(recipe["aufwand"]),
         hinweis=note,
         portionen=recipe["portionen"],
         einheit=html.escape(str(recipe.get("einheit", "Portionen"))),
@@ -515,7 +540,7 @@ def main():
         titel=html.escape(site["titel"]),
         untertitel=html.escape(site["untertitel"]),
         reiter=tabs,
-        karten="\n".join(card(recipe, categories[recipe["kategorie"]]) for recipe in recipes),
+        karten="\n".join(card(recipe, categories[recipe["kategorie"]], site) for recipe in recipes),
     ), encoding="utf-8")
     shopping = Template((ROOT / "web/einkaufsliste.html").read_text(encoding="utf-8"))
     (OUT / "einkaufsliste.html").write_text(shopping.substitute(

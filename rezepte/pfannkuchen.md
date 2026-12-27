@@ -2,6 +2,7 @@
 titel: Pfannkuchen
 kategorie: Desserts
 zeit: 25
+aufwand: einfach
 portionen: 4
 wartezeit: 30 Min. kühlen
 tags: [vegetarisch]

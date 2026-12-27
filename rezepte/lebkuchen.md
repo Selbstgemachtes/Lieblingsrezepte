@@ -2,6 +2,7 @@
 titel: Lebkuchen
 kategorie: Backen
 zeit: 100
+aufwand: aufwendig
 portionen: 55
 einheit: Stück
 wartezeit: 1 Std. ruhen lassen

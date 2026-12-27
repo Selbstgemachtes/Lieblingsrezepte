@@ -2,6 +2,7 @@
 titel: Maracuja-Schnaps
 kategorie: Getränke
 zeit: 20
+aufwand: einfach
 portionen: 4
 einheit: Liter
 wartezeit: 12 Std. abkühlen und kühlen

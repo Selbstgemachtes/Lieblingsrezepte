@@ -12,6 +12,7 @@ Datei `rezepte/mein-rezept.md` anlegen (Dateiname ohne Umlaute und Leerzeichen):
 titel: Mein Rezept
 kategorie: Backen          # eine der Kategorien aus seite.yml
 zeit: 45                   # Minuten
+aufwand: mittel            # einfach, mittel oder aufwendig
 portionen: 40
 einheit: Stück             # optional, sonst "Portionen"
 wartezeit: 1 Std. kühlen   # optional
@@ -43,6 +44,9 @@ Ein Satz zum Rezept.
 - Bei `einheit: Springform (Ø 26 cm)` lässt sich auf der Seite eine andere Größe wählen.
 - Ohne `gekocht: true` ist ein Rezept auf der Seite als "Neu" markiert. Die Zeile kommt dazu, sobald jemand
   es nachgekocht hat und Fehler korrigiert sind.
+- `aufwand` bewertet die Handarbeit, nicht die Zeit im Ofen. **einfach:** wenige Handgriffe, eine Schüssel oder ein Topf.
+  **mittel:** mehrere Teile, viel Schneiden oder Schritte, bei denen man aufpassen muss. **aufwendig:** viele Stücke
+  einzeln formen, füllen oder überziehen, oder mehrere anspruchsvolle Schritte.
 - Die Einkaufsliste zählt Zutaten mit gleichem Namen zusammen. Mehrzahl ("Zwiebel", "Zwiebeln") und andere
   Schreibweisen stehen in `seite.yml` unter `einkaufsliste`. Fehlt eine Mehrzahl, meldet das der Build.
 - Die Zeile "Reste" unter einem Rezept (z. B. "Eiweiß übrig?") entsteht von selbst aus den Zutaten. Sie erscheint nur,

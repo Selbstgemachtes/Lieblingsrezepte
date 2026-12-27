@@ -2,6 +2,7 @@
 titel: Reispapier-Dumplings
 kategorie: Fingerfood
 zeit: 45
+aufwand: aufwendig
 portionen: 10
 einheit: Stück
 tags: [vegan]

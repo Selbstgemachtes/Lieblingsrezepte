@@ -2,6 +2,7 @@
 titel: Entenbrustgeschnetzeltes mit Spargel
 kategorie: Hauptgerichte
 zeit: 40
+aufwand: mittel
 portionen: 4
 ---
 Entenbrust und grüner Spargel in einer mit kalter Butter gebundenen Sauce.

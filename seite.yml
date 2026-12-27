@@ -68,6 +68,9 @@ einkaufsliste:
     längliche Schalotten: Schalotte
     mittelgroße Kartoffeln: Kartoffel
 
+# Zählen nicht mit, wenn nach "Wenige Zutaten" sortiert wird: hat jeder da oder ist keine Zutat.
+grundzutaten: [Salz, Pfeffer, Wasser, Öl, Olivenöl, Fett, Holzspieße, Papierförmchen]
+
 # Für die Zeile "Reste" unter einem Rezept. Sie erscheint nur, wenn ein anderes Rezept den Rest braucht.
 reste:
   # Wer das eine braucht, behält das andere übrig.

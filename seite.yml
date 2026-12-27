@@ -26,6 +26,7 @@ einkaufsliste:
   # Zutaten, die man stückweise zählt: Einzahl und Mehrzahl.
   mehrzahl:
     Apfel: Äpfel
+    Aprikose: Aprikosen
     Biozitrone: Biozitronen
     Blumenkohl: Blumenkohle
     Ei: Eier
@@ -39,6 +40,7 @@ einkaufsliste:
     Möhre: Möhren
     Schalotte: Schalotten
     Thai-Chili: Thai-Chilis
+    Vanilleschote: Vanilleschoten
     Weißkohl: Weißkohle
     Zucchini: Zucchini
     Zwiebel: Zwiebeln

@@ -16,25 +16,21 @@
   <div class="oben"><a href="$einsenden" aria-label="Rezept einsenden">Einsenden</a><button type="button" id="modus"></button></div>
 </header>
 <div class="suche" role="search">
-  <div class="feld">
-    <input id="suche" type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" autocomplete="off" enterkeyhint="search">
-    <button type="button" id="vegetarisch" aria-label="Nur vegetarische Rezepte" aria-pressed="false">Vegetarisch</button>
-  </div>
+  <input id="suche" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" autocomplete="off" enterkeyhint="search">
   <div class="reiter" role="group" aria-label="Kategorie">
     <button type="button" data-kategorie="" aria-pressed="true">Alle</button>$reiter
   </div>
 </div>
 <main>
   <div class="uebersicht">
+    <label class="schalter"><input id="vegetarisch" type="checkbox" role="switch" autocomplete="off">Vegetarisch</label>
     <p id="anzahl" role="status"></p>
-    <label>Sortieren
-      <select id="sortieren" autocomplete="off">
-        <option value="">A bis Z</option>
-        <option value="zeit">Zeit</option>
-        <option value="aufwand">Aufwand</option>
-        <option value="zutaten">Wenige Zutaten</option>
-      </select>
-    </label>
+    <select id="sortieren" aria-label="Sortieren" autocomplete="off">
+      <option value="">Von A bis Z</option>
+      <option value="zeit">Nach Zeit</option>
+      <option value="aufwand">Nach Aufwand</option>
+      <option value="zutaten">Wenige Zutaten</option>
+    </select>
   </div>
   <ul class="karten">
 $karten

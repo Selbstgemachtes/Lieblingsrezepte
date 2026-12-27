@@ -38,7 +38,7 @@ function startPage() {
   modus.show();
   const input = $("suche");
   const sorting = $("sortieren");
-  const vegetarianButton = $("vegetarisch");
+  const vegetarianSwitch = $("vegetarisch");
   let vegetarian = onlyVegetarian();
   const cards = [...document.querySelectorAll(".karte")];
   const tabs = [...document.querySelectorAll(".reiter button")];
@@ -69,7 +69,7 @@ function startPage() {
     }
     for (const tab of tabs) tab.setAttribute("aria-pressed", tab.dataset.kategorie === category);
     $("anzahl").textContent = count === 1 ? "1 Rezept" : `${count} Rezepte`;
-    vegetarianButton.setAttribute("aria-pressed", vegetarian);
+    vegetarianSwitch.checked = vegetarian;
     $("leer").hidden = count > 0;
     $("leer").firstElementChild.textContent = `Dazu gibt es noch kein ${vegetarian ? "vegetarisches " : ""}Rezept.`;
     $("zuruecksetzen").textContent = `Alle ${vegetarian ? "vegetarischen " : ""}Rezepte zeigen`;
@@ -92,8 +92,8 @@ function startPage() {
   });
   if (category) tabs.find((tab) => tab.dataset.kategorie === category).scrollIntoView({ block: "nearest", inline: "center" });
   $("zuruecksetzen").addEventListener("click", () => { input.value = ""; category = ""; update(); });
-  vegetarianButton.addEventListener("click", () => {
-    vegetarian = !vegetarian;
+  vegetarianSwitch.addEventListener("change", () => {
+    vegetarian = vegetarianSwitch.checked;
     try {
       if (vegetarian) localStorage.setItem("vegetarisch", "ja");
       else localStorage.removeItem("vegetarisch");

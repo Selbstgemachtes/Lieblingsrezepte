@@ -154,7 +154,7 @@ function formatAmount(value) {
   return value.toLocaleString("de-DE", { maximumFractionDigits: value < 1 ? 2 : 1 });
 }
 
-// Half an egg or a quarter spoon can be measured, 1.18 can't. Only needed for another tin.
+// Half an egg or a quarter spoon can be measured, 1.18 can't. Only for amounts that differ from the recipe's own.
 function roundAmount(value, step) {
   return step ? Math.max(step, Math.round(value / step) * step) : value;
 }
@@ -221,7 +221,10 @@ function recipePage() {
     $("portionen").textContent = formatAmount(count);
     for (const amount of document.querySelectorAll("[data-menge]")) {
       const value = amount.dataset.menge * portions / base;
-      amount.textContent = formatAmount(tin === originalTin || !tin ? value : roundAmount(value, Number(amount.dataset.rundung)));
+      const step = Number(amount.dataset.rundung);
+      // Another tin gives crooked factors, so eggs are rounded to halves there; otherwise quarters are close enough.
+      const exact = portions === base;
+      amount.textContent = formatAmount(exact ? value : roundAmount(value, tin === originalTin || !tin ? Math.min(step, 0.25) : step));
     }
     document.querySelector('[data-schritt="-1"]').disabled = nextCount(count, base, -1) >= count;
     if (tin) showTin();
@@ -602,7 +605,7 @@ function addUp(list, { einheiten, rezepte }) {
       const large = (amount / 1000).toLocaleString("de-DE", { maximumFractionDigits: 2 });
       return `${large} ${unit === "g" ? "kg" : "l"}`;
     }
-    if (["EL", "TL"].includes(unit)) return `${formatAmount(amount)} ${unit}`;
+    if (["EL", "TL"].includes(unit)) return `${formatAmount(roundAmount(amount, 0.25))} ${unit}`;
     // Nobody sells half an onion or a quarter of a bunch.
     const whole = Math.ceil(amount - 0.01);
     return unit ? `${whole} ${whole === 1 ? unit : einheiten[unit]}` : String(whole);

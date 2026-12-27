@@ -11,9 +11,9 @@ const modus = (() => {
   function show(mode = chosen()) {
     const dark = mode ? mode === "dunkel" : system.matches;
     root.dataset.modus = dark ? "dunkel" : "hell";
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#12301f" : "#1d4a39";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#141614" : "#ffffff";
     const button = document.getElementById("modus");
-    if (button) button.textContent = dark ? "Helle Ansicht" : "Dunkle Ansicht";
+    if (button) button.title = button.ariaLabel = dark ? "Helle Ansicht" : "Dunkle Ansicht";
   }
 
   function change() {

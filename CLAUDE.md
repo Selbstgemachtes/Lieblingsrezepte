@@ -93,3 +93,5 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
 - Page text is German. Page templates, styles and the script are in `web/`.
 - Check changes at phone width (375 px), in light and dark mode, and in cooking mode.
 - Category colours carry white text, so they need a contrast of at least 4.5:1 against white.
+  They appear only as a hint in titles and pale areas. Avoid red tones, which look like a warning.
+- Buttons are green on every page. The font Figtree is in `web/schrift/`.

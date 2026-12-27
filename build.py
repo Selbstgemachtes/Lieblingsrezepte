@@ -419,10 +419,7 @@ def card(recipe, colour, site):
         f'aria-label="Neu: {html.escape(recipe["titel"])} nachgekocht? Sag uns, wie es war">Neu</a>'
     )
     wait = f" + {recipe['wartezeit']}" if recipe.get("wartezeit") else ""
-    note = (
-        f"{duration(recipe['zeit'])}{wait} · {recipe['aufwand']} · "
-        f"{recipe['portionen']}\u00a0{recipe.get('einheit', 'Portionen')}"
-    )
+    note = f"{duration(recipe['zeit'])}{wait} · {recipe['aufwand']}"
     count = count_ingredients(recipe, site)
     return (
         f'<li class="karte" style="--k:{colour}" data-kategorie="{html.escape(recipe["kategorie"])}" '
@@ -523,6 +520,7 @@ def main():
     (OUT / "rezepte").mkdir(parents=True)
     for name in ASSETS:
         shutil.copy(ROOT / "web" / name, OUT / name)
+    shutil.copytree(ROOT / "web/schrift", OUT / "schrift")
     shutil.copytree(ROOT / "rezepte/bilder", OUT / "bilder", ignore=shutil.ignore_patterns(".*"))
 
     # A new address after each change, so that no browser combines a new page with an old script.

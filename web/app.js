@@ -29,6 +29,8 @@ function onListChange(update) {
 }
 
 function startPage() {
+  $("modus").addEventListener("click", modus.change);
+  modus.show();
   const input = $("suche");
   const sorting = $("sortieren");
   const cards = [...document.querySelectorAll(".karte")];

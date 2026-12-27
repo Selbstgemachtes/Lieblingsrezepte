@@ -1,12 +1,14 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --deckel: #1d4a39; --kasten: #edf3ea; --karte: #fff; --schrift: #1c2b23; --leise: #54635a;
   --linie: #dbe4d8; --rand: #c3d0c1; --k: #1d4a39; --fokus: #1c4fa0;
   --serif: Georgia, "Noto Serif", serif;
   --bedienung: system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+/* web/modus.js sets data-modus. Paper stays white. */
+@media screen {
+  [data-modus="dunkel"] {
+    color-scheme: dark;
     --deckel: #12301f; --kasten: #121714; --karte: #1f2722; --schrift: #eef2ec; --leise: #abb8ae;
     --linie: #333e37; --rand: #3f4c44; --fokus: #a9c8ff;
   }
@@ -39,8 +41,9 @@ button:disabled { opacity: .4; cursor: default; }
 .kopf, .suche, .start main { padding-inline: max(1rem, calc((100vw - 68rem) / 2)); }
 .kopf { background: var(--deckel); color: #fff; padding-block: calc(1.5rem + env(safe-area-inset-top)) .75rem; }
 .kopf p { margin-top: .25rem; color: #cfe0d4; }
-.einsenden { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .75rem; padding: 0 1rem; border: 1px solid #8fb09d; border-radius: .25rem; font: 600 1rem var(--bedienung); text-decoration: none; }
-.einsenden:focus-visible { outline-color: #ffd34d; }
+.oben { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.oben > * { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid #8fb09d; border-radius: .25rem; background: none; color: #fff; font: 600 1rem var(--bedienung); text-decoration: none; }
+.oben :focus-visible { outline-color: #ffd34d; }
 .suche :focus-visible, nav :focus-visible { outline-color: #ffd34d; }
 .suche { position: sticky; top: 0; z-index: 1; background: var(--deckel); padding-block: .5rem 0; }
 .suche input {
@@ -192,9 +195,9 @@ button:disabled { opacity: .4; cursor: default; }
 
 .karte, .rezept { --strich: var(--k); }
 /* Category colours are chosen for white text; as thin lines on dark cards they need lifting. */
-@media (prefers-color-scheme: dark) {
-  .karte, .rezept { --strich: color-mix(in srgb, var(--k) 60%, #fff); }
-  .reiter button:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--k) 35%, var(--karte)); color: var(--schrift); }
+@media screen {
+  [data-modus="dunkel"] :is(.karte, .rezept) { --strich: color-mix(in srgb, var(--k) 60%, #fff); }
+  [data-modus="dunkel"] .reiter button:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--k) 35%, var(--karte)); color: var(--schrift); }
 }
 @media (min-width: 48rem) {
   .rezept main { padding: 2rem 2.5rem; }

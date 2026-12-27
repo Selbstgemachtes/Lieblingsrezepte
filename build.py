@@ -15,6 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
+ASSETS = ("style.css", "app.js", "modus.js")
 QUICK_MINUTES = 30
 TIN_SIZES = (20, 24, 26, 28)  # Springform diameters to choose from, in cm
 TIN = re.compile(r"^Springform \(Ø (\d+) cm\)$")
@@ -513,12 +514,12 @@ def main():
 
     shutil.rmtree(OUT, ignore_errors=True)
     (OUT / "rezepte").mkdir(parents=True)
-    for name in ("style.css", "app.js"):
+    for name in ASSETS:
         shutil.copy(ROOT / "web" / name, OUT / name)
     shutil.copytree(ROOT / "rezepte/bilder", OUT / "bilder", ignore=shutil.ignore_patterns(".*"))
 
     # A new address after each change, so that no browser combines a new page with an old script.
-    version = hashlib.sha256(b"".join((OUT / name).read_bytes() for name in ("style.css", "app.js"))).hexdigest()[:8]
+    version = hashlib.sha256(b"".join((OUT / name).read_bytes() for name in ASSETS)).hexdigest()[:8]
     page = Template((ROOT / "web/rezept.html").read_text(encoding="utf-8"))
     leftovers = find_leftovers(recipes, site)
     for recipe in recipes:

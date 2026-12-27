@@ -126,6 +126,15 @@ function roundAmount(value, step) {
   return step ? Math.max(step, Math.round(value / step) * step) : value;
 }
 
+// What plus (1) and minus (-1) lead to: one portion or tin more or less, for many pieces half a recipe.
+// A recipe for a single tin or loaf can also be halved.
+function nextCount(count, base, direction) {
+  const step = base >= 12 ? base / 2 : 1;
+  if (direction > 0) return (Math.floor(count / step) + 1) * step;
+  if (base === 1 && count <= 1) return 0.5;
+  return Math.max(Math.ceil(count / step) - 1, 1) * step;
+}
+
 // The list stores only portions of the original recipe, so 0.85 can mean one smaller tin.
 // Find the tin that makes a whole or half number of cakes, the original one first.
 function findTin(portions, original, sizes) {
@@ -181,10 +190,7 @@ function recipePage() {
       const value = amount.dataset.menge * portions / base;
       amount.textContent = formatAmount(tin === originalTin || !tin ? value : roundAmount(value, Number(amount.dataset.rundung)));
     }
-    for (const button of document.querySelectorAll("[data-faktor]")) {
-      button.setAttribute("aria-pressed", Number(button.dataset.faktor) === count / base);
-    }
-    document.querySelector('[data-schritt="-1"]').disabled = count <= 1;
+    document.querySelector('[data-schritt="-1"]').disabled = nextCount(count, base, -1) >= count;
     if (tin) showTin();
     showListButton();
   }
@@ -214,15 +220,9 @@ function recipePage() {
     else $("einkaufen").textContent = "Geht in diesem Browser nicht";
   });
   onListChange(showListButton);
-  for (const button of document.querySelectorAll("[data-faktor]")) {
-    button.addEventListener("click", () => scale(base * button.dataset.faktor));
-  }
   for (const button of tins) button.addEventListener("click", () => scale(count, Number(button.dataset.form)));
   for (const button of document.querySelectorAll("[data-schritt]")) {
-    button.addEventListener("click", () => {
-      const step = Number(button.dataset.schritt);
-      scale(step > 0 ? Math.floor(count) + 1 : Math.ceil(count) - 1);
-    });
+    button.addEventListener("click", () => scale(nextCount(count, base, Number(button.dataset.schritt))));
   }
   // Cook the amount that was bought.
   const bought = loadList().rezepte[rezept] || base;
@@ -632,22 +632,23 @@ function shoppingPage() {
     const recipe = data.rezepte[slug];
     const portions = list.rezepte[slug];
     const tin = recipe.form && findTin(portions, recipe.form, data.formen);
-    const step = tin ? (tin.size / recipe.form) ** 2 : recipe.portionen >= 20 ? recipe.portionen / 2 : 1;
-    const steps = tin ? tin.count : portions / step;
+    const count = tin ? tin.count : portions;
+    const base = tin ? 1 : recipe.portionen;
+    const portionsAfter = (direction) => nextCount(count, base, direction) * (tin ? (tin.size / recipe.form) ** 2 : 1);
     const set = (next) => { list.rezepte[slug] = next; saveList(list); show(); };
-    const less = element("button", { type: "button", textContent: "−", disabled: steps <= 1 });
+    const less = element("button", { type: "button", textContent: "−", disabled: nextCount(count, base, -1) >= count });
     const more = element("button", { type: "button", textContent: "+" });
     const remove = element("button", { type: "button", className: "entfernen", textContent: "Entfernen" });
     less.setAttribute("aria-label", `Weniger ${recipe.titel}`);
     more.setAttribute("aria-label", `Mehr ${recipe.titel}`);
     remove.setAttribute("aria-label", `${recipe.titel} entfernen`);
-    less.addEventListener("click", () => set((Math.ceil(steps) - 1) * step));
-    more.addEventListener("click", () => set((Math.floor(steps) + 1) * step));
+    less.addEventListener("click", () => set(portionsAfter(-1)));
+    more.addEventListener("click", () => set(portionsAfter(1)));
     remove.addEventListener("click", () => change(`${recipe.titel} entfernt.`, () => { delete list.rezepte[slug]; }));
     return element("li", {},
       element("div", { className: "zeile" }, element("a", { href: `rezepte/${slug}.html`, textContent: recipe.titel }), remove),
       element("div", { className: "zaehler" }, less,
-        element("output", {}, element("b", { textContent: formatAmount(tin ? tin.count : portions) }),
+        element("output", {}, element("b", { textContent: formatAmount(count) }),
           ` ${tin ? tinName(recipe.einheit, tin.size) : recipe.einheit}`), more));
   }
 

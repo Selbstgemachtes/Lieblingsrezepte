@@ -132,9 +132,9 @@ button:disabled { opacity: .4; cursor: default; }
 .zaehler { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem; border-radius: .8rem; background: var(--feld); }
 .zaehler button { width: 3.25rem; padding: 0; background: none; font-size: 1.5rem; }
 .zaehler b { font-size: 1.25rem; }
-.faktoren, .formen { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .25rem; }
-.faktoren button, .formen button { padding: 0; background: none; color: var(--leise); }
-.faktoren button[aria-pressed="true"], .formen button[aria-pressed="true"] { background: var(--ton); color: var(--tief); }
+.formen { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .25rem; }
+.formen button { padding: 0; background: none; color: var(--leise); }
+.formen button[aria-pressed="true"] { background: var(--ton); color: var(--tief); }
 #backzeit { color: var(--leise); }
 /* Every other row is tinted, a little wider than the text, so that the text stays aligned with the rest. */
 .zutaten li, .schritte li { margin-inline: -.75rem; padding-inline: .75rem; border-radius: .8rem; }

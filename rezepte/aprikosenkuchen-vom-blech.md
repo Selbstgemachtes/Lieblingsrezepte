@@ -24,7 +24,7 @@ Weicher Rührkuchen mit halbierten Aprikosen und einer leichten Zuckerkruste.
 - Fett für das Blech
 
 ## Zubereitung
-1. Backofen auf 160 °C Umluft vorheizen. Ein Backblech fetten.
+1. Backofen auf 160 °C Umluft vorheizen. Ein Blech fetten.
 2. Aprikosen waschen und abtrocknen, dann halbieren und entsteinen.
 3. Mehl, Backpulver und Salz in eine Schüssel sieben. Den Zucker für den Teig untermischen. {Mehl, Backpulver, Salz, 240 g Zucker}
 4. Vanilleschote längs aufschneiden und das Mark herauskratzen. Mit Eiern und Milch verquirlen.

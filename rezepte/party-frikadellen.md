@@ -10,7 +10,7 @@ Kleine Frikadellen aus dem Ofen, als Fingerfood oder zum Mittagessen.
 
 ## Zutaten
 - 500 g gemischtes Hackfleisch
-- 1 Becher Schmand oder Crème fraîche (200 g)
+- 1 Becher Schmand (200 g, oder Crème fraîche)
 - 1 Zwiebel
 - 1 Ei
 - 5 EL Semmelbrösel

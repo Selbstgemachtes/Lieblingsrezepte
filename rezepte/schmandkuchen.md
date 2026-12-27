@@ -38,4 +38,4 @@ Rührteigboden mit einer Creme aus Schmand und Vanillepudding und Mandarinen.
 4. Alle Zutaten für den Boden zu einem glatten Teig verrühren. Mit bemehlten Händen in der Form verteilen und einen kleinen Rand hochziehen.
 5. Schmand und Eier unter den kalten Pudding rühren. Auf den Boden geben und die Mandarinen darauf verteilen.
 6. Etwa 60 Minuten backen, bis der Rand goldbraun ist und die Mitte nur noch leicht wackelt. Wird die Oberfläche zu dunkel, den Kuchen abdecken.
-7. Vor dem Anschneiden in der Form vollständig auskühlen lassen.
+7. Vor dem Anschneiden in der Form vollständig abkühlen lassen.

@@ -23,8 +23,14 @@ The person gives you a link, a photo, a handwritten card or plain text.
    - **Cooking mode:** each step shows the ingredients it needs with their amounts. The build matches them by name; if it
      prints a "Hinweis" or picks wrongly, name them in braces at the end of the step: `{240 g Zucker, Mehl}`.
    - **Oven and tags:** temperature and mode are given, and each tag is true for every ingredient.
-   - **Style:** wording and names follow "Writing recipes". The build prints no new "Hinweis", and the shopping list adds
-     the ingredients up under the names already in use.
+   - **Style:** wording and names follow "Writing recipes". The build prints no "Hinweis".
+   - **Shopping list:** run `python3 build.py <name>`. It lists every ingredient name that no other recipe uses, with
+     similar names, and units that differ from the other recipes. If it is the same product, use the name already in
+     use. Keep a new name only for a different product, and never change an amount to make a unit match.
+   - **Consistency:** read the new recipe next to two or three of the same category: same words for the same action,
+     same set phrases, title, intro and tips in the same style.
+
+   Do this for every new or changed recipe, before it is published.
 
    Raise doubts about the original with the site's owner instead of changing it silently.
    If a recipe shows that a field, tag, category or rule is missing, propose it to the owner, then update the format,
@@ -54,6 +60,7 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
   - **Ingredient line:** amount, unit, name, details in brackets: `- 2 Möhren (klein)`, `- 50 g Parmesan (fein gerieben)`,
     `- 1 TL Chiliflocken (nach Wunsch)`. Only leading amounts are rescaled. An adjective stays in front only if it makes
     a different product (`rote Linsen`, `vegane Butter`). Without an amount, write just the name (`- Salz`).
+    An alternative goes in brackets too, or the shopping list can't add it up: `- 200 g Margarine (oder Butter)`.
   - **Order:** as used, then Salz and Pfeffer, last what is for the tin, frying or decoration, and utensils. Use `###`
     groups for separate parts such as Teig and Belag.
   - **Names:** one simple name per product, because the shopping list adds up equal names: Zwiebel, Möhre, Pilze, Öl (any

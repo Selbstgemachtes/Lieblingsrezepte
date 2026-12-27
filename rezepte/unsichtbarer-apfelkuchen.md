@@ -5,7 +5,7 @@ zeit: 85
 aufwand: mittel
 portionen: 1
 einheit: Kastenform (30 cm)
-wartezeit: auskühlen und kalt stellen
+wartezeit: abkühlen und kalt stellen
 tags: [vegetarisch]
 ---
 Französischer Kuchen aus vielen dünnen Apfelschichten und wenig Teig.
@@ -34,7 +34,7 @@ Französischer Kuchen aus vielen dünnen Apfelschichten und wenig Teig.
 8. Im Wechsel weitermachen: 2 bis 3 Lagen Äpfel, dann wieder wenig Teig. Ist die Form halb voll, alles einmal sanft flach drücken, damit sich Hohlräume schließen.
 9. Den restlichen Teig als letzte Schicht daraufgeben und mit Mandelblättchen bestreuen.
 10. Auf der unteren Schiene 60 Minuten backen. Werden die Mandelblättchen zu dunkel, den Kuchen abdecken.
-11. In der Form ganz auskühlen lassen und danach kalt stellen. Erst kurz vor dem Servieren herausnehmen.
+11. In der Form vollständig abkühlen lassen und danach kalt stellen. Erst kurz vor dem Servieren herausnehmen.
 
 ## Tipps
 - Am besten schon am Vortag backen: Durchgekühlt lässt er sich sauber schneiden.

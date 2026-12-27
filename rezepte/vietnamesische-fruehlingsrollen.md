@@ -10,7 +10,7 @@ Knusprige Rollen mit Schweinehack, Glasnudeln und scharfem Limettendip.
 
 ## Zutaten
 ### Frühlingsrollen
-- 50 g Glasnudeln oder dünne Reisnudeln
+- 50 g Glasnudeln (oder dünne Reisnudeln)
 - 250 g Schweinehackfleisch
 - 1 Möhre
 - 100 g Pilze

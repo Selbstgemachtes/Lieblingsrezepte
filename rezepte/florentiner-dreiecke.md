@@ -14,7 +14,7 @@ Mürbeteig mit karamelligem Mandelbelag und feinen Schokofäden.
 ## Zutaten
 ### Mürbeteig
 - 400 g Mehl
-- 200 g Margarine oder Butter
+- 200 g Margarine (oder Butter)
 - 100 g Puderzucker
 - 2 Päckchen Vanillezucker
 - 2 Eigelb

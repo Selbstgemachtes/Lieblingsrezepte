@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Turn rezepte/*.md into a static site in _site/."""
+import difflib
 import hashlib
 import html
 import json
@@ -402,6 +403,43 @@ def step_ingredients(recipe, names):
     return [sorted(set(found)) for found in result]
 
 
+def check_style(recipe):
+    """Point out slips against the writing rules that would split the shopping list or crowd cooking mode."""
+    for kind, text in recipe["Zutaten"]:
+        if kind == "item" and " oder " in re.sub(r"\([^)]*\)", "", text):
+            print(f"Hinweis: {recipe['slug']}: Alternative bitte in Klammern: '{text}'")
+    for number, (_, text) in enumerate(recipe["Zubereitung"], 1):
+        if len(re.findall(r"[.!?](?=\s|$)", split_step(text)[0])) > 3:
+            print(f"Hinweis: {recipe['slug']}: Schritt {number} hat mehr als drei Sätze")
+
+
+def compare_names(slug, recipes, site):
+    """Print the ingredient names of one recipe that no other recipe uses, with similar ones already in use."""
+    names, own, others = ingredient_names(site), {}, {}
+    for recipe in recipes:
+        found = own if recipe["slug"] == slug else others
+        for kind, text in recipe["Zutaten"]:
+            if kind == "item":
+                item = shopping_item(text, False, names)
+                found.setdefault(item["name"], set()).add(item["einheit"] or ("Stück" if item["menge"] else ""))
+    if not own:
+        sys.exit(f"Kein Rezept mit Zutaten: {slug}")
+
+    def similar(one, other):
+        one, other = one.lower(), other.lower()
+        inside = min(len(one), len(other)) >= 4 and (one in other or other in one)
+        return inside or difflib.SequenceMatcher(None, one, other).ratio() >= 0.75
+
+    print(f"Einkaufsliste, Vergleich für {slug}:")
+    for name, units in own.items():
+        if name not in others:
+            near = ", ".join(other for other in others if similar(name, other))
+            print(f"  neu: {name}" + (f" (ähnlich: {near})" if near else ""))
+        elif units - {""} and others[name] - {""} and not units & others[name]:
+            print(f"  andere Einheit: {name} in {', '.join(sorted(units - {''}))}, "
+                  f"sonst in {', '.join(sorted(others[name] - {''}))}")
+
+
 def ingredients_html(recipe):
     parts, is_open = [], False
     for kind, text in recipe["Zutaten"]:
@@ -547,6 +585,7 @@ def main():
         try:
             recipe = parse(path, categories, site["tags"])
             recipe["schritte"] = steps_html(recipe, ingredient_names(site))
+            check_style(recipe)
             recipes.append(recipe)
         except (RecipeError, yaml.YAMLError) as error:
             errors.append(f"{path.relative_to(ROOT)}: {error}")
@@ -592,6 +631,8 @@ def main():
         version=version, seite=html.escape(site["titel"]), daten=shopping_data(recipes, site),
     ), encoding="utf-8")
     print(f"{len(recipes)} Rezepte gebaut: {OUT.name}/index.html")
+    if len(sys.argv) > 1:
+        compare_names(sys.argv[1], recipes, site)
 
 
 if __name__ == "__main__":

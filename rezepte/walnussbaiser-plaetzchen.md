@@ -22,7 +22,7 @@ Mürbe Orangenplätzchen mit einer Haube aus Walnussbaiser.
 - 2 Eiweiß (Größe M)
 - 130 g Zucker
 - 1 Prise Salz
-- Schokotröpfchen oder gehackte Walnusskerne zum Verzieren
+- Schokotröpfchen zum Verzieren (oder gehackte Walnusskerne)
 
 ## Zubereitung
 1. Butter würfeln und mit Puderzucker, Orangenschale, Mehl und Salz rasch glatt kneten.

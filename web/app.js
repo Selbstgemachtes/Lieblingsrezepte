@@ -239,12 +239,12 @@ function recipePage() {
       ? `Die Backzeit gilt für ${originalTin} cm. Der kleinere Kuchen ist meist früher fertig.`
       : `Die Backzeit gilt für ${originalTin} cm. Der größere Kuchen braucht meist etwas länger.`;
   }
-  // Crossed out means "already there" and stays off the shopping list. Water is never on it.
+  // A tick means "already there", so the ingredient stays off the shopping list. Water is never on it.
   const lines = [...document.querySelectorAll("#zutaten [data-zeile]")];
-  const crossedOut = () => lines.filter((line) => line.checked).map((line) => line.dataset.zeile);
+  const ticked = () => lines.filter((line) => line.checked).map((line) => line.dataset.zeile);
   function compareWithList() {
     const { rezepte, vorhanden } = loadList();
-    const there = crossedOut();
+    const there = ticked();
     const before = lines.map((line) => line.dataset.zeile).filter((line) => vorhanden[rezept]?.includes(line));
     const listed = rezepte[rezept];
     const sameLines = there.join("\n") === before.join("\n");
@@ -253,12 +253,11 @@ function recipePage() {
   function showListButton() {
     const { there, listed, sameLines, same } = compareWithList();
     const count = Object.keys(loadList().rezepte).length;
-    const some = there.length ? `${lines.length - there.length} von ${lines.length} ` : "";
     const nothing = there.length === lines.length;
     $("einkaufen").textContent = nothing ? (listed ? "Von der Einkaufsliste nehmen" : "Alles schon da")
-      : same ? `✓ ${some}${some ? "auf" : "Auf"} der Einkaufsliste`
+      : same ? "✓ Auf der Einkaufsliste"
       : listed ? (sameLines ? "Menge auf der Einkaufsliste ändern" : "Einkaufsliste ändern")
-      : `${some}${some ? "auf" : "Auf"} die Einkaufsliste`;
+      : "Fehlendes auf die Einkaufsliste";
     $("einkaufen").disabled = nothing && !listed;
     $("einkaufen").setAttribute("aria-pressed", same);
     $("zur-liste").textContent = count ? `Einkaufsliste (${count})` : "Einkaufsliste";

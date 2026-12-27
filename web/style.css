@@ -147,11 +147,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 /* Every other row is tinted. */
 .zutaten li, .schritte li { padding-inline: .75rem; border-radius: .6rem; }
 .zutaten li:nth-child(odd), .schritte li:nth-child(odd) { background: color-mix(in srgb, var(--ton) 60%, var(--grund)); }
-#schon-da { margin: .75rem 0; color: var(--leise); }
-/* On a recipe the whole row is tapped: crossed out means it is already there. Boxes are only on the shopping list. */
-#zutaten label { position: relative; -webkit-tap-highlight-color: transparent; }
-#zutaten input { position: absolute; opacity: 0; pointer-events: none; }
-#zutaten li:has(:focus-visible) { outline: 3px solid var(--fokus); }
+.menge ~ #zutaten { margin-top: 1rem; }
 #rezepte li { border-bottom: 1px solid var(--linie); }
 #rezepte li:last-child { border: 0; }
 .zutaten label { display: flex; gap: .75rem; padding: .6rem 0; cursor: pointer; }

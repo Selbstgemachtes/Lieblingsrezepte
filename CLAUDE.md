@@ -40,7 +40,7 @@ The person gives you a link, a photo, a handwritten card or plain text.
    python3 build.py
    python3 -m http.server 8123 -d _site
    ```
-6. Publish it with one commit per recipe. The page marks it as new. Report everything you guessed, converted or
+6. Publish it with one commit per recipe. Report everything you guessed, converted or
    could not read.
 7. When someone has cooked it, put in their corrections and set `gekocht: true`. If it was bad, remove the recipe.
 
@@ -78,9 +78,9 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
   - **Tips:** variants, storage, side dishes ("Dazu passt Couscous."), and the way without special equipment
     ("Ohne Heißluftfritteuse: ...").
 - Use only the categories and tags in `seite.yml`; ask before adding one. A tag must say something about the food
-  that helps to find it, not who it is for or how good it is. `vegetarisch` (for vegan recipes), `schnell`
-  and `neu` are added by the build.
-- Leave `gekocht` out of new recipes; the page then marks them as new. Set `gekocht: true` only when a person says
+  that helps to find it, not who it is for or how good it is. `vegetarisch` (for vegan recipes) and
+  `schnell` are added by the build.
+- Leave `gekocht` out of new recipes; the page then asks more clearly for feedback. Set `gekocht: true` only when a person says
   they cooked the recipe and any corrections are in.
 - `frage` asks the first cook about the one point of a new recipe we are least sure of, such as a baking time or a yield:
   one short, friendly yes/no question they can answer from what they saw or tasted, where "Ja" means the recipe is right:

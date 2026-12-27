@@ -27,5 +27,6 @@ Kleine Frikadellen aus dem Ofen, als Fingerfood oder zum Mittagessen.
 5. Kugeln auf das Blech setzen und etwa 30 Minuten backen.
 
 ## Tipps
+- Ist die Masse zu weich zum Formen, mehr Semmelbrösel unterkneten.
 - Mit Fetawürfeln oder gehackten Oliven in der Masse werden sie würziger.
 - Lassen sich am Vortag zubereiten und schmecken auch kalt.

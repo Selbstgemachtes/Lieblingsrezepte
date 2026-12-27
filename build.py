@@ -99,17 +99,15 @@ def duration(minutes):
 def complete_tags(recipe, allowed):
     """Check the written tags and add those that follow from the recipe."""
     tags = [str(tag) for tag in recipe.get("tags") or []]
-    for tag in ("schnell", "neu"):
-        if tag in tags:
-            raise RecipeError(f"'{tag}' wird automatisch vergeben, bitte weglassen")
+    if "schnell" in tags:
+        raise RecipeError("'schnell' wird automatisch vergeben, bitte weglassen")
     unknown = [tag for tag in tags if tag not in allowed]
     if unknown:
         raise RecipeError(f"unbekannte Tags: {', '.join(unknown)} (erlaubt: {', '.join(allowed)})")
     if "vegan" in tags:
         tags.append("vegetarisch")
     quick = recipe["zeit"] <= QUICK_MINUTES and not recipe.get("wartezeit")
-    automatic = (["schnell"] if quick else []) + ([] if recipe.get("gekocht") else ["neu"])
-    return [tag for tag in allowed if tag in tags] + automatic
+    return [tag for tag in allowed if tag in tags] + (["schnell"] if quick else [])
 
 
 def parse(path, categories, allowed_tags):
@@ -496,21 +494,20 @@ def feedback_html(recipe, site):
 
 def card(recipe, colour, site):
     ingredients = [text for kind, text in recipe["Zutaten"] if kind == "item"]
-    words = [recipe["titel"], recipe["kategorie"], recipe["intro"], *recipe["tags"], *ingredients]
-    badge = "" if recipe.get("gekocht") else (
-        f'<a class="neu" href="{feedback_url(recipe, site)}" '
-        f'aria-label="Neu: {html.escape(recipe["titel"])} nachgekocht? Sag uns, wie es war">Neu</a>'
-    )
+    items = [shopping_item(text, False, ingredient_names(site)) for text in ingredients]
+    both = [item[form] for item in items for form in ("name", "mehrzahl")]  # "Zwiebeln" also finds "1 Zwiebel"
+    words = [recipe["titel"], recipe["kategorie"], recipe["intro"], *recipe["tags"], *ingredients, *both]
     wait = f" + {recipe['wartezeit']}" if recipe.get("wartezeit") else ""
     note = f"{duration(recipe['zeit'])}{wait} · {recipe['aufwand']}"
     count = count_ingredients(recipe, site)
     return (
         f'<li class="karte" style="--k:{colour}" data-kategorie="{html.escape(recipe["kategorie"])}" '
         f'data-vegetarisch="{str("vegetarisch" in recipe["tags"]).lower()}" data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" '
+        f'data-tags="{html.escape(" ".join(recipe["tags"]).lower())}" '
         f'data-suche="{html.escape(search_text(words))}"><a href="rezepte/{recipe["slug"]}.html">'
         f'<strong>{html.escape(recipe["titel"])}</strong>{picture(recipe, "")}<span class="text">'
         f'<span>{html.escape(note)}<span class="zutatenzahl" hidden> · {count}&nbsp;Zutaten</span></span>'
-        f"<span>{html.escape(main_ingredients(recipe))}</span></span></a>{badge}</li>"
+        f"<span>{html.escape(main_ingredients(recipe))}</span></span></a></li>"
     )
 
 
@@ -558,9 +555,6 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
     )
     tips = "".join(f"<p>{inline(text)}</p>" for _, text in recipe["Tipps"])
     wait = f"<li>+ {html.escape(str(recipe['wartezeit']))}</li>" if recipe.get("wartezeit") else ""
-    note = "" if recipe.get("gekocht") else (
-        '<p class="hinweis">Neu: noch nicht nachgekocht. Angaben können Fehler enthalten.</p>'
-    )
     return template.substitute(
         seite=html.escape(site["titel"]),
         slug=recipe["slug"],
@@ -574,7 +568,6 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
         zeit=duration(recipe["zeit"]),
         wartezeit=wait,
         aufwand=html.escape(recipe["aufwand"]),
-        hinweis=note,
         portionen=recipe["portionen"],
         einheit=html.escape(str(recipe.get("einheit", "Portionen"))),
         zutaten=recipe["zutatenliste"],

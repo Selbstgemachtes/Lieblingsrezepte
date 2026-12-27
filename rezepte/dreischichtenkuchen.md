@@ -1,13 +1,13 @@
 ---
 titel: Dreischichtenkuchen
 kategorie: Backen
-zeit: 80
+zeit: 95
 aufwand: mittel
 portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 1 Std. abkühlen
 tags: [vegetarisch]
-frage: War der Kuchen nach 40 Minuten durchgebacken?
+frage: War der Kuchen nach 40 bis 55 Minuten durchgebacken?
 ---
 Kuchen aus dunklem Kakaoteig, Quarkcreme und hellem Biskuit.
 
@@ -46,7 +46,7 @@ Kuchen aus dunklem Kakaoteig, Quarkcreme und hellem Biskuit.
 3. Biozitrone waschen und die Schale abreiben. Mit den übrigen Zutaten für die zweite Schicht glatt rühren und auf dem dunklen Teig verteilen.
 4. Für die dritte Schicht Eier und Zucker schaumig schlagen. Öl und Wasser einrühren.
 5. Mehl und Backpulver mischen und unterheben. Den Teig vorsichtig auf der Quarkschicht verstreichen.
-6. Etwa 40 Minuten goldbraun backen. Wird die Oberfläche zu dunkel, den Kuchen abdecken.
+6. 40 bis 55 Minuten backen, bis an einem Holzstäbchen kein Teig mehr klebt. Wird die Oberfläche zu dunkel, den Kuchen abdecken.
 7. In der Form abkühlen lassen.
 
 ## Tipps

@@ -12,12 +12,12 @@ rueckmeldung: "https://tally.so/r/rDEzg5"
 # Farben dunkel genug wählen: darauf steht weiße Schrift.
 kategorien:
   Hauptgerichte: "#0f6b78"
-  Suppen: "#a4570f"
+  Suppen: "#a65400"
   Salate: "#3f7528"
-  Backen: "#7a5a3c"
-  Desserts: "#6d4a9c"
-  Fingerfood: "#2f5fa8"
-  Frühstück: "#7d6a00"
+  Backen: "#806400"
+  Desserts: "#7a3fa6"
+  Fingerfood: "#2458b8"
+  Frühstück: "#7a5a3c"
   Getränke: "#55606e"
 
 # Nur diese Tags sind erlaubt. "vegetarisch" kommt bei veganen Rezepten von selbst dazu,

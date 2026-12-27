@@ -10,8 +10,8 @@
 }
 /* The category's colour, only as a hint: on areas and in titles. Strong areas of it look like a warning. */
 :root, .karte, .rezept, .reiter button {
-  --ton: color-mix(in srgb, var(--k) 5%, #f6f6f3);
-  --tief: color-mix(in srgb, var(--k) 55%, #1d1f1c);
+  --ton: color-mix(in srgb, var(--k) 13%, #fff);
+  --tief: color-mix(in srgb, var(--k) 80%, #1d1f1c);
 }
 /* web/modus.js sets data-modus. Paper stays white. */
 @media screen {
@@ -20,8 +20,15 @@
     --grund: #141614; --feld: #252825; --schrift: #eff1ec; --leise: #adb4aa; --linie: #30342f; --fokus: #a9c8ff; --marke: #7fc7a4; --blass: #22382e;
   }
   [data-modus="dunkel"], [data-modus="dunkel"] :is(.karte, .rezept, .reiter button) {
-    --ton: color-mix(in srgb, var(--k) 9%, #222522);
-    --tief: color-mix(in srgb, var(--k) 22%, #eff1ec);
+    --ton: color-mix(in srgb, var(--k) 27%, #1c1f1c);
+    --tief: color-mix(in srgb, var(--k) 38%, #fff);
+  }
+}
+/* Where the browser can, all areas are equally pale, so that yellow doesn't turn out muddy. */
+@supports (color: oklch(from red l c h)) {
+  :root, .karte, .rezept, .reiter button { --ton: oklch(from var(--k) .95 min(c * .27, .027) h); }
+  @media screen {
+    [data-modus="dunkel"], [data-modus="dunkel"] :is(.karte, .rezept, .reiter button) { --ton: oklch(from var(--k) .3 min(c * .45, .042) h); }
   }
 }
 * { box-sizing: border-box; margin: 0; }
@@ -145,7 +152,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #backzeit { color: var(--leise); }
 /* Every other row is tinted. */
 .zutaten li, .schritte li { padding-inline: .75rem; border-radius: .6rem; }
-.zutaten li:nth-child(odd), .schritte li:nth-child(odd) { background: color-mix(in srgb, var(--ton) 75%, var(--grund)); }
+.zutaten li:nth-child(odd), .schritte li:nth-child(odd) { background: color-mix(in srgb, var(--ton) 60%, var(--grund)); }
 .menge ~ #zutaten { margin-top: 1rem; }
 #rezepte li { border-bottom: 1px solid var(--linie); }
 #rezepte li:last-child { border: 0; }

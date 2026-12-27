@@ -140,8 +140,12 @@ button:disabled { opacity: .4; cursor: default; }
 .schritte li::before { content: counter(s); color: var(--tief); font-weight: 800; }
 .tipps { margin-top: 1.75rem; }
 .tipps h2 { font-size: 1.2rem; margin-bottom: .25rem; }
-.rueckmeldung { margin-top: 1.5rem; }
-.rueckmeldung a { display: inline-block; padding: .6rem 0; }
+.rueckmeldung { margin-top: 2rem; }
+.rueckmeldung .knopf { max-width: 22rem; }
+.rueckmeldung .leise { background: var(--feld); color: var(--schrift); }
+.rueckmeldung.neu { padding: 1.1rem; border-radius: 1.1rem; background: var(--ton); }
+.rueckmeldung.neu h2 { margin-bottom: .25rem; color: var(--tief); font-size: 1.2rem; }
+.rueckmeldung.neu .knopf { margin-top: .9rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1rem; color: var(--leise); }
 .tags a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 /* The buttons float; the page fades out behind them. */

@@ -411,6 +411,18 @@ def feedback_url(recipe, site):
     return html.escape(f"{site['rueckmeldung']}?rezept={quote(recipe['titel'])}")
 
 
+def feedback_html(recipe, site):
+    """The way to the feedback form, more prominent until someone has confirmed the recipe."""
+    url = feedback_url(recipe, site)
+    if recipe.get("gekocht"):
+        return f'<p class="rueckmeldung"><a class="knopf leise" href="{url}">Rückmeldung geben</a></p>'
+    return (
+        '<section class="rueckmeldung neu"><h2>Schon nachgekocht?</h2>'
+        "<p>Dieses Rezept ist noch neu. Hat es geklappt, oder sollen wir etwas ändern?</p>"
+        f'<a class="knopf" href="{url}">Rückmeldung geben</a></section>'
+    )
+
+
 def card(recipe, colour, site):
     ingredients = [text for kind, text in recipe["Zutaten"] if kind == "item"]
     words = [recipe["titel"], recipe["kategorie"], recipe["intro"], *recipe["tags"], *ingredients]
@@ -499,7 +511,7 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
         schritte=recipe["schritte"],
         tipps=f'<section class="tipps"><h2>Tipps</h2>{tips}</section>' if tips else "",
         reste=leftovers_html(leftovers),
-        rueckmeldung=feedback_url(recipe, site),
+        rueckmeldung=feedback_html(recipe, site),
         tags=tags,
     )
 

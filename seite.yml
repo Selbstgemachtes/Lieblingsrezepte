@@ -16,6 +16,7 @@ kategorien:
   Hauptgerichte: "#0f6b78"
   Backen: "#a8325e"
   Desserts: "#6d4a9c"
+  Getränke: "#55606e"
 
 # Nur diese Tags sind erlaubt. "vegetarisch" kommt bei veganen Rezepten von selbst dazu,
 # "schnell" bei höchstens 30 Minuten ohne Wartezeit, "neu" bis im Rezept "gekocht: true" steht.

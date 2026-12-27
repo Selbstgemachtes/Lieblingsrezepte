@@ -13,7 +13,6 @@
 <script src="app.js?v=$version" defer></script>
 </head>
 <body class="rezept einkaufsliste">
-<nav><a href="index.html">‹ Alle Rezepte</a></nav>
 <main>
   <header><h1>Einkaufsliste</h1></header>
   <div id="leer" hidden>
@@ -40,7 +39,7 @@
     </section>
   </div>
 </main>
-<div id="teilen-leiste" class="leiste" hidden><button type="button" id="teilen">Liste teilen</button></div>
+<nav id="teilen-leiste" class="leiste" hidden><a class="knopf leise pfeil" href="index.html" aria-label="Alle Rezepte" title="Alle Rezepte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><button type="button" id="teilen">Liste teilen</button></nav>
 <div id="meldung" class="meldung" role="status" hidden><span></span><button type="button" id="rueckgaengig">Rückgängig</button></div>
 <script type="application/json" id="daten">$daten</script>
 </body>

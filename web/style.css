@@ -121,16 +121,11 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 
 /* Recipe page and shopping list: a tinted top, up to the edges of the screen */
 .rezept { padding-inline: max(1rem, calc((100vw - 58rem) / 2)); }
-.rezept nav, .register { position: relative; z-index: 1; }
-.rezept nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-top: calc(.5rem + env(safe-area-inset-top)); }
-.rezept nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; }
-.rezept nav button { background: none; margin-right: -.75rem; padding: 0 .75rem; font-weight: 500; }
-.rezept nav button[aria-pressed="true"] { background: var(--knopf); margin-right: 0; }
-.register { margin-top: .75rem; color: var(--tief); font-weight: 700; }
+.register { position: relative; z-index: 1; padding-top: calc(1.1rem + env(safe-area-inset-top)); color: var(--tief); font-weight: 700; }
 .rezept main { padding-bottom: 7rem; }
 .rezept header { padding-bottom: 1.25rem; border-image: conic-gradient(var(--ton) 0 0) fill 0 / 0 / 50vh 100vw 0 100vw; }
 .rezept h1 { color: var(--tief); }
-.einkaufsliste h1 { padding-top: .75rem; }
+.einkaufsliste h1 { padding-top: calc(1.25rem + env(safe-area-inset-top)); }
 .rezept header p { margin-top: .5rem; }
 .daten { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .6rem; font-weight: 600; }
 .rezept header .hinweis { font-size: .95rem; }
@@ -181,9 +176,11 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .leiste > * { pointer-events: auto; }
 .knopf { display: flex; align-items: center; justify-content: center; }
 .knopf, .leiste button, #weiter { min-height: 3.25rem; background: var(--knopf); color: #fff; }
-.leiste .knopf, .leiste button { min-width: 13rem; }
+.start .leiste .knopf { min-width: 13rem; }
 .leiste .leise { background: var(--feld); color: var(--schrift); }
-.leiste.zwei > * { flex: 1 1 auto; min-width: 0; max-width: 20rem; padding: 0; }
+.rezept .leiste > * { flex: 1 1 auto; min-width: 0; max-width: 18rem; padding: 0; }
+.rezept .leiste .pfeil { flex: none; width: 3.25rem; }
+.pfeil svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .start main { padding-bottom: 5rem; }
 
 /* Shopping list */
@@ -246,4 +243,4 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #einkaufen, .zaehler, .formen, nav, .tags, .timer, .rueckmeldung { display: none; } }
+@media print { .leiste, #einkaufen, .zaehler, .formen, .tags, .timer, .rueckmeldung { display: none; } }

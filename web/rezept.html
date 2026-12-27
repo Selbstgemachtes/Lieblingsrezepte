@@ -14,7 +14,6 @@
 <script src="../app.js?v=$version" defer></script>
 </head>
 <body class="rezept" style="--k:$farbe">
-<nav><a id="zurueck" href="../index.html">‹ Alle Rezepte</a><button type="button" id="anlassen" aria-pressed="false" hidden>Bildschirm anlassen</button></nav>
 <p class="register">$kategorie</p>
 <main>
   <header>
@@ -50,7 +49,7 @@
   $rueckmeldung
   <p class="tags">$tags</p>
 </main>
-<div class="leiste zwei"><a id="zur-liste" class="knopf leise" href="../einkaufsliste.html">Einkaufsliste</a><button type="button" id="kochen">Kochmodus starten</button></div>
+<nav class="leiste"><a id="zurueck" class="knopf leise pfeil" href="../index.html" aria-label="Alle Rezepte" title="Alle Rezepte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a id="zur-liste" class="knopf leise" href="../einkaufsliste.html">Einkaufsliste</a><button type="button" id="kochen">Kochmodus</button></nav>
 <div id="timer-seite"><ul id="timer" class="timer" aria-label="Timer" hidden></ul></div>
 <dialog id="kochmodus" aria-label="Kochmodus">
   <div class="kopfzeile">

@@ -6,16 +6,16 @@ einsenden: "https://tally.so/r/Z9JqD0"
 # Adresse des Formulars hinter "Nachgekocht?". Der Name des Rezepts wird angehängt.
 rueckmeldung: "https://tally.so/r/rDEzg5"
 
-# Reihenfolge = Reihenfolge der Reiter auf der Startseite.
+# Reihenfolge = Reihenfolge der Reiter auf der Startseite, das Alltägliche zuerst.
 # Farben dunkel genug wählen: darauf steht weiße Schrift.
 kategorien:
-  Frühstück: "#7d6a00"
+  Hauptgerichte: "#0f6b78"
   Suppen: "#a4570f"
   Salate: "#3f7528"
-  Fingerfood: "#2f5fa8"
-  Hauptgerichte: "#0f6b78"
   Backen: "#7a5a3c"
   Desserts: "#6d4a9c"
+  Fingerfood: "#2f5fa8"
+  Frühstück: "#7d6a00"
   Getränke: "#55606e"
 
 # Nur diese Tags sind erlaubt. "vegetarisch" kommt bei veganen Rezepten von selbst dazu,

@@ -55,8 +55,10 @@ button:disabled { opacity: .4; cursor: default; }
 #modus { display: grid; place-items: center; width: 2.75rem; padding: 0; background: none; }
 #modus::before { content: ""; width: 1.2rem; height: 1.2rem; border: 2px solid var(--leise); border-radius: 50%; background: linear-gradient(90deg, var(--leise) 50%, transparent 50%); }
 .suche { position: sticky; top: 0; z-index: 2; padding-block: .5rem .25rem; background: var(--grund); }
+.feld { display: flex; gap: .5rem; }
+.feld button { flex: none; min-height: 3rem; }
 .suche input {
-  width: 100%; height: 3rem; padding: 0 1rem; border: 0; border-radius: .8rem;
+  flex: 1; min-width: 0; height: 3rem; padding: 0 1rem; border: 0; border-radius: .8rem;
   background: var(--feld); color: var(--schrift); font: inherit; -webkit-appearance: none; appearance: none;
 }
 .suche input::placeholder { color: var(--leise); opacity: 1; }

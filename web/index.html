@@ -16,7 +16,10 @@
   <div class="oben"><a href="$einsenden" aria-label="Rezept einsenden">Einsenden</a><button type="button" id="modus"></button></div>
 </header>
 <div class="suche" role="search">
-  <input id="suche" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" autocomplete="off" enterkeyhint="search">
+  <div class="feld">
+    <input id="suche" type="search" placeholder="Rezept oder Zutat" aria-label="Rezept oder Zutat suchen" autocomplete="off" enterkeyhint="search">
+    <button type="button" id="vegetarisch" aria-label="Nur vegetarische Rezepte" aria-pressed="false">Vegetarisch</button>
+  </div>
   <div class="reiter" role="group" aria-label="Kategorie">
     <button type="button" data-kategorie="" aria-pressed="true">Alle</button>$reiter
   </div>
@@ -37,8 +40,8 @@
 $karten
   </ul>
   <div id="leer" class="leer" hidden>
-    <p>Dazu gibt es noch kein Rezept.</p>
-    <button type="button" id="zuruecksetzen">Alle Rezepte zeigen</button>
+    <p></p>
+    <button type="button" id="zuruecksetzen"></button>
   </div>
 </main>
 <div id="zur-liste" class="leiste"><a class="knopf" href="einkaufsliste.html">Einkaufsliste</a></div>

@@ -423,7 +423,7 @@ def card(recipe, colour, site):
     count = count_ingredients(recipe, site)
     return (
         f'<li class="karte" style="--k:{colour}" data-kategorie="{html.escape(recipe["kategorie"])}" '
-        f'data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" '
+        f'data-vegetarisch="{str("vegetarisch" in recipe["tags"]).lower()}" data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" '
         f'data-suche="{html.escape(search_text(words))}"><a href="rezepte/{recipe["slug"]}.html">'
         f'<strong>{html.escape(recipe["titel"])}</strong>{picture(recipe, "")}<span class="text">'
         f'<span>{html.escape(note)}<span class="zutatenzahl" hidden> · {count}&nbsp;Zutaten</span></span>'
@@ -434,9 +434,12 @@ def card(recipe, colour, site):
 def leftovers_html(leftovers):
     lines = []
     for name, others in leftovers:
-        links = ", ".join(f'<a href="{other["slug"]}.html">{html.escape(other["titel"])}</a>' for other in others)
-        lines.append(f"<p>{html.escape(name)} übrig? Passt in: {links}</p>")
-    return f'<section class="tipps"><h2>Reste</h2>{"".join(lines)}</section>' if lines else ""
+        links = ", ".join(
+            f'<a href="{other["slug"]}.html" data-vegetarisch="{str("vegetarisch" in other["tags"]).lower()}">'
+            f'{html.escape(other["titel"])}</a>' for other in others
+        )
+        lines.append(f"<p>{html.escape(name)} übrig? Passt in: <span>{links}</span></p>")
+    return f'<section class="tipps" id="reste"><h2>Reste</h2>{"".join(lines)}</section>' if lines else ""
 
 
 def steps_html(recipe, names):

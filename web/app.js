@@ -22,6 +22,11 @@ function saveList(list) {
   }
 }
 
+// "Only vegetarian" is chosen on the start page and stays on until it is switched off there.
+function onlyVegetarian() {
+  try { return localStorage.getItem("vegetarisch") === "ja"; } catch { return false; }
+}
+
 // Also after going back and after changes in another tab.
 function onListChange(update) {
   window.addEventListener("pageshow", update);
@@ -33,6 +38,8 @@ function startPage() {
   modus.show();
   const input = $("suche");
   const sorting = $("sortieren");
+  const vegetarianButton = $("vegetarisch");
+  let vegetarian = onlyVegetarian();
   const cards = [...document.querySelectorAll(".karte")];
   const tabs = [...document.querySelectorAll(".reiter button")];
   const params = new URLSearchParams(location.search);
@@ -54,14 +61,18 @@ function startPage() {
     const terms = input.value.normalize("NFC").toLowerCase().replaceAll("ß", "ss").split(/\s+/).filter(Boolean);
     let count = 0;
     for (const card of cards) {
-      const hit = (!category || card.dataset.kategorie === category)
+      const hit = (!vegetarian || card.dataset.vegetarisch === "true")
+        && (!category || card.dataset.kategorie === category)
         && terms.every((term) => card.dataset.suche.includes(term));
       card.hidden = !hit;
       count += hit;
     }
     for (const tab of tabs) tab.setAttribute("aria-pressed", tab.dataset.kategorie === category);
     $("anzahl").textContent = count === 1 ? "1 Rezept" : `${count} Rezepte`;
+    vegetarianButton.setAttribute("aria-pressed", vegetarian);
     $("leer").hidden = count > 0;
+    $("leer").firstElementChild.textContent = `Dazu gibt es noch kein ${vegetarian ? "vegetarisches " : ""}Rezept.`;
+    $("zuruecksetzen").textContent = `Alle ${vegetarian ? "vegetarischen " : ""}Rezepte zeigen`;
 
     // Keep the filter in the address so that going back restores it.
     const query = new URLSearchParams();
@@ -81,6 +92,15 @@ function startPage() {
   });
   if (category) tabs.find((tab) => tab.dataset.kategorie === category).scrollIntoView({ block: "nearest", inline: "center" });
   $("zuruecksetzen").addEventListener("click", () => { input.value = ""; category = ""; update(); });
+  vegetarianButton.addEventListener("click", () => {
+    vegetarian = !vegetarian;
+    try {
+      if (vegetarian) localStorage.setItem("vegetarisch", "ja");
+      else localStorage.removeItem("vegetarisch");
+    } catch { /* storage blocked: only for this page */ }
+    update();
+  });
+  window.addEventListener("storage", () => { vegetarian = onlyVegetarian(); update(); });
   sort();
   update();
 
@@ -120,6 +140,16 @@ function tinName(unit, size) {
   return unit.replace(/Ø \d+/, `Ø ${size}`);
 }
 
+// Suggest only vegetarian recipes for what is left over.
+function hideMeatLeftovers() {
+  for (const line of document.querySelectorAll("#reste p")) {
+    const links = [...line.querySelectorAll('[data-vegetarisch="true"]')];
+    if (links.length) line.querySelector("span").replaceChildren(...links.flatMap((link, index) => (index ? [", ", link] : [link])));
+    else line.remove();
+  }
+  if (!document.querySelector("#reste p")) $("reste")?.remove();
+}
+
 function recipePage() {
   // Return to the filtered list instead of opening a fresh one.
   $("zurueck").addEventListener("click", (event) => {
@@ -131,6 +161,8 @@ function recipePage() {
       history.back();
     }
   });
+
+  if (onlyVegetarian()) hideMeatLeftovers();
 
   const { basis, rezept } = document.querySelector(".menge").dataset;
   const base = Number(basis);

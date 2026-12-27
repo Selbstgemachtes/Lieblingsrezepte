@@ -193,15 +193,58 @@ def shopping_item(text, optional, names):
     }
 
 
-def shopping_data(recipes, site):
-    """Everything the shopping list page needs, as JSON for a script element."""
+def ingredient_names(site):
+    """The spellings from seite.yml that make equal ingredients comparable."""
     settings = site.get("einkaufsliste") or {}
     plurals = settings.get("mehrzahl") or {}
-    names = {
+    return {
         "mehrzahl": plurals,
         "einzahl": {many: one for one, many in plurals.items()},
         "gleich": settings.get("gleich") or {},
     }
+
+
+def is_left_over(uses, pack):
+    """Tell whether a recipe leaves part of a pack: a number is g or ml, a word is the unit it is bought in."""
+    if any(not use["menge"] for use in uses):
+        return False  # without an amount nobody knows
+    total = sum(use["menge"] for use in uses)
+    units = {use["einheit"] or "Stück" for use in uses}
+    if units <= {"g", "ml"}:
+        return not isinstance(pack, (int, float)) or total % pack != 0
+    if units <= {"Bund", "Stück", "Dose", "Becher", "Glas", "Päckchen"}:
+        return total % 1 != 0
+    return True  # some stems, leaves or spoons of a pack
+
+
+def find_leftovers(recipes, site):
+    """For each recipe, what it leaves over and which other recipes use that, the one that needs most first."""
+    settings, names = site.get("reste") or {}, ingredient_names(site)
+    packs, counterparts = settings.get("packung") or {}, settings.get("bleibt") or {}
+    uses = {}
+    for recipe in recipes:
+        found = uses[recipe["slug"]] = {}
+        for kind, text in recipe["Zutaten"]:
+            if kind == "item":
+                item = shopping_item(text, False, names)
+                found.setdefault(item["name"], []).append(item)
+    result = {}
+    for recipe in recipes:
+        found = uses[recipe["slug"]]
+        rest = [counterparts[name] for name in found if name in counterparts and counterparts[name] not in found]
+        rest += [name for name in found if name in packs and is_left_over(found[name], packs[name])]
+        result[recipe["slug"]] = pairs = []
+        for name in rest:
+            others = [other for other in recipes if other is not recipe and name in uses[other["slug"]]]
+            others.sort(key=lambda other: -sum(use["menge"] or 0 for use in uses[other["slug"]][name]))
+            if others:
+                pairs.append((name, others))
+    return result
+
+
+def shopping_data(recipes, site):
+    """Everything the shopping list page needs, as JSON for a script element."""
+    names = ingredient_names(site)
     data = {}
     for recipe in recipes:
         items, optional = [], False
@@ -212,7 +255,7 @@ def shopping_data(recipes, site):
             item = shopping_item(text, optional, names)
             if item["name"] == "Wasser":
                 continue
-            if item["menge"] and not item["einheit"] and item["name"] not in plurals:
+            if item["menge"] and not item["einheit"] and item["name"] not in names["mehrzahl"]:
                 print(f"Hinweis: {recipe['slug']}: Mehrzahl von '{item['name']}' fehlt in seite.yml")
             items.append(item)
         data[recipe["slug"]] = {
@@ -250,7 +293,15 @@ def card(recipe, colour):
     )
 
 
-def recipe_page(template, recipe, colour, site, version):
+def leftovers_html(leftovers):
+    lines = []
+    for name, others in leftovers:
+        links = ", ".join(f'<a href="{other["slug"]}.html">{html.escape(other["titel"])}</a>' for other in others)
+        lines.append(f"<p>{html.escape(name)} übrig? Passt in: {links}</p>")
+    return f'<section class="tipps"><h2>Reste</h2>{"".join(lines)}</section>' if lines else ""
+
+
+def recipe_page(template, recipe, leftovers, colour, site, version):
     tags = "".join(
         f'<a href="../index.html?q={html.escape(tag)}">{html.escape(tag)}</a>' for tag in recipe["tags"]
     )
@@ -277,6 +328,7 @@ def recipe_page(template, recipe, colour, site, version):
         zutaten=ingredients_html(recipe),
         schritte="".join(f"<li><p>{inline(text)}</p></li>" for _, text in recipe["Zubereitung"]),
         tipps=f'<section class="tipps"><h2>Tipps</h2>{tips}</section>' if tips else "",
+        reste=leftovers_html(leftovers),
         tags=tags,
     )
 
@@ -303,10 +355,11 @@ def main():
     # A new address after each change, so that no browser combines a new page with an old script.
     version = hashlib.sha256(b"".join((OUT / name).read_bytes() for name in ("style.css", "app.js"))).hexdigest()[:8]
     page = Template((ROOT / "web/rezept.html").read_text(encoding="utf-8"))
+    leftovers = find_leftovers(recipes, site)
     for recipe in recipes:
         colour = categories[recipe["kategorie"]]
         (OUT / "rezepte" / f"{recipe['slug']}.html").write_text(
-            recipe_page(page, recipe, colour, site, version), encoding="utf-8"
+            recipe_page(page, recipe, leftovers[recipe["slug"]], colour, site, version), encoding="utf-8"
         )
 
     used = {recipe["kategorie"] for recipe in recipes}

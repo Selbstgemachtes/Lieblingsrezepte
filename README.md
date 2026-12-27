@@ -40,6 +40,8 @@ Ein Satz zum Rezept.
   es nachgekocht hat und Fehler korrigiert sind.
 - Die Einkaufsliste zählt Zutaten mit gleichem Namen zusammen. Mehrzahl ("Zwiebel", "Zwiebeln") und andere
   Schreibweisen stehen in `seite.yml` unter `einkaufsliste`. Fehlt eine Mehrzahl, meldet das der Build.
+- Die Zeile "Reste" unter einem Rezept (z. B. "Eiweiß übrig?") entsteht von selbst aus den Zutaten. Sie erscheint nur,
+  wenn ein anderes Rezept den Rest braucht. Was als Rest zählt, steht in `seite.yml` unter `reste`.
 - Die Seite ist öffentlich: Texte und Fotos aus Büchern oder von anderen Seiten nicht übernehmen,
   Zubereitung in eigenen Worten schreiben. Handyfotos vorher ohne Standortdaten exportieren und verkleinern.
 

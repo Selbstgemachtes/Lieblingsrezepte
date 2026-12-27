@@ -57,3 +57,21 @@ einkaufsliste:
     Knoblauch: Knoblauchzehe
     längliche Schalotten: Schalotte
     mittelgroße Kartoffeln: Kartoffel
+
+# Für die Zeile "Reste" unter einem Rezept. Sie erscheint nur, wenn ein anderes Rezept den Rest braucht.
+reste:
+  # Wer das eine braucht, behält das andere übrig.
+  bleibt:
+    Eigelb: Eiweiß
+    Eiweiß: Eigelb
+  # Was angebrochen schnell verdirbt, und wie man es kauft: Bund, Stück oder Inhalt in g oder ml.
+  packung:
+    Basilikum: Bund
+    Dill: Bund
+    Koriander: Bund
+    Petersilie: Bund
+    Weißkohl: Stück
+    Kokosmilch: 400
+    Sauerrahm: 200
+    Schlagsahne: 200
+    Schmand: 200

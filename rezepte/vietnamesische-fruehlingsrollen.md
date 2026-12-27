@@ -40,7 +40,7 @@ Knusprige Rollen mit Schweinehack, Glasnudeln und scharfem Limettendip.
 4. Reispapier nacheinander 1 bis 2 Minuten in Wasser einweichen, bis es biegsam ist.
 5. Je 1 EL Füllung als Streifen auf den unteren Rand des Reispapiers legen. Den Rand darüberschlagen und die Seiten einklappen. Straff aufrollen, damit keine Luft in der Rolle bleibt.
 6. Rollen in der Heißluftfritteuse bei 180 °C 15 Minuten knusprig garen, bei Bedarf in mehreren Durchgängen.
-7. Inzwischen für den Dip den Zucker im heißen Wasser auflösen. Knoblauch und Chili fein hacken und mit Fischsauce, Reisessig und Limettensaft unterrühren.
+7. Inzwischen für den Dip den Zucker im heißen Wasser auflösen. Knoblauch und Chili fein hacken und mit Fischsauce, Reisessig und Limettensaft unterrühren. {1 EL Zucker, Wasser, Fischsauce, Reisessig, Limettensaft, 1 Knoblauchzehe, Thai-Chili}
 8. Frühlingsrollen heiß mit dem Dip servieren.
 
 ## Tipps

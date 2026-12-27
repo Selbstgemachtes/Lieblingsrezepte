@@ -85,6 +85,25 @@ function formatAmount(value) {
   return value.toLocaleString("de-DE", { maximumFractionDigits: value < 1 ? 2 : 1 });
 }
 
+// Half an egg or a quarter spoon can be measured, 1.18 can't. Only needed for another tin.
+function roundAmount(value, step) {
+  return step ? Math.max(step, Math.round(value / step) * step) : value;
+}
+
+// The list stores only portions of the original recipe, so 0.85 can mean one smaller tin.
+// Find the tin that makes a whole or half number of cakes, the original one first.
+function findTin(portions, original, sizes) {
+  for (const size of [original, ...sizes]) {
+    const count = portions / (size / original) ** 2;
+    if (Math.abs(count * 2 - Math.round(count * 2)) < 1e-6) return { size, count: Math.round(count * 2) / 2 };
+  }
+  return { size: original, count: portions };
+}
+
+function tinName(unit, size) {
+  return unit.replace(/Ø \d+/, `Ø ${size}`);
+}
+
 function recipePage() {
   // Return to the filtered list instead of opening a fresh one.
   $("zurueck").addEventListener("click", (event) => {
@@ -99,19 +118,35 @@ function recipePage() {
 
   const { basis, rezept } = document.querySelector(".menge").dataset;
   const base = Number(basis);
-  let portions = base;
-  function scale(next) {
-    portions = Math.max(next, Math.min(1, base / 2));
-    const factor = portions / base;
-    $("portionen").textContent = formatAmount(portions);
+  const tins = [...document.querySelectorAll("[data-form]")];
+  const originalTin = Number(document.querySelector(".formen")?.dataset.original);
+  const unit = $("einheit").textContent;
+  let portions = base; // of the original recipe
+  let count = base; // of what the counter shows, for a cake the number of tins
+  let tin = originalTin;
+  function scale(next, nextTin = tin) {
+    count = Math.max(next, Math.min(1, base / 2));
+    tin = nextTin;
+    portions = tin ? count * (tin / originalTin) ** 2 : count;
+    $("portionen").textContent = formatAmount(count);
     for (const amount of document.querySelectorAll("[data-menge]")) {
-      amount.textContent = formatAmount(amount.dataset.menge * factor);
+      const value = amount.dataset.menge * portions / base;
+      amount.textContent = formatAmount(tin === originalTin || !tin ? value : roundAmount(value, Number(amount.dataset.rundung)));
     }
     for (const button of document.querySelectorAll("[data-faktor]")) {
-      button.setAttribute("aria-pressed", Number(button.dataset.faktor) === factor);
+      button.setAttribute("aria-pressed", Number(button.dataset.faktor) === count / base);
     }
-    document.querySelector('[data-schritt="-1"]').disabled = portions <= 1;
+    document.querySelector('[data-schritt="-1"]').disabled = count <= 1;
+    if (tin) showTin();
     showListButton();
+  }
+  function showTin() {
+    $("einheit").textContent = tinName(unit, tin);
+    for (const button of tins) button.setAttribute("aria-pressed", Number(button.dataset.form) === tin);
+    $("backzeit").hidden = tin === originalTin;
+    $("backzeit").textContent = tin < originalTin
+      ? `Die Backzeit gilt für ${originalTin} cm. Der kleinere Kuchen ist meist früher fertig.`
+      : `Die Backzeit gilt für ${originalTin} cm. Der größere Kuchen braucht meist etwas länger.`;
   }
   function showListButton() {
     const { rezepte } = loadList();
@@ -134,16 +169,171 @@ function recipePage() {
   for (const button of document.querySelectorAll("[data-faktor]")) {
     button.addEventListener("click", () => scale(base * button.dataset.faktor));
   }
+  for (const button of tins) button.addEventListener("click", () => scale(count, Number(button.dataset.form)));
   for (const button of document.querySelectorAll("[data-schritt]")) {
     button.addEventListener("click", () => {
       const step = Number(button.dataset.schritt);
-      scale(step > 0 ? Math.floor(portions) + 1 : Math.ceil(portions) - 1);
+      scale(step > 0 ? Math.floor(count) + 1 : Math.ceil(count) - 1);
     });
   }
   // Cook the amount that was bought.
-  scale(loadList().rezepte[rezept] || base);
+  const bought = loadList().rezepte[rezept] || base;
+  if (originalTin) {
+    const found = findTin(bought, originalTin, tins.map((button) => Number(button.dataset.form)));
+    scale(found.count, found.size);
+  } else scale(bought);
   const screenOn = keepScreenOn();
-  cookingMode(screenOn);
+  cookingMode(screenOn, kitchenTimers(rezept, screenOn));
+}
+
+// The times named in a step, in minutes. Of "50 bis 60 Minuten" the shorter one, to look in time.
+function timesIn(text) {
+  const number = "(\\d+(?:,\\d+)?)";
+  const pattern = new RegExp(`${number}(?:\\s*(?:bis|-|–)\\s*\\d+(?:,\\d+)?)?\\s*(Minute|Stunde)n?(?:\\s+(?:und\\s+)?(\\d+)\\s*Minuten?)?`, "g");
+  const times = [...text.matchAll(pattern)].map(([, first, unit, rest]) =>
+    Number(first.replace(",", ".")) * (unit === "Stunde" ? 60 : 1) + Number(rest || 0));
+  return [...new Set(times)];
+}
+
+function minutesText(minutes) {
+  const hours = Math.floor(minutes / 60);
+  return [hours && `${hours} Std.`, minutes % 60 && `${minutes % 60} Min.`].filter(Boolean).join(" ");
+}
+
+// Timers go on when cooking mode is closed or the page is reloaded. A web page can ring only while it is open.
+function kitchenTimers(recipe, screenOn) {
+  const list = $("timer");
+  const ringFor = 60_000;
+  let timers = [];
+  let ticking = 0;
+  let audio = null;
+  let lastRing = 0;
+  let offered = []; // the buttons of the step on screen
+
+  try {
+    const stored = JSON.parse(localStorage.getItem("timer"));
+    // One that ended long ago was forgotten, not missed.
+    if (stored?.rezept === recipe) timers = stored.timer.filter((timer) => timer.ende > Date.now() - 3_600_000);
+  } catch { /* storage blocked or unreadable */ }
+
+  function save() {
+    try {
+      if (timers.length) localStorage.setItem("timer", JSON.stringify({ rezept: recipe, timer: timers }));
+      else if (JSON.parse(localStorage.getItem("timer"))?.rezept === recipe) localStorage.removeItem("timer");
+    } catch { /* works without, until the page is closed */ }
+  }
+
+  // Phones allow sound only after a tap, so this is called from the button that starts a timer.
+  function prepareSound() {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback"; // also with the iPhone's mute switch on
+      audio ||= new AudioContext();
+      audio.resume();
+    } catch { /* silent, but still visible */ }
+  }
+
+  function ring() {
+    navigator.vibrate?.([300, 150, 300]);
+    if (!audio) return;
+    audio.resume();
+    for (const delay of [0, 0.25, 0.5]) {
+      const tone = audio.createOscillator();
+      const volume = audio.createGain();
+      const start = audio.currentTime + delay;
+      tone.frequency.value = 880;
+      volume.gain.setValueAtTime(0.5, start);
+      volume.gain.exponentialRampToValueAtTime(0.001, start + 0.2);
+      tone.connect(volume).connect(audio.destination);
+      tone.start(start);
+      tone.stop(start + 0.2);
+    }
+  }
+
+  function clock(milliseconds) {
+    const seconds = Math.ceil(milliseconds / 1000);
+    const parts = [Math.floor(seconds / 60) % 60, seconds % 60].map((part) => String(part).padStart(2, "0"));
+    return seconds >= 3600 ? `${Math.floor(seconds / 3600)}:${parts.join(":")}` : parts.join(":");
+  }
+
+  function tick() {
+    const now = Date.now();
+    for (const [index, timer] of timers.entries()) {
+      const row = list.children[index];
+      const over = timer.ende <= now;
+      row.classList.toggle("fertig", over);
+      row.querySelector("b").textContent = over ? "Zeit ist um" : clock(timer.ende - now);
+      row.querySelector(".aus").textContent = over ? "OK" : "Stopp";
+      if (over && !timer.gemeldet) {
+        timer.gemeldet = true;
+        row.querySelector("[role=alert]").textContent = `Schritt ${timer.schritt}: Zeit ist um`;
+      }
+    }
+    if (timers.some((timer) => timer.ende <= now && now - timer.ende < ringFor) && now - lastRing > 1900) {
+      lastRing = now;
+      ring();
+    }
+  }
+
+  function show() {
+    list.hidden = !timers.length;
+    list.replaceChildren(...timers.map((timer) => {
+      const row = document.createElement("li");
+      row.innerHTML = '<span></span><b role="timer"></b><button type="button" class="mehr">+1 Min.</button>'
+        + '<button type="button" class="aus"></button><i role="alert"></i>';
+      row.firstElementChild.textContent = `Schritt ${timer.schritt}`;
+      row.querySelector(".mehr").addEventListener("click", () => {
+        prepareSound();
+        timer.ende = Math.max(timer.ende, Date.now()) + 60_000;
+        timer.gemeldet = false;
+        update();
+      });
+      row.querySelector(".aus").addEventListener("click", () => {
+        timers = timers.filter((other) => other !== timer);
+        update();
+      });
+      return row;
+    }));
+    clearInterval(ticking);
+    if (timers.length) ticking = setInterval(tick, 250);
+    tick();
+    screenOn.set("timer", timers.length > 0);
+    showOffered();
+  }
+
+  // A time that is already running can't be started twice.
+  function showOffered() {
+    for (const { button, step, minutes } of offered) {
+      button.disabled = timers.some((timer) => timer.schritt === step && timer.minuten === minutes);
+    }
+  }
+
+  function update() {
+    save();
+    show();
+  }
+
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tick(); });
+  show();
+
+  return {
+    moveTo(place) { place.append(list); },
+    // The buttons for the times a step names.
+    buttons(step, text) {
+      offered = timesIn(text).map((minutes) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = `Timer ${minutesText(minutes)}`;
+        button.addEventListener("click", () => {
+          prepareSound();
+          timers.push({ schritt: step, minuten: minutes, ende: Date.now() + minutes * 60_000 });
+          update();
+        });
+        return { button, step, minutes };
+      });
+      showOffered();
+      return offered.map(({ button }) => button);
+    },
+  };
 }
 
 // The button and cooking mode can each ask for the screen to stay on;
@@ -200,13 +390,46 @@ function keepScreenOn() {
   return { set };
 }
 
-function cookingMode(screenOn) {
+function cookingMode(screenOn, timers) {
   const dialog = $("kochmodus");
   const steps = [...document.querySelectorAll(".schritte li p")];
   const ingredients = $("zutaten");
+  const lines = [...ingredients.querySelectorAll("li")];
   const home = ingredients.parentElement;
   let current = 0;
   let showList = false;
+
+  // What this step needs, with the amounts as converted above, and its timers.
+  function details(step) {
+    const parts = [];
+    const used = step.parentElement.dataset.zutaten;
+    if (used) {
+      const list = document.createElement("ul");
+      list.className = "dazu";
+      list.setAttribute("aria-label", "Zutaten für diesen Schritt");
+      for (const index of used.split(" ")) {
+        const item = document.createElement("li");
+        item.append(...lines[index].querySelector("span").cloneNode(true).childNodes);
+        list.append(item);
+      }
+      parts.push(list);
+    }
+    const buttons = timers.buttons(current + 1, step.textContent);
+    if (buttons.length) {
+      const row = document.createElement("div");
+      row.className = "zeiten";
+      row.append(...buttons);
+      parts.push(row);
+    }
+    const note = $("backzeit");
+    if (note && !note.hidden && /\bbacken\b/i.test(step.textContent)) {
+      const text = document.createElement("p");
+      text.className = "backzeit";
+      text.textContent = note.textContent;
+      parts.push(text);
+    }
+    return parts;
+  }
 
   function show() {
     // The real list moves into the dialog, so ticks and amounts stay in sync.
@@ -215,7 +438,10 @@ function cookingMode(screenOn) {
       home.append(ingredients);
       const text = steps[current].cloneNode(true);
       text.className = "gross";
-      $("schritt").replaceChildren(text);
+      const page = document.createElement("div");
+      page.className = "seite";
+      page.append(text, ...details(steps[current]));
+      $("schritt").replaceChildren(page);
     }
     $("schritt").scrollTop = 0;
     $("stand").textContent = showList ? "Zutaten" : `Schritt ${current + 1} von ${steps.length}`;
@@ -227,6 +453,7 @@ function cookingMode(screenOn) {
 
   function close() {
     home.append(ingredients);
+    timers.moveTo($("timer-seite"));
     if (dialog.open) dialog.close();
     screenOn.set("kochmodus", false);
   }
@@ -234,6 +461,7 @@ function cookingMode(screenOn) {
   $("kochen").addEventListener("click", () => {
     showList = false;
     dialog.showModal();
+    timers.moveTo($("timer-kochmodus"));
     // A history entry lets the phone's back gesture leave cooking mode only.
     history.pushState({ kochmodus: true }, "");
     show();
@@ -339,21 +567,24 @@ function shoppingPage() {
   function recipeRow(slug) {
     const recipe = data.rezepte[slug];
     const portions = list.rezepte[slug];
-    const step = recipe.portionen >= 20 ? recipe.portionen / 2 : 1;
+    const tin = recipe.form && findTin(portions, recipe.form, data.formen);
+    const step = tin ? (tin.size / recipe.form) ** 2 : recipe.portionen >= 20 ? recipe.portionen / 2 : 1;
+    const steps = tin ? tin.count : portions / step;
     const set = (next) => { list.rezepte[slug] = next; saveList(list); show(); };
-    const less = element("button", { type: "button", textContent: "−", disabled: portions <= step });
+    const less = element("button", { type: "button", textContent: "−", disabled: steps <= 1 });
     const more = element("button", { type: "button", textContent: "+" });
     const remove = element("button", { type: "button", className: "entfernen", textContent: "Entfernen" });
     less.setAttribute("aria-label", `Weniger ${recipe.titel}`);
     more.setAttribute("aria-label", `Mehr ${recipe.titel}`);
     remove.setAttribute("aria-label", `${recipe.titel} entfernen`);
-    less.addEventListener("click", () => set((Math.ceil(portions / step) - 1) * step));
-    more.addEventListener("click", () => set((Math.floor(portions / step) + 1) * step));
+    less.addEventListener("click", () => set((Math.ceil(steps) - 1) * step));
+    more.addEventListener("click", () => set((Math.floor(steps) + 1) * step));
     remove.addEventListener("click", () => change(`${recipe.titel} entfernt.`, () => { delete list.rezepte[slug]; }));
     return element("li", {},
       element("div", { className: "zeile" }, element("a", { href: `rezepte/${slug}.html`, textContent: recipe.titel }), remove),
       element("div", { className: "zaehler" }, less,
-        element("output", {}, element("b", { textContent: formatAmount(portions) }), ` ${recipe.einheit}`), more));
+        element("output", {}, element("b", { textContent: formatAmount(tin ? tin.count : portions) }),
+          ` ${tin ? tinName(recipe.einheit, tin.size) : recipe.einheit}`), more));
   }
 
   function show() {

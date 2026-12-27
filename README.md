@@ -36,6 +36,11 @@ Ein Satz zum Rezept.
 
 - Mengen am Zeilenanfang der Zutaten werden umgerechnet, Mengen in der Zubereitung nicht.
   Dort also besser "das Mehl" statt "300 g Mehl" schreiben.
+- Der Kochmodus zeigt zu jedem Schritt die Zutaten mit Menge. Der Build ordnet sie nach dem Namen dem ersten Schritt
+  zu, der sie nennt. Ist das nicht eindeutig oder falsch, stehen die Zutaten in geschweiften Klammern am Ende des
+  Schritts: `3. Den Zucker unterrühren. {240 g Zucker}`. Die Klammern erscheinen nicht auf der Seite.
+- Zeiten in einem Schritt ("10 bis 15 Minuten", "1 Stunde") bekommen im Kochmodus von selbst einen Timer.
+- Bei `einheit: Springform (Ø 26 cm)` lässt sich auf der Seite eine andere Größe wählen.
 - Ohne `gekocht: true` ist ein Rezept auf der Seite als "Neu" markiert. Die Zeile kommt dazu, sobald jemand
   es nachgekocht hat und Fehler korrigiert sind.
 - Die Einkaufsliste zählt Zutaten mit gleichem Namen zusammen. Mehrzahl ("Zwiebel", "Zwiebeln") und andere

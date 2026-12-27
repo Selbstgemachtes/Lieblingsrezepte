@@ -94,7 +94,12 @@ button:disabled { opacity: .4; cursor: default; }
 .karte:has(.neu) .text > span:last-child { padding-right: 2.75rem; }
 .karte:has(.neu):has(.foto) > a:first-child { padding-bottom: 2.75rem; }
 @media (hover: hover) {
-  .karte > a:first-child:hover strong, .karte .neu:hover, .oben a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  /* A soft glow in the category's colour */
+  .karte > a:first-child { transition: background .2s, box-shadow .2s; }
+  .karte > a:first-child:hover { background: color-mix(in srgb, var(--k) 9%, var(--ton)); box-shadow: 0 0 1.75rem color-mix(in srgb, var(--k) 32%, transparent); }
+  .reiter button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
+  .karte .neu:hover { background: radial-gradient(closest-side, color-mix(in srgb, var(--k) 24%, transparent), transparent); }
+  .oben a:hover { color: var(--schrift); }
 }
 .leer { padding: 2rem 0; text-align: center; }
 .leer button { margin-top: 1rem; }

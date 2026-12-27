@@ -417,9 +417,10 @@ function kitchenTimers(recipe, screenOn) {
   };
 }
 
-// Running timers and cooking mode can each ask for the screen to stay on;
-// it may switch off again only when neither does.
+// The switch, cooking mode and running timers can each ask for the screen to stay on;
+// it may turn off again only when none of them does.
 function keepScreenOn() {
+  const button = $("anlassen");
   const wanted = new Set();
   let lock = null;
   let pending = false;
@@ -444,7 +445,16 @@ function keepScreenOn() {
       lock = next;
       // The browser releases the lock whenever the page is hidden.
       next.addEventListener("release", () => { if (lock === next) { lock = null; show(); } });
-    } catch { /* refused, for example in battery saver */ }
+    } catch {
+      // Refused, for example in battery saver.
+      if (wanted.delete("schalter")) {
+        const label = button.nextSibling;
+        const text = label.data;
+        button.checked = false;
+        label.data = "Geht gerade nicht";
+        setTimeout(() => { label.data = text; }, 3000);
+      }
+    }
     pending = false;
     if (lock && !wanted.size) return update();
     show();
@@ -456,6 +466,8 @@ function keepScreenOn() {
     update();
   }
 
+  button.parentElement.hidden = !navigator.wakeLock;
+  button.addEventListener("change", () => set("schalter", button.checked));
   document.addEventListener("visibilitychange", update);
   return { set };
 }

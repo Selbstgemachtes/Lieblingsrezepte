@@ -135,7 +135,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .menge { display: grid; gap: .75rem; margin-bottom: .75rem; }
 .titelzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
 .titelzeile h2 { margin: 0; }
-.spalten > section > h2 { display: flex; align-items: center; min-height: 2.75rem; margin-bottom: .5rem; }
+.spalten > section > .titelzeile { min-height: 2.75rem; margin-bottom: .5rem; }
 /* What changes something is green, so that it can't be taken for a row of the list. */
 .zaehler { display: flex; align-items: center; gap: .6rem; }
 .zaehler button { width: 2.75rem; padding: 0; border-radius: 50%; font-size: 1.5rem; }
@@ -243,4 +243,4 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #einkaufen, .zaehler, .formen, .tags, .timer, .rueckmeldung { display: none; } }
+@media print { .leiste, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung { display: none; } }

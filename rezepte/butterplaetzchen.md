@@ -21,7 +21,7 @@ Ausgestochene Plätzchen aus Mürbeteig mit viel Butter.
 - 1 Eigelb (zum Bestreichen, nach Wunsch)
 
 ## Zubereitung
-1. Alle Zutaten für den Teig rasch zu einem glatten Mürbeteig verkneten.
+1. Alle Zutaten für den Teig rasch zu einem glatten Mürbeteig verkneten. {500 g Mehl, Butter, Zucker, Vanillezucker, 4 Eigelb, Wasser}
 2. Teig flach drücken, einwickeln und 1 Stunde in den Kühlschrank legen.
 3. Backofen auf 180 °C Ober-/Unterhitze vorheizen. Mehrere Bleche mit Backpapier belegen.
 4. Teig auf der bemehlten Arbeitsfläche etwa 4 mm dick ausrollen. Plätzchen ausstechen und auf die Bleche legen.

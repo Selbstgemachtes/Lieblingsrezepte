@@ -20,6 +20,8 @@ The person gives you a link, a photo, a handwritten card or plain text.
    - **Amounts:** seasoning is in proportion to the rest.
    - **Ingredients:** every listed one is used and every used one is listed, in the state the step needs
      (`- 125 g Butter (weich)`), and the order of the steps works.
+   - **Cooking mode:** each step shows the ingredients it needs with their amounts. The build matches them by name; if it
+     prints a "Hinweis" or picks wrongly, name them in braces at the end of the step: `{240 g Zucker, Mehl}`.
    - **Oven and tags:** temperature and mode are given, and each tag is true for every ingredient.
    - **Style:** wording and names follow "Writing recipes". The build prints no new "Hinweis", and the shopping list adds
      the ingredients up under the names already in use.
@@ -62,7 +64,8 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
   - **Numbers:** `1/2` for spoons and pieces, otherwise a comma (`1,2 kg`, `0,5 cm`). Ranges are `2-3` in the ingredients
     and "2 bis 3" in the text, without "etwa".
   - **Steps:** impersonal ("Zwiebel würfeln"), one action or short group of actions, at most three short sentences, because
-    cooking mode shows one step at a time in large type. No ingredient amounts ("das Mehl unterrühren").
+    cooking mode shows one step at a time in large type. No ingredient amounts ("das Mehl unterrühren");
+    cooking mode adds them. Write times as "10 bis 15 Minuten" or "1 Stunde", so that they get a timer.
   - **Set phrases:** "Backofen auf 180 °C Ober-/Unterhitze vorheizen." (always name the mode, both if the original does),
     "Ein Blech mit Backpapier belegen.", "Die Springform fetten.", "Mit Salz und Pfeffer abschmecken."
   - **Tips:** variants, storage, side dishes ("Dazu passt Couscous."), and the way without special equipment

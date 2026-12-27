@@ -37,13 +37,13 @@ Hefekranz mit Äpfeln, Zimt und Punschgewürz unter einer Zuckerglasur.
 
 ## Zubereitung
 1. Trockenhefe und Zucker für den Teig in der lauwarmen Milch auflösen. Zugedeckt 10 Minuten stehen lassen.
-2. Mehl, Ei, weiche Butter, Kardamom und Salz dazugeben und alles zu einem glatten Teig kneten.
-3. Den Teig mit etwas Butter einreiben und zugedeckt 2 Stunden gehen lassen.
+2. Mehl, Ei, weiche Butter, Kardamom und Salz dazugeben und alles zu einem glatten Teig kneten. {Mehl, Ei, 75 g Butter, Kardamom, Salz}
+3. Den Teig mit etwas Butter einreiben und zugedeckt 2 Stunden gehen lassen. {1 TL Butter}
 4. Äpfel schälen, entkernen und klein würfeln. Zucker, Zimt und Punschgewürz für die Füllung mischen.
 5. Teig etwa 40 x 20 cm groß ausrollen und mit der Butter bestreichen. Gewürzzucker und Apfelwürfel darauf verteilen und leicht andrücken.
 6. Ein Blech mit Backpapier belegen. Den Teig von der langen Seite aufrollen und mit der Naht nach unten darauflegen. Alle 3 cm tief einschneiden, aber nicht durchschneiden.
 7. Rolle zum Ring legen und die Stücke mit den Schnittflächen leicht nach oben drehen. Eine kleine, runde, ofenfeste Form in die Mitte stellen. 30 Minuten gehen lassen.
-8. Inzwischen den Backofen auf 180 °C Ober-/Unterhitze vorheizen. Eigelb mit Milch verquirlen und den Kranz damit bestreichen.
+8. Inzwischen den Backofen auf 180 °C Ober-/Unterhitze vorheizen. Eigelb mit Milch verquirlen und den Kranz damit bestreichen. {Eigelb, 2 EL Milch}
 9. Mit der Form in der Mitte 15 bis 20 Minuten goldbraun backen. Abkühlen lassen.
 10. Puderzucker mit Milch zu einer dicken Glasur verrühren und über den Kranz ziehen.
 

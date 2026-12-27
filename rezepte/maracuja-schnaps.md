@@ -20,7 +20,7 @@ Cremiger Likör aus Maracujasaft, Sahne und Korn.
 ## Zubereitung
 1. Schlagsahne mit Zucker und Vanillezucker unter Rühren erwärmen, bis sich der Zucker gelöst hat.
 2. Vollständig abkühlen lassen. Warme Sahne kann mit dem sauren Saft gerinnen.
-3. Maracujasaft und Korn unterrühren.
+3. Maracujasaft und Korn unterrühren. {Maracujasaft, Korn}
 4. In saubere Flaschen füllen und über Nacht in den Kühlschrank stellen.
 5. Vor dem Servieren gut schütteln.
 

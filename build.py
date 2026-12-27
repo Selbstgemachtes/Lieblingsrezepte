@@ -15,7 +15,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
+ASSETS = ("style.css", "app.js", "modus.js")
 QUICK_MINUTES = 30
+TIN_SIZES = (20, 24, 26, 28)  # Springform diameters to choose from, in cm
+TIN = re.compile(r"^Springform \(Ø (\d+) cm\)$")
 REQUIRED = ("titel", "kategorie", "zeit", "aufwand", "portionen")
 EFFORT = ("einfach", "mittel", "aufwendig")
 NUMBER = r"\d+\s*/\s*\d+|\d+(?:[.,]\d+)?"
@@ -53,6 +56,14 @@ def to_number(text):
     return float(text.replace(",", "."))
 
 
+def rounding(text):
+    """What a converted amount is rounded to: half an egg or a quarter spoon can be measured, 1.18 can't."""
+    unit = UNIT.match(text)
+    if not unit:
+        return 0.5
+    return 0 if UNITS[unit.group(1)][0] in ("g", "ml") else 0.25
+
+
 def ingredient(text):
     """Mark leading amounts so the page can rescale them."""
     match = AMOUNT.match(text)
@@ -60,7 +71,7 @@ def ingredient(text):
         return f"<span>{inline(text)}</span>"
     low, high, rest = match.groups()
     amounts = "–".join(
-        f'<b data-menge="{to_number(n):g}">{html.escape(n)}</b>' for n in (low, high) if n
+        f'<b data-menge="{to_number(n):g}" data-rundung="{rounding(rest):g}">{html.escape(n)}</b>' for n in (low, high) if n
     )
     return f"<span>{amounts} {inline(rest)}</span>"
 
@@ -279,9 +290,107 @@ def shopping_data(recipes, site):
         data[recipe["slug"]] = {
             "titel": recipe["titel"], "portionen": recipe["portionen"],
             "einheit": str(recipe.get("einheit", "Portionen")), "zutaten": items,
+            "form": tin_size(recipe),
         }
-    text = json.dumps({"einheiten": UNIT_FORMS, "rezepte": data}, ensure_ascii=False)
+    text = json.dumps({"einheiten": UNIT_FORMS, "formen": TIN_SIZES, "rezepte": data}, ensure_ascii=False)
     return text.replace("<", "\\u003c")
+
+
+def split_step(text):
+    """Separate a step from the ingredients named for it in braces at its end: "Zucker unterrühren. {240 g Zucker}"."""
+    match = re.match(r"^(.*?)\s*\{([^{}]*)\}$", text)
+    return (match.group(1), [name for name in match.group(2).split(", ") if name]) if match else (text, None)
+
+
+def same_word(one, other):
+    """Compare two words regardless of a German ending."""
+    short, long = sorted((one, other), key=len)
+    endings = ("", "s", "es", "e", "n", "en") if len(short) > 2 else ("", "s", "es")  # "Ein" is not an egg
+    return long.startswith(short) and long[len(short):] in endings
+
+
+def named_group(text, groups):
+    """The group a step refers to, by its full name or, if only one group has it, by the last part of the name."""
+    text = text.lower()
+    found = [group for group in groups if group.lower() in text]
+    if not found:
+        found = [group for group in groups if re.search(rf"\b{re.escape(re.split('[ -]', group)[-1].lower())}\b", text)]
+    return found[0] if len(found) == 1 else None
+
+
+def step_ingredients(recipe, names):
+    """For each step the positions of the ingredients to show with it in cooking mode.
+
+    An ingredient belongs to the first step that names it. Where that is not clear, nothing is shown,
+    because a wrong amount is worse than none, and the build asks for the names in braces.
+    """
+    lines, group = [], None
+    for kind, text in recipe["Zutaten"]:
+        if kind == "group":
+            group = text
+            continue
+        item = shopping_item(text, False, names)
+        forms = f"{item['text']} {item['name']} {item['mehrzahl']}"
+        lines.append({
+            "group": group, "amount": item["menge"], "name": item["text"],
+            "text": re.sub(r"\s*\([^)]*\)", "", text),
+            "words": {word.lower() for word in re.findall(r"\w+", forms) if word[0].isupper()},
+        })
+    groups = list(dict.fromkeys(line["group"] for line in lines if line["group"]))
+    steps = [split_step(text) for _, text in recipe["Zubereitung"]]
+    result, placed, unclear = [[] for _ in steps], set(), set()
+
+    def hint(text):
+        print(f"Hinweis: {recipe['slug']}: {text}")
+
+    for step, (_, wanted) in enumerate(steps):
+        for name in wanted or []:
+            found = [i for i, line in enumerate(lines) if name in (line["text"], line["name"])]
+            if not found or len({lines[i]["text"] for i in found}) > 1:
+                raise RecipeError(f"Schritt {step + 1}: '{name}' ist keine eindeutige Zutat")
+            pick = next((i for i in found if i not in placed), found[0])
+            result[step].append(pick)
+            placed.add(pick)
+
+    for step, (text, wanted) in enumerate(steps):
+        if wanted is not None:
+            continue
+        everything = re.search(r"\b(?:[Aa]lle|übrigen) Zutaten\b( für )?", text)
+        if everything:
+            group = named_group(text[everything.end():], groups)
+            if everything.group(1) and not group:
+                hint(f"Schritt {step + 1}: unklar, welche Zutaten gemeint sind, bitte in {{}} angeben")
+                unclear.update(range(len(lines)))
+                continue
+            result[step] = [i for i, line in enumerate(lines) if not group or line["group"] == group]
+            placed.update(result[step])
+            continue
+        matches = []
+        nouns = [names["gleich"].get(word, word) for word in re.findall(r"\w+", text) if word[0].isupper()]
+        for word in dict.fromkeys(noun.lower() for noun in nouns):
+            found = [i for i, line in enumerate(lines) if any(same_word(word, own) for own in line["words"])]
+            if not found and (len(word) >= 4 or word == "öl"):  # "Sahne" for "Schlagsahne"
+                stem = word[:-1] if word[-1] in "sn" else word
+                found = [i for i, line in enumerate(lines) if any(own.endswith((word, stem)) for own in line["words"])]
+            open_lines = [i for i in found if i not in placed and lines[i]["amount"]]
+            if open_lines and open_lines not in matches:
+                matches.append(open_lines)
+        sure = {lines[found[0]]["group"] for found in matches if len(found) == 1}
+        group = named_group(text, groups) or (sure.pop() if len(sure) == 1 else None)
+        for found in matches:
+            if len(found) > 1:
+                found = [i for i in found if group and lines[i]["group"] == group] or found
+            if len(found) > 1:
+                options = " oder ".join(lines[i]["text"] for i in found)
+                hint(f"Schritt {step + 1}: {options}? Bitte in {{}} angeben")
+                unclear.update(found)
+                continue
+            result[step] += found
+            placed.update(found)
+    for i, line in enumerate(lines):
+        if line["amount"] and i not in placed | unclear:
+            hint(f"'{line['text']}' kommt in keinem Schritt vor, bitte dort in {{}} angeben")
+    return [sorted(set(found)) for found in result]
 
 
 def ingredients_html(recipe):
@@ -326,6 +435,33 @@ def leftovers_html(leftovers):
     return f'<section class="tipps"><h2>Reste</h2>{"".join(lines)}</section>' if lines else ""
 
 
+def steps_html(recipe, names):
+    parts = []
+    for (_, text), found in zip(recipe["Zubereitung"], step_ingredients(recipe, names)):
+        used = f' data-zutaten="{" ".join(map(str, found))}"' if found else ""
+        parts.append(f"<li{used}><p>{inline(split_step(text)[0])}</p></li>")
+    return "".join(parts)
+
+
+def tin_size(recipe):
+    match = TIN.match(str(recipe.get("einheit", "")))
+    return int(match.group(1)) if match else None
+
+
+def tins_html(recipe):
+    own = tin_size(recipe)
+    if not own:
+        return ""
+    buttons = "".join(
+        f'<button type="button" data-form="{size}" aria-pressed="{str(size == own).lower()}">{size} cm</button>'
+        for size in sorted({own, *TIN_SIZES})
+    )
+    return (
+        f'<div class="formen" role="group" aria-label="Größe der Springform" data-original="{own}">{buttons}</div>'
+        '<p id="backzeit" role="status" hidden></p>'
+    )
+
+
 def recipe_page(template, recipe, leftovers, colour, site, version):
     tags = "".join(
         f'<a href="../index.html?q={html.escape(tag)}">{html.escape(tag)}</a>' for tag in recipe["tags"]
@@ -352,7 +488,8 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
         portionen=recipe["portionen"],
         einheit=html.escape(str(recipe.get("einheit", "Portionen"))),
         zutaten=ingredients_html(recipe),
-        schritte="".join(f"<li><p>{inline(text)}</p></li>" for _, text in recipe["Zubereitung"]),
+        formen=tins_html(recipe),
+        schritte=recipe["schritte"],
         tipps=f'<section class="tipps"><h2>Tipps</h2>{tips}</section>' if tips else "",
         reste=leftovers_html(leftovers),
         rueckmeldung=html.escape(f"{site['rueckmeldung']}?rezept={quote(recipe['titel'])}"),
@@ -366,7 +503,9 @@ def main():
     recipes, errors = [], []
     for path in sorted((ROOT / "rezepte").glob("*.md")):
         try:
-            recipes.append(parse(path, categories, site["tags"]))
+            recipe = parse(path, categories, site["tags"])
+            recipe["schritte"] = steps_html(recipe, ingredient_names(site))
+            recipes.append(recipe)
         except (RecipeError, yaml.YAMLError) as error:
             errors.append(f"{path.relative_to(ROOT)}: {error}")
     if errors:
@@ -375,12 +514,12 @@ def main():
 
     shutil.rmtree(OUT, ignore_errors=True)
     (OUT / "rezepte").mkdir(parents=True)
-    for name in ("style.css", "app.js"):
+    for name in ASSETS:
         shutil.copy(ROOT / "web" / name, OUT / name)
     shutil.copytree(ROOT / "rezepte/bilder", OUT / "bilder", ignore=shutil.ignore_patterns(".*"))
 
     # A new address after each change, so that no browser combines a new page with an old script.
-    version = hashlib.sha256(b"".join((OUT / name).read_bytes() for name in ("style.css", "app.js"))).hexdigest()[:8]
+    version = hashlib.sha256(b"".join((OUT / name).read_bytes() for name in ASSETS)).hexdigest()[:8]
     page = Template((ROOT / "web/rezept.html").read_text(encoding="utf-8"))
     leftovers = find_leftovers(recipes, site)
     for recipe in recipes:

@@ -25,7 +25,7 @@ Blumenkohlsuppe mit Kartoffeln, Lauch, Kokosmilch und Curry.
 ## Zubereitung
 1. Zwiebel und Kartoffeln schälen und klein würfeln.
 2. Öl in einem großen Topf erhitzen und beides darin anbraten, bis es Farbe bekommt.
-3. Knapp mit Wasser bedecken, die Brühwürfel hineinbröseln und 7 bis 8 Minuten kochen.
+3. Knapp mit Wasser bedecken, die Brühwürfel hineinbröseln und 7 bis 8 Minuten kochen. {Gemüsebrühe}
 4. Inzwischen Blumenkohl und Lauch waschen. Den Blumenkohl in kleine Röschen teilen, den Lauch in Ringe schneiden.
 5. Das Gemüse mit der Kokosmilch unterrühren. Alles weitere 15 Minuten bei kleiner Hitze garen, bis der Blumenkohl weich ist.
 6. Mit Currypulver, Salz, Pfeffer und Chili abschmecken.

@@ -27,7 +27,7 @@ Französischer Kuchen aus vielen dünnen Apfelschichten und wenig Teig.
 1. Butter schmelzen und etwas abkühlen lassen.
 2. Eier, Zucker und Vanillezucker einige Minuten aufschlagen, bis die Masse hell und luftig ist. Die Butter in dünnem Strahl einrühren.
 3. Mehl mit Backpulver mischen und im Wechsel mit der Milch einrühren. Den Teig ruhen lassen, während die Äpfel vorbereitet werden.
-4. Äpfel schälen, vierteln und entkernen. Mit dem Hobel in dünne Scheiben schneiden, wie für ein Gratin.
+4. Äpfel schälen, vierteln und entkernen. Mit dem Hobel in dünne Scheiben schneiden, wie für ein Gratin. {Äpfel}
 5. Backofen auf 180 °C Ober-/Unterhitze vorheizen. Die Kastenform fetten und mit Mehl ausstreuen.
 6. Teig noch einmal durchrühren. Den Boden der Form etwa 0,5 cm hoch damit bedecken.
 7. Zwei Lagen Apfelscheiben überlappend einschichten. So viel Teig darauf verstreichen, dass sie gerade bedeckt sind.

@@ -4,6 +4,7 @@
   color-scheme: light;
   --grund: #fff; --feld: #f3f3f0; --schrift: #1d1f1c; --leise: #5c625a; --linie: #e6e7e2; --fokus: #1c4fa0;
   --knopf: #1c6b48; /* buttons and ticks, on every page */
+  --marke: #1c6b48; /* the green part of the site's title */
   --k: #1c6b48; /* the category's colour, from seite.yml; this green where there is none */
 }
 /* The category's colour, only as a hint: on areas and in titles. Strong areas of it look like a warning. */
@@ -15,7 +16,7 @@
 @media screen {
   [data-modus="dunkel"] {
     color-scheme: dark;
-    --grund: #141614; --feld: #252825; --schrift: #eff1ec; --leise: #adb4aa; --linie: #30342f; --fokus: #a9c8ff;
+    --grund: #141614; --feld: #252825; --schrift: #eff1ec; --leise: #adb4aa; --linie: #30342f; --fokus: #a9c8ff; --marke: #7fc7a4;
   }
   [data-modus="dunkel"], [data-modus="dunkel"] :is(.karte, .rezept, .reiter button) {
     --ton: color-mix(in srgb, var(--k) 9%, #222522);
@@ -49,7 +50,10 @@ button:disabled { opacity: .4; cursor: default; }
 /* Start page */
 .kopf, .suche, .start main { padding-inline: max(1rem, calc((100vw - 68rem) / 2)); }
 .kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .5rem; padding-top: calc(.75rem + env(safe-area-inset-top)); }
-.kopf h1 { font-size: clamp(1.35rem, 6.6vw, 1.7rem); hyphens: none; }
+.kopf h1 { display: flex; align-items: center; gap: .45rem; font-size: clamp(1.2rem, 5.6vw, 1.7rem); font-weight: 500; hyphens: none; }
+.kopf h1 img { flex: none; width: 1.75rem; height: 1.75rem; }
+.kopf h1 b { color: var(--marke); font-weight: 800; }
+.kopf p { flex-basis: 100%; margin: .1rem 0 .25rem; color: var(--leise); font-size: .95rem; }
 .oben { display: flex; align-items: center; margin-right: -.75rem; }
 .oben a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .5rem; color: var(--leise); font-weight: 500; text-decoration: none; }
 #modus { display: grid; place-items: center; width: 2.75rem; padding: 0; background: none; }

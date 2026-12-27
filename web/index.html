@@ -8,12 +8,16 @@
 <title>$titel</title>
 <script src="modus.js?v=$version"></script>
 <link rel="stylesheet" href="style.css?v=$version">
+<link rel="icon" href="logo.png?v=$version" sizes="180x180">
+<link rel="icon" href="logo.svg?v=$version" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png?v=$version">
 <script src="app.js?v=$version" defer></script>
 </head>
 <body class="start">
 <header class="kopf">
-  <h1>$titel</h1>
+  <h1><img src="logo.svg?v=$version" alt="" width="28" height="28"><span>$ueberschrift</span></h1>
   <div class="oben"><a href="$einsenden" aria-label="Rezept einsenden">Einsenden</a><button type="button" id="modus"></button></div>
+  <p>$untertitel</p>
 </header>
 <div class="suche" role="search">
   <input id="suche" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Rezept oder Zutat suchen" autocomplete="off" enterkeyhint="search">

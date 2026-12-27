@@ -15,7 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
-ASSETS = ("style.css", "app.js", "modus.js")
+ASSETS = ("style.css", "app.js", "modus.js", "logo.svg", "logo.png")
 QUICK_MINUTES = 30
 TIN_SIZES = (20, 24, 26, 28)  # Springform diameters to choose from, in cm
 TIN = re.compile(r"^Springform \(Ø (\d+) cm\)$")
@@ -516,6 +516,14 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
     )
 
 
+def heading_html(site):
+    """The site's title with its first part, titel_betont in seite.yml, in green."""
+    title, strong = site["titel"], site.get("titel_betont") or ""
+    if not title.startswith(strong):
+        sys.exit("seite.yml: 'titel' muss mit 'titel_betont' beginnen")
+    return f"<b>{html.escape(strong)}</b>{html.escape(title[len(strong):])}"
+
+
 def main():
     site = yaml.safe_load((ROOT / "seite.yml").read_text(encoding="utf-8"))
     categories = site["kategorien"]
@@ -559,6 +567,7 @@ def main():
         version=version,
         einsenden=html.escape(site["einsenden"]),
         titel=html.escape(site["titel"]),
+        ueberschrift=heading_html(site),
         untertitel=html.escape(site["untertitel"]),
         reiter=tabs,
         karten="\n".join(card(recipe, categories[recipe["kategorie"]], site) for recipe in recipes),

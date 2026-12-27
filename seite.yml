@@ -1,4 +1,6 @@
 titel: Lieblingsrezepte
+# Anfang des Titels, der auf der Startseite grün und fett steht.
+titel_betont: Lieblings
 untertitel: Was bei uns immer wieder auf den Tisch kommt
 
 # Adresse des Formulars hinter "Rezept einsenden".

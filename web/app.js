@@ -33,6 +33,26 @@ function onListChange(update) {
   window.addEventListener("storage", update);
 }
 
+// Calls back with 1 for a swipe to the left (next) and -1 for one to the right.
+function onSwipe(action) {
+  const edge = 30; // from here phones go back a page
+  let start = null;
+  document.addEventListener("touchstart", (event) => {
+    const { clientX: x, clientY: y } = event.touches[0];
+    const free = event.touches.length === 1 && x > edge && x < innerWidth - edge
+      && !event.target.closest(".suche, select") && (visualViewport?.scale ?? 1) < 1.05;
+    start = free ? { x, y, time: event.timeStamp } : null;
+  }, { passive: true });
+  document.addEventListener("touchcancel", () => { start = null; });
+  document.addEventListener("touchend", (event) => {
+    if (!start) return;
+    const x = event.changedTouches[0].clientX - start.x;
+    const y = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y) && event.timeStamp - start.time < 700) action(x < 0 ? 1 : -1);
+    start = null;
+  });
+}
+
 function startPage() {
   $("modus").addEventListener("click", modus.change);
   modus.show();
@@ -85,10 +105,23 @@ function startPage() {
   input.addEventListener("input", update);
   sorting.addEventListener("change", () => { sort(); update(); });
   input.addEventListener("keydown", (event) => { if (event.key === "Enter") input.blur(); });
-  for (const tab of tabs) tab.addEventListener("click", () => {
+  function choose(tab) {
     category = tab.dataset.kategorie;
-    tab.scrollIntoView({ block: "nearest", inline: "center" });
     update();
+    // Start at the top of the new list, below the search that stays in view.
+    scrollTo(0, Math.min(scrollY, document.querySelector("main").offsetTop - document.querySelector(".suche").offsetHeight));
+    tab.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+  for (const tab of tabs) tab.addEventListener("click", () => choose(tab));
+  onSwipe((direction) => {
+    const next = tabs[tabs.findIndex((tab) => tab.dataset.kategorie === category) + direction];
+    if (!next) return;
+    choose(next);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelector(".karten").animate(
+      [{ transform: `translateX(${direction * 3}rem)`, opacity: 0 }, { transform: "none", opacity: 1 }],
+      { duration: 180, easing: "ease-out" },
+    );
   });
   if (category) tabs.find((tab) => tab.dataset.kategorie === category).scrollIntoView({ block: "nearest", inline: "center" });
   $("zuruecksetzen").addEventListener("click", () => { input.value = ""; category = ""; update(); });

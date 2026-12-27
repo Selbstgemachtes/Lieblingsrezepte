@@ -49,6 +49,8 @@ button:disabled { opacity: .4; cursor: default; }
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
 
 /* Start page */
+/* Swiping sideways changes the category (web/app.js), so the browser must not use it to go back. */
+html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
 .kopf, .suche, .start main { padding-inline: max(1rem, calc((100vw - 68rem) / 2)); }
 .kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .5rem; padding-top: calc(.75rem + env(safe-area-inset-top)); }
 .kopf h1 { display: flex; align-items: center; gap: .45rem; font-size: clamp(1.2rem, 5.6vw, 1.7rem); font-weight: 500; hyphens: none; }

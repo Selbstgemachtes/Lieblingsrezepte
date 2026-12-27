@@ -73,6 +73,10 @@ def ingredient(text):
     amounts = "–".join(
         f'<b data-menge="{to_number(n):g}" data-rundung="{rounding(rest):g}">{html.escape(n)}</b>' for n in (low, high) if n
     )
+    unit = UNIT.match(rest)
+    if unit:
+        amounts += f" <b>{html.escape(unit.group(1))}</b>"
+        rest = rest[unit.end():]
     return f"<span>{amounts} {inline(rest)}</span>"
 
 

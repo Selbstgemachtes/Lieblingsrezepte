@@ -5,6 +5,7 @@ zeit: 35
 aufwand: einfach
 portionen: 4
 einheit: Vorspeisenportionen
+tags: [vegetarisch]
 ---
 Würzige Linsensuppe mit Grillpaprika, Sauerrahm und Feta.
 
@@ -18,7 +19,7 @@ Würzige Linsensuppe mit Grillpaprika, Sauerrahm und Feta.
 - 400 g stückige Tomaten (Dose, Einwaage)
 - 150 g gegrillte Paprika (aus dem Glas oder Antipasti)
 - 150 g Sauerrahm
-- 150 g Feta
+- 150 g Feta (vegetarisch)
 - 2 Zweige Dill
 - 1/2 Biozitrone
 - Chiliflocken

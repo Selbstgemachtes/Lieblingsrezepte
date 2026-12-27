@@ -76,7 +76,8 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
 - Leave `gekocht` out of new recipes; the page then marks them as new. Set `gekocht: true` only when a person says
   they cooked the recipe and any corrections are in.
 - Tag `vegan` or `vegetarisch` only if every ingredient is. Watch out for broth, gelatine and cheese made with
-  animal rennet, such as Parmesan. The switch "Vegetarisch" on the start page hides every recipe without one of these
+  animal rennet, such as Parmesan. If the owner agrees, name the vegetarian kind instead: `- 150 g Feta (vegetarisch)`.
+  The switch "Vegetarisch" on the start page hides every recipe without one of these
   tags, so do not forget the tag either.
 - `zeit` is working and cooking time in minutes, with all batches. Waiting such as chilling goes into `wartezeit`
   (`30 Min. kühlen`). `einheit` is `Stück` or the tin with its size (`Springform (Ø 26 cm)`); leave it out for portions.

@@ -4,13 +4,14 @@ if (document.body.classList.contains("start")) startPage();
 else if (document.body.classList.contains("einkaufsliste")) shoppingPage();
 else recipePage();
 
-// The shopping list lives in this browser only: recipes with their portions, and what is ticked off.
+// The shopping list lives in this browser only: recipes with their portions, what is ticked off,
+// and for each recipe the ingredients that are already there (vorhanden).
 function loadList() {
   try {
     const list = JSON.parse(localStorage.getItem("einkaufsliste"));
-    if (list?.rezepte && list.erledigt) return list;
+    if (list?.rezepte && list.erledigt) return { vorhanden: {}, ...list };
   } catch { /* storage blocked or unreadable */ }
-  return { rezepte: {}, erledigt: {} };
+  return { rezepte: {}, erledigt: {}, vorhanden: {} };
 }
 
 function saveList(list) {
@@ -238,24 +239,45 @@ function recipePage() {
       ? `Die Backzeit gilt für ${originalTin} cm. Der kleinere Kuchen ist meist früher fertig.`
       : `Die Backzeit gilt für ${originalTin} cm. Der größere Kuchen braucht meist etwas länger.`;
   }
-  function showListButton() {
-    const { rezepte } = loadList();
+  // Crossed out means "already there" and stays off the shopping list. Water is never on it.
+  const lines = [...document.querySelectorAll("#zutaten [data-zeile]")];
+  const crossedOut = () => lines.filter((line) => line.checked).map((line) => line.dataset.zeile);
+  function compareWithList() {
+    const { rezepte, vorhanden } = loadList();
+    const there = crossedOut();
+    const before = lines.map((line) => line.dataset.zeile).filter((line) => vorhanden[rezept]?.includes(line));
     const listed = rezepte[rezept];
-    const count = Object.keys(rezepte).length;
-    const same = listed === portions;
-    $("einkaufen").textContent = same ? "✓ Auf der Einkaufsliste"
-      : listed ? "Menge auf der Einkaufsliste ändern" : "Auf die Einkaufsliste";
+    const sameLines = there.join("\n") === before.join("\n");
+    return { there, listed, sameLines, same: listed === portions && sameLines };
+  }
+  function showListButton() {
+    const { there, listed, sameLines, same } = compareWithList();
+    const count = Object.keys(loadList().rezepte).length;
+    const some = there.length ? `${lines.length - there.length} von ${lines.length} ` : "";
+    const nothing = there.length === lines.length;
+    $("einkaufen").textContent = nothing ? (listed ? "Von der Einkaufsliste nehmen" : "Alles schon da")
+      : same ? `✓ ${some}${some ? "auf" : "Auf"} der Einkaufsliste`
+      : listed ? (sameLines ? "Menge auf der Einkaufsliste ändern" : "Einkaufsliste ändern")
+      : `${some}${some ? "auf" : "Auf"} die Einkaufsliste`;
+    $("einkaufen").disabled = nothing && !listed;
     $("einkaufen").setAttribute("aria-pressed", same);
     $("zur-liste").textContent = count ? `Einkaufsliste (${count})` : "Einkaufsliste";
   }
   $("einkaufen").addEventListener("click", () => {
     const list = loadList();
-    if (list.rezepte[rezept] === portions) delete list.rezepte[rezept];
-    else list.rezepte[rezept] = portions;
+    const { there, same } = compareWithList();
+    delete list.vorhanden[rezept];
+    if (same || there.length === lines.length) delete list.rezepte[rezept];
+    else {
+      list.rezepte[rezept] = portions;
+      if (there.length) list.vorhanden[rezept] = there;
+    }
     if (saveList(list)) showListButton();
     else $("einkaufen").textContent = "Geht in diesem Browser nicht";
   });
   onListChange(showListButton);
+  $("zutaten").addEventListener("change", showListButton);
+  for (const line of lines) line.checked = Boolean(loadList().vorhanden[rezept]?.includes(line.dataset.zeile));
   for (const button of tins) button.addEventListener("click", () => scale(count, Number(button.dataset.form)));
   for (const button of document.querySelectorAll("[data-schritt]")) {
     button.addEventListener("click", () => scale(nextCount(count, base, Number(button.dataset.schritt))));
@@ -588,6 +610,7 @@ function addUp(list, { einheiten, rezepte }) {
   for (const [slug, portions] of Object.entries(list.rezepte)) {
     const recipe = rezepte[slug];
     for (const part of recipe.zutaten) {
+      if (list.vorhanden[slug]?.includes(part.zeile)) continue;
       if (!items.has(part.name)) items.set(part.name, { ...part, mengen: new Map(), hinweise: new Set(), wunsch: true });
       const item = items.get(part.name);
       if (part.menge !== null) {
@@ -668,6 +691,7 @@ function shoppingPage() {
   function recipeRow(slug) {
     const recipe = data.rezepte[slug];
     const portions = list.rezepte[slug];
+    const there = [...new Set(recipe.zutaten.filter((part) => list.vorhanden[slug]?.includes(part.zeile)).map((part) => part.text))];
     const tin = recipe.form && findTin(portions, recipe.form, data.formen);
     const count = tin ? tin.count : portions;
     const base = tin ? 1 : recipe.portionen;
@@ -681,9 +705,10 @@ function shoppingPage() {
     remove.setAttribute("aria-label", `${recipe.titel} entfernen`);
     less.addEventListener("click", () => set(portionsAfter(-1)));
     more.addEventListener("click", () => set(portionsAfter(1)));
-    remove.addEventListener("click", () => change(`${recipe.titel} entfernt.`, () => { delete list.rezepte[slug]; }));
+    remove.addEventListener("click", () => change(`${recipe.titel} entfernt.`, () => { delete list.rezepte[slug]; delete list.vorhanden[slug]; }));
     return element("li", {},
       element("div", { className: "zeile" }, element("a", { href: `rezepte/${slug}.html`, textContent: recipe.titel }), remove),
+      ...(there.length ? [element("p", { textContent: `Schon da: ${there.join(", ")}` })] : []),
       element("div", { className: "zaehler" }, less,
         element("output", {}, element("b", { textContent: formatAmount(count) }),
           ` ${tin ? tinName(recipe.einheit, tin.size) : recipe.einheit}`), more));
@@ -726,7 +751,7 @@ function shoppingPage() {
     $("meldung").hidden = true;
     show();
   });
-  $("leeren").addEventListener("click", () => change("Liste geleert.", () => { list = { rezepte: {}, erledigt: {} }; }));
+  $("leeren").addEventListener("click", () => change("Liste geleert.", () => { list = { rezepte: {}, erledigt: {}, vorhanden: {} }; }));
 
   const label = navigator.share ? "Liste teilen" : "Liste kopieren";
   $("teilen").textContent = label;

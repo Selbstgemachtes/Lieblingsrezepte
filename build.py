@@ -229,6 +229,21 @@ def ingredient_names(site):
     }
 
 
+def line_keys(recipe, names):
+    """For each ingredient the key under which a browser remembers that it is already there, or None for water.
+
+    The key is the line itself: if the recipe changes, the ingredient returns to the shopping list instead of missing.
+    """
+    keys, seen = [], {}
+    for kind, text in recipe["Zutaten"]:
+        if kind == "group":
+            continue
+        seen[text] = seen.get(text, 0) + 1
+        water = shopping_item(text, False, names)["name"] == "Wasser"
+        keys.append(None if water else text if seen[text] == 1 else f"{text} #{seen[text]}")
+    return keys
+
+
 def count_ingredients(recipe, site):
     """How many different ingredients a recipe needs, without basics and optional ones."""
     names, basics = ingredient_names(site), site.get("grundzutaten") or []
@@ -286,13 +301,14 @@ def shopping_data(recipes, site):
     names = ingredient_names(site)
     data = {}
     for recipe in recipes:
-        items, optional = [], False
+        items, optional, keys = [], False, iter(line_keys(recipe, names))
         for kind, text in recipe["Zutaten"]:
             if kind == "group":
                 optional = "nach Wunsch" in text
                 continue
             item = shopping_item(text, optional, names)
-            if item["name"] == "Wasser":
+            item["zeile"] = next(keys)
+            if not item["zeile"]:
                 continue
             if item["menge"] and not item["einheit"] and item["name"] not in names["mehrzahl"]:
                 print(f"Hinweis: {recipe['slug']}: Mehrzahl von '{item['name']}' fehlt in seite.yml")
@@ -440,8 +456,8 @@ def compare_names(slug, recipes, site):
                   f"sonst in {', '.join(sorted(others[name] - {''}))}")
 
 
-def ingredients_html(recipe):
-    parts, is_open = [], False
+def ingredients_html(recipe, names):
+    parts, is_open, keys = [], False, iter(line_keys(recipe, names))
     for kind, text in recipe["Zutaten"]:
         if kind == "group":
             parts.append(("</ul>" if is_open else "") + f"<h3>{inline(text)}</h3>")
@@ -450,7 +466,9 @@ def ingredients_html(recipe):
         if not is_open:
             parts.append('<ul class="zutaten">')
             is_open = True
-        parts.append(f'<li><label><input type="checkbox">{ingredient(text)}</label></li>')
+        key = next(keys)
+        line = f' data-zeile="{html.escape(key)}"' if key else ""
+        parts.append(f'<li><label><input type="checkbox" autocomplete="off"{line}>{ingredient(text)}</label></li>')
     return "\n".join(parts) + "</ul>"
 
 
@@ -559,7 +577,7 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
         hinweis=note,
         portionen=recipe["portionen"],
         einheit=html.escape(str(recipe.get("einheit", "Portionen"))),
-        zutaten=ingredients_html(recipe),
+        zutaten=recipe["zutatenliste"],
         formen=tins_html(recipe),
         schritte=recipe["schritte"],
         tipps=f'<section class="tipps"><h2>Tipps</h2>{tips}</section>' if tips else "",
@@ -585,6 +603,7 @@ def main():
         try:
             recipe = parse(path, categories, site["tags"])
             recipe["schritte"] = steps_html(recipe, ingredient_names(site))
+            recipe["zutatenliste"] = ingredients_html(recipe, ingredient_names(site))
             check_style(recipe)
             recipes.append(recipe)
         except (RecipeError, yaml.YAMLError) as error:

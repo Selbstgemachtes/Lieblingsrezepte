@@ -102,16 +102,11 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .karte .foto { grid-column: 2; grid-row: 2; width: 4.5rem; height: 4.5rem; margin-left: .75rem; object-fit: cover; border-radius: .6rem; }
 .karte .text { grid-column: 1; min-width: 0; font-size: 1rem; line-height: 1.45; }
 .karte .text > span { display: block; }
-/* In the corner, with a larger area to tap than it looks; the text leaves room for it. */
-.karte .neu { position: absolute; right: 0; bottom: 0; padding: .9rem 1.1rem 1.05rem; border-radius: 1.1rem; color: var(--tief); font-size: .9rem; font-weight: 600; line-height: 1.45; }
-.karte:has(.neu) .text > span:last-child { padding-right: 2.75rem; }
-.karte:has(.neu):has(.foto) > a:first-child { padding-bottom: 2.75rem; }
 @media (hover: hover) {
   /* A soft glow in the category's colour */
   .karte > a:first-child { transition: background .2s, box-shadow .2s; }
   .karte > a:first-child:hover { background: color-mix(in srgb, var(--k) 9%, var(--ton)); box-shadow: 0 0 1.75rem color-mix(in srgb, var(--k) 32%, transparent); }
   .reiter button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
-  .karte .neu:hover { background: radial-gradient(closest-side, color-mix(in srgb, var(--k) 24%, transparent), transparent); }
   .oben a:hover { color: var(--schrift); }
   .tags a:hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
   .tipps a:hover, .zeile a:hover { border-radius: .4rem; background: color-mix(in srgb, var(--k) 14%, var(--ton)); box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--k) 14%, var(--ton)); }
@@ -128,7 +123,6 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .einkaufsliste h1 { padding-top: calc(1.25rem + env(safe-area-inset-top)); }
 .rezept header p { margin-top: .5rem; }
 .daten { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .6rem; font-weight: 600; }
-.rezept header .hinweis { font-size: .95rem; }
 .rezept .foto { display: block; width: 100%; height: min(60vw, 24rem); object-fit: cover; margin-top: 1rem; border-radius: 1.1rem; }
 .spalten { display: grid; gap: 2.5rem; margin-top: 1.5rem; }
 .spalten > * { min-width: 0; }
@@ -231,7 +225,8 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 /* Running timers: at the top of cooking mode, otherwise above the buttons at the bottom of the page */
 .timer li { display: flex; align-items: center; gap: .5rem; padding: .25rem .25rem .25rem 1.1rem; border-radius: .8rem; background: var(--feld); }
 .timer li + li { margin-top: .4rem; }
-.timer b { flex: 1; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.timer span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.timer b { flex: 1 0 auto; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .timer button { flex: none; padding: 0 .75rem; background: var(--grund); }
 .timer i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .timer .fertig { background: #ffd34d; color: #1d1f1c; }

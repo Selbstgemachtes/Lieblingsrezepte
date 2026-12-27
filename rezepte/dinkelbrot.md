@@ -28,7 +28,7 @@ Einfaches Vollkornbrot mit Saaten, das ohne Gehzeit in den kalten Ofen kommt.
 4. Die Kastenform fetten und mit Mehl ausstreuen.
 5. Teig in die Form füllen. Nach Wunsch mit Saaten bestreuen und diese leicht andrücken.
 6. Mit einem Messer in der Mitte der Länge nach einschneiden.
-7. Die Form in den kalten Ofen stellen, nicht vorheizen. Bei 200 °C Ober-/Unterhitze 60 Minuten backen.
+7. Die Form in den kalten Ofen stellen, nicht vorheizen. Bei 200 °C Ober-/Unterhitze 60 Minuten backen. Das Brot ist fertig, wenn es beim Klopfen auf den Boden hohl klingt.
 
 ## Tipps
 - Als Saaten passen zum Beispiel Sonnenblumenkerne, Kürbiskerne, Leinsamen oder Sesam.

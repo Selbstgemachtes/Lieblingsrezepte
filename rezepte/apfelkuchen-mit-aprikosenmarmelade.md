@@ -26,6 +26,6 @@ Rührkuchen mit halben Äpfeln, Aprikosenmarmelade und Nussrand.
 2. Butter, Zucker, Eier, Vanillezucker, Mehl und Backpulver in dieser Reihenfolge in eine Schüssel geben.
 3. Alles 20 Sekunden verrühren und den Teig in die Form füllen.
 4. Geschälte Äpfel halbieren und das Kerngehäuse entfernen. Der Länge nach einschneiden und auf den Teig setzen.
-5. 50 bis 60 Minuten backen.
+5. 50 bis 60 Minuten backen, bis die Äpfel weich sind.
 6. Den Kuchen noch heiß mit Aprikosenmarmelade bestreichen.
 7. Den Rand mit gehackten Nüssen verzieren.

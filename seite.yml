@@ -21,7 +21,7 @@ kategorien:
   Getränke: "#55606e"
 
 # Nur diese Tags sind erlaubt. "vegetarisch" kommt bei veganen Rezepten von selbst dazu,
-# "schnell" bei höchstens 30 Minuten ohne Wartezeit, "neu" bis im Rezept "gekocht: true" steht.
+# "schnell" bei höchstens 30 Minuten ohne Wartezeit.
 tags: [vegan, vegetarisch, Grillen, Weihnachten]
 
 # Damit die Einkaufsliste gleiche Zutaten zusammenzählt.

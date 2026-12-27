@@ -43,8 +43,8 @@ Ein Satz zum Rezept.
   Schritts: `3. Den Zucker unterrühren. {240 g Zucker}`. Die Klammern erscheinen nicht auf der Seite.
 - Zeiten in einem Schritt ("10 bis 15 Minuten", "1 Stunde") bekommen im Kochmodus von selbst einen Timer.
 - Bei `einheit: Springform (Ø 26 cm)` lässt sich auf der Seite eine andere Größe wählen.
-- Ohne `gekocht: true` ist ein Rezept auf der Seite als "Neu" markiert. Die Zeile kommt dazu, sobald jemand
-  es nachgekocht hat und Fehler korrigiert sind.
+- Ohne `gekocht: true` steht unter dem Rezept der auffällige Kasten "Schon nachgekocht?", danach nur noch ein
+  schlichter Knopf für Rückmeldungen. Die Zeile kommt dazu, sobald jemand es nachgekocht hat und Fehler korrigiert sind.
 - `frage` ist eine kurze Ja/Nein-Frage zur unsichersten Stelle eines neuen Rezepts, bei der "Ja" heißt: passt so.
   Sie steht bei "Schon nachgekocht?", am Ende des Kochmodus und im Formular. Ist sie beantwortet, wird die Zeile gelöscht.
 - `aufwand` bewertet die Handarbeit, nicht die Zeit im Ofen. **einfach:** wenige Handgriffe, eine Schüssel oder ein Topf.

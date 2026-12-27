@@ -3,10 +3,10 @@ titel: Pfannkuchen
 kategorie: Desserts
 zeit: 25
 aufwand: einfach
-portionen: 4
+portionen: 2
 wartezeit: 30 Min. kühlen
 tags: [vegetarisch]
-frage: Hat der Teig für 4 Portionen gereicht?
+frage: Hat der Teig für 2 Portionen gereicht?
 ---
 Dünne, leicht süße Pfannkuchen, in Butterschmalz gebraten.
 

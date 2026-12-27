@@ -30,4 +30,4 @@ Weicher Rührkuchen mit halbierten Aprikosen und einer leichten Zuckerkruste.
 4. Vanilleschote längs aufschneiden und das Mark herauskratzen. Mit Eiern und Milch verquirlen.
 5. Weiche Butter und Eiermilch zur Mehlmischung geben. Etwa 3 Minuten zu einem glatten Teig schlagen.
 6. Teig gleichmäßig auf dem Blech verstreichen. Aprikosen mit der Schnittfläche nach oben darauf verteilen und leicht eindrücken.
-7. Etwa 40 Minuten backen. Nach der Hälfte der Zeit mit dem übrigen Zucker bestreuen.
+7. Etwa 40 Minuten backen, bis an einem Holzstäbchen kein Teig mehr klebt. Nach der Hälfte der Zeit mit dem übrigen Zucker bestreuen.

@@ -23,7 +23,17 @@
   </div>
 </div>
 <main>
-  <p id="anzahl" class="anzahl" role="status"></p>
+  <div class="uebersicht">
+    <p id="anzahl" role="status"></p>
+    <label>Sortieren
+      <select id="sortieren" autocomplete="off">
+        <option value="">A bis Z</option>
+        <option value="zeit">Zeit</option>
+        <option value="aufwand">Aufwand</option>
+        <option value="zutaten">Wenige Zutaten</option>
+      </select>
+    </label>
+  </div>
   <ul class="karten">
 $karten
   </ul>

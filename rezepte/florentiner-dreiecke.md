@@ -2,6 +2,7 @@
 titel: Florentiner-Dreiecke
 kategorie: Backen
 zeit: 60
+aufwand: aufwendig
 portionen: 70
 einheit: Stück
 wartezeit: 30 Min. kühlen

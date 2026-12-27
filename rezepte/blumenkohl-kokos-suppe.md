@@ -2,6 +2,7 @@
 titel: Blumenkohl-Kokos-Suppe
 kategorie: Suppen
 zeit: 45
+aufwand: einfach
 portionen: 4
 tags: [vegan]
 ---

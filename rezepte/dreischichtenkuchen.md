@@ -2,6 +2,7 @@
 titel: Dreischichtenkuchen
 kategorie: Backen
 zeit: 80
+aufwand: mittel
 portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 1 Std. abkühlen

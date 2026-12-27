@@ -2,6 +2,7 @@
 titel: Zimtschneckenkranz mit Apfel
 kategorie: Backen
 zeit: 70
+aufwand: aufwendig
 portionen: 12
 einheit: Stück
 wartezeit: 2 Std. 40 Min. gehen lassen

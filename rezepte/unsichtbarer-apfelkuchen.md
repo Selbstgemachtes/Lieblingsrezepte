@@ -2,6 +2,7 @@
 titel: Unsichtbarer Apfelkuchen
 kategorie: Backen
 zeit: 85
+aufwand: mittel
 portionen: 1
 einheit: Kastenform (30 cm)
 wartezeit: auskühlen und kalt stellen

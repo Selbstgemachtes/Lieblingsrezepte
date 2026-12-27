@@ -30,12 +30,23 @@ function onListChange(update) {
 
 function startPage() {
   const input = $("suche");
+  const sorting = $("sortieren");
   const cards = [...document.querySelectorAll(".karte")];
   const tabs = [...document.querySelectorAll(".reiter button")];
   const params = new URLSearchParams(location.search);
   let category = params.get("k") || "";
   if (!tabs.some((tab) => tab.dataset.kategorie === category)) category = "";
   input.value = params.get("q") || "";
+  sorting.value = params.get("s") || "";
+  if (sorting.selectedIndex < 0) sorting.value = "";
+
+  // The cards arrive in alphabetical order. Equal ones are sorted by time, then by name.
+  function sort() {
+    const key = sorting.value;
+    const sorted = key ? [...cards].sort((a, b) => a.dataset[key] - b.dataset[key] || a.dataset.zeit - b.dataset.zeit) : cards;
+    document.querySelector(".karten").append(...sorted);
+    for (const count of document.querySelectorAll(".zutatenzahl")) count.hidden = key !== "zutaten";
+  }
 
   function update() {
     const terms = input.value.normalize("NFC").toLowerCase().replaceAll("ß", "ss").split(/\s+/).filter(Boolean);
@@ -54,10 +65,12 @@ function startPage() {
     const query = new URLSearchParams();
     if (input.value.trim()) query.set("q", input.value.trim());
     if (category) query.set("k", category);
+    if (sorting.value) query.set("s", sorting.value);
     history.replaceState(null, "", query.size ? `?${query}` : location.pathname);
   }
 
   input.addEventListener("input", update);
+  sorting.addEventListener("change", () => { sort(); update(); });
   input.addEventListener("keydown", (event) => { if (event.key === "Enter") input.blur(); });
   for (const tab of tabs) tab.addEventListener("click", () => {
     category = tab.dataset.kategorie;
@@ -66,6 +79,7 @@ function startPage() {
   });
   if (category) tabs.find((tab) => tab.dataset.kategorie === category).scrollIntoView({ block: "nearest", inline: "center" });
   $("zuruecksetzen").addEventListener("click", () => { input.value = ""; category = ""; update(); });
+  sort();
   update();
 
   onListChange(() => {

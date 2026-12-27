@@ -2,6 +2,7 @@
 titel: Walnussbaiser-Plätzchen
 kategorie: Backen
 zeit: 110
+aufwand: aufwendig
 portionen: 90
 einheit: Stück
 tags: [vegetarisch, Weihnachten]

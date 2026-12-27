@@ -2,6 +2,7 @@
 titel: Kürbissuppe mit Koriander-Pesto
 kategorie: Suppen
 zeit: 50
+aufwand: mittel
 portionen: 4
 tags: [vegan]
 ---

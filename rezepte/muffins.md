@@ -2,6 +2,7 @@
 titel: Muffins
 kategorie: Backen
 zeit: 40
+aufwand: einfach
 portionen: 8
 einheit: Stück
 tags: [vegetarisch]

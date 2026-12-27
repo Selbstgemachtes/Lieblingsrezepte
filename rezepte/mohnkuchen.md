@@ -2,6 +2,7 @@
 titel: Mohnkuchen
 kategorie: Backen
 zeit: 85
+aufwand: mittel
 portionen: 1
 einheit: Springform (Ø 30 cm)
 tags: [vegetarisch]

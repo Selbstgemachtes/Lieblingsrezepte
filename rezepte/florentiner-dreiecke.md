@@ -21,7 +21,7 @@ Mürbeteig mit karamelligem Mandelbelag und feinen Schokofäden.
 - 1 Prise Salz
 
 ### Belag
-- 125 g Schlagsahne
+- 125 ml Schlagsahne
 - 200 g Zucker
 - 75 g Butter
 - 75 g Honig

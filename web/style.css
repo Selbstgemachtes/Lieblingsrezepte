@@ -39,6 +39,8 @@ button:disabled { opacity: .4; cursor: default; }
 .kopf, .suche, .start main { padding-inline: max(1rem, calc((100vw - 68rem) / 2)); }
 .kopf { background: var(--deckel); color: #fff; padding-block: calc(1.5rem + env(safe-area-inset-top)) .75rem; }
 .kopf p { margin-top: .25rem; color: #cfe0d4; }
+.einsenden { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .75rem; padding: 0 1rem; border: 1px solid #8fb09d; border-radius: .25rem; font: 600 1rem var(--bedienung); text-decoration: none; }
+.einsenden:focus-visible { outline-color: #ffd34d; }
 .suche :focus-visible, nav :focus-visible { outline-color: #ffd34d; }
 .suche { position: sticky; top: 0; z-index: 1; background: var(--deckel); padding-block: .5rem 0; }
 .suche input {

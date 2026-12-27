@@ -371,6 +371,7 @@ def main():
     index = Template((ROOT / "web/index.html").read_text(encoding="utf-8"))
     (OUT / "index.html").write_text(index.substitute(
         version=version,
+        einsenden=html.escape(site["einsenden"]),
         titel=html.escape(site["titel"]),
         untertitel=html.escape(site["untertitel"]),
         reiter=tabs,

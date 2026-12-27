@@ -1,6 +1,9 @@
 titel: Lieblingsrezepte
 untertitel: Was bei uns immer wieder auf den Tisch kommt
 
+# Adresse des Formulars hinter "Rezept einsenden".
+einsenden: "https://tally.so/r/Z9JqD0"
+
 # Reihenfolge = Reihenfolge der Reiter auf der Startseite.
 # Farben dunkel genug wählen: darauf steht weiße Schrift.
 kategorien:

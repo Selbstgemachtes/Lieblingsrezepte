@@ -651,6 +651,22 @@ def submissions(recipes):
     return result
 
 
+def offline_copy(assets_version):
+    """Write the service worker with the list of files to keep on the device. Its name changes when any of them does."""
+    version = hashlib.sha256()
+    addresses = []
+    for path in sorted(OUT.rglob("*")):
+        file = path.relative_to(OUT).as_posix()
+        if path.is_dir() or file.startswith("bilder/") or path.suffix in (".json", ".txt"):
+            continue
+        version.update(file.encode() + path.read_bytes())
+        # The pages ask for these with their version, see main().
+        addresses.append(f"{file}?v={assets_version}" if file in ASSETS else file)
+    worker = (ROOT / "web/sw.js").read_text(encoding="utf-8")
+    worker = worker.replace("$version", version.hexdigest()[:8]).replace("$files", json.dumps(addresses, indent=2))
+    (OUT / "sw.js").write_text(worker, encoding="utf-8")
+
+
 def main():
     site = yaml.safe_load((ROOT / "seite.yml").read_text(encoding="utf-8"))
     categories = site["kategorien"]
@@ -711,6 +727,7 @@ def main():
         version=version, seite=html.escape(site["titel"]), daten=shopping_data(recipes, site),
     ), encoding="utf-8")
     (OUT / "einsendungen.json").write_text(json.dumps(submissions(recipes), ensure_ascii=False), encoding="utf-8")
+    offline_copy(version)
     print(f"{len(recipes)} Rezepte gebaut: {OUT.name}/index.html")
     if len(sys.argv) > 1:
         compare_names(sys.argv[1], recipes, site)

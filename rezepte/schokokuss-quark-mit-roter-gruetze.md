@@ -7,7 +7,7 @@ portionen: 12
 tags: [vegetarisch]
 frage: Hat die Menge für 12 Portionen gereicht?
 ---
-Geschichtetes Dessert aus lockerer Quarkcreme mit Schokoküssen, roter Grütze und gerösteten Kokosraspeln.
+Geschichtetes Dessert aus lockerer Quarkcreme mit Schokoküssen, roter Grütze und einer Schicht aus gerösteten Kokosraspeln und Waffeln.
 
 ## Zutaten
 - 100 g Kokosraspeln
@@ -21,7 +21,8 @@ Geschichtetes Dessert aus lockerer Quarkcreme mit Schokoküssen, roter Grütze u
 2. Die Waffeln von den Schokoküssen lösen und klein schneiden. Unter die Kokosraspeln mischen. {Schokoküsse}
 3. Schokoküsse ohne Waffeln in einer großen Schüssel zerdrücken und mit dem Quark verrühren.
 4. Schlagsahne steif schlagen und unter die Quarkcreme heben.
-5. Quarkcreme, rote Grütze und Kokosraspeln mit Waffeln abwechselnd in eine Glasschüssel schichten. {rote Grütze}
+5. Quarkcreme und rote Grütze abwechselnd in eine Glasschüssel schichten.
+6. Kokosraspeln und Waffeln als letzte Schicht darauf verteilen.
 
 ## Tipps
-- Bis zum Servieren kalt stellen. Die Waffeln werden mit der Zeit weich.
+- Bis zum Servieren kalt stellen. Kokosraspeln und Waffeln erst kurz vorher daraufgeben, dann bleiben sie knusprig.

@@ -471,8 +471,9 @@ def ingredients_html(recipe, names):
 
 
 def feedback_url(recipe, site):
+    # "seite" is where Tally sends people back to.
     question = f"&frage={quote(recipe['frage'])}" if recipe.get("frage") else ""
-    return html.escape(f"{site['rueckmeldung']}?rezept={quote(recipe['titel'])}{question}")
+    return html.escape(f"{site['rueckmeldung']}?rezept={quote(recipe['titel'])}&seite={recipe['slug']}{question}")
 
 
 def feedback_html(recipe, site):

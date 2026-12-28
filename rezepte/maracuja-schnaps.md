@@ -7,7 +7,7 @@ portionen: 4
 einheit: Liter
 wartezeit: 12 Std. abkühlen und kühlen
 tags: [vegetarisch]
-frage: Ist die Sahne glatt geblieben und nicht geronnen?
+gekocht: true
 ---
 Cremiger Likör aus Maracujasaft, Sahne und Korn.
 
@@ -27,3 +27,4 @@ Cremiger Likör aus Maracujasaft, Sahne und Korn.
 
 ## Tipps
 - Im Kühlschrank aufbewahren und innerhalb von etwa einer Woche trinken. Der Alkoholgehalt reicht nicht aus, um die Sahne haltbar zu machen.
+- Mit halb so viel Korn wird er milder und süffiger. Er hält sich dann kürzer, also innerhalb weniger Tage trinken.

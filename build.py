@@ -589,6 +589,39 @@ def heading_html(site):
     return f"<b>{html.escape(strong)}</b>{html.escape(title[len(strong):])}"
 
 
+def submissions(recipes):
+    """What became of each upload, for the message on the start page (web/app.js)."""
+    entries = yaml.safe_load((ROOT / "einsendungen.yml").read_text(encoding="utf-8")) or {}
+    titles = {recipe["slug"]: recipe["titel"] for recipe in recipes}
+    result, lists, flags = {}, ("online", "vorhanden", "aehnlich"), ("offen", "abgelehnt")
+    for number, entry in entries.items():
+        where = f"einsendungen.yml: {number}"
+        if not isinstance(number, str) or not re.fullmatch(r"\w+", number):
+            sys.exit(f"{where}: Nummer bitte in Anführungszeichen")
+        if not isinstance(entry, dict) or not set(entry) - {"grund"} or set(entry) - {*lists, *flags, "grund"}:
+            sys.exit(f"{where}: erlaubt sind {', '.join((*lists, *flags))} und grund")
+        shown = {flag: True for flag in flags if entry.get(flag)}
+        reason = entry.get("grund", "")
+        if not isinstance(reason, str) or len(reason) > 200:
+            sys.exit(f"{where}: grund ist ein kurzer Satz, höchstens 200 Zeichen")
+        if not reason and (shown or entry.get("aehnlich")):
+            sys.exit(f"{where}: grund fehlt")
+        for state in lists:
+            slugs = entry.get(state, [])
+            if not isinstance(slugs, list):
+                sys.exit(f"{where}: {state} braucht eine Liste, zum Beispiel [mohnkuchen]")
+            for slug in slugs:
+                if slug in titles:
+                    shown.setdefault(state, []).append([slug, titles[slug]])
+                else:
+                    print(f"Hinweis: {where}: Rezept '{slug}' gibt es nicht")
+        if shown:
+            if reason:
+                shown["grund"] = reason
+            result[number] = shown
+    return result
+
+
 def main():
     site = yaml.safe_load((ROOT / "seite.yml").read_text(encoding="utf-8"))
     categories = site["kategorien"]
@@ -643,6 +676,7 @@ def main():
     (OUT / "einkaufsliste.html").write_text(shopping.substitute(
         version=version, seite=html.escape(site["titel"]), daten=shopping_data(recipes, site),
     ), encoding="utf-8")
+    (OUT / "einsendungen.json").write_text(json.dumps(submissions(recipes), ensure_ascii=False), encoding="utf-8")
     print(f"{len(recipes)} Rezepte gebaut: {OUT.name}/index.html")
     if len(sys.argv) > 1:
         compare_names(sys.argv[1], recipes, site)

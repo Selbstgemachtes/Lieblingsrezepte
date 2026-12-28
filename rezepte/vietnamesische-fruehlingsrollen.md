@@ -45,4 +45,4 @@ Knusprige Rollen mit Schweinehack, Glasnudeln und scharfem Limettendip.
 8. Frühlingsrollen heiß mit dem Dip servieren.
 
 ## Tipps
-- Ohne Heißluftfritteuse: portionsweise bei mittlerer Hitze 5 bis 6 Minuten in Öl braten.
+- Ohne Heißluftfritteuse: portionsweise bei mittlerer Hitze 5 bis 6 Minuten in Öl braten, bis die Füllung innen nicht mehr rosa ist.

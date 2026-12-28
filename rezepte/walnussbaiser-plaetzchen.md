@@ -1,7 +1,7 @@
 ---
 titel: Walnussbaiser-Plätzchen
 kategorie: Backen
-zeit: 110
+zeit: 135
 aufwand: aufwendig
 portionen: 90
 einheit: Stück

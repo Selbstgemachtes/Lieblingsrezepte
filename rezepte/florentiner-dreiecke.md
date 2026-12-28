@@ -1,11 +1,11 @@
 ---
 titel: Florentiner-Dreiecke
 kategorie: Backen
-zeit: 60
+zeit: 80
 aufwand: aufwendig
 portionen: 70
 einheit: Stück
-wartezeit: 30 Min. kühlen
+wartezeit: 1 Std. 30 Min. kühlen und abkühlen
 tags: [vegetarisch, Weihnachten]
 frage: Hatten die Dreiecke eine gute Größe?
 ---

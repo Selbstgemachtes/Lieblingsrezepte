@@ -24,7 +24,7 @@ Kleine Frikadellen aus dem Ofen, als Fingerfood oder zum Mittagessen.
 2. Zwiebel und Knoblauch schälen und fein hacken.
 3. Alle Zutaten in einer Schüssel gut verkneten. Mit Paprikapulver, Salz und Pfeffer würzen.
 4. Aus der Masse 20 bis 25 kleine Kugeln formen, je etwa einen Esslöffel groß.
-5. Kugeln auf das Blech setzen und etwa 30 Minuten backen.
+5. Kugeln auf das Blech setzen und etwa 30 Minuten backen, bis sie innen nicht mehr rosa sind.
 
 ## Tipps
 - Ist die Masse zu weich zum Formen, mehr Semmelbrösel unterkneten.

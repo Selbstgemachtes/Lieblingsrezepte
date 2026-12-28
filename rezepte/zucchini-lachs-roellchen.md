@@ -23,4 +23,4 @@ Gebratene Zucchinischeiben mit einer Creme aus Frischkäse und Räucherlachs.
 3. Auf Küchenpapier abtropfen lassen, leicht salzen und abkühlen lassen.
 4. Frischkäse glatt rühren.
 5. Lachs in feine Stücke schneiden, Pfefferkörner grob zerstoßen. Beides unter den Frischkäse rühren und mit Salz abschmecken.
-6. Die Creme auf die Zucchinischeiben streichen. Aufrollen und mit Holzspießen feststecken.
+6. Die Creme auf die Zucchinischeiben streichen. Aufrollen und mit Holzspießen feststecken. Bis zum Servieren kühl stellen.

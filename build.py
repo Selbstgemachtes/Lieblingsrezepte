@@ -176,18 +176,21 @@ def picture(recipe, base):
     return f'<img class="foto" src="{src}" alt="" loading="lazy">'
 
 
-def main_ingredients(recipe, limit=4):
-    """Names of the first ingredients, without amounts, units and basics."""
-    names = []
+def main_ingredients(recipe, site, limit=4):
+    """Names of the ingredients that tell recipes apart, without amounts and units. Everyday ones only fill up."""
+    spellings, basics, everyday = ingredient_names(site), site.get("grundzutaten") or [], site.get("alltaeglich") or []
+    names, common = [], []
     for kind, text in recipe["Zutaten"]:
         if kind != "item":
             continue
         match = AMOUNT.match(text)
         name = UNIT.sub("", match.group(3)) if match else text
         name = re.split(r"\s*\(|,|\s+(?:zum|zur|für)\s", name)[0].strip()
-        if name and not re.match(r"(?:Salz|Pfeffer|Wasser)\b", name) and name not in names:
-            names.append(name)
-    return ", ".join(names[:limit])
+        same = shopping_item(text, False, spellings)["name"]
+        found = common if same in everyday else names
+        if name and same not in basics and name not in found:
+            found.append(name)
+    return ", ".join((names + common)[:limit])
 
 
 def shopping_item(text, optional, names):
@@ -209,6 +212,7 @@ def shopping_item(text, optional, names):
     if "nach Wunsch" in notes:
         optional = True
         notes.remove("nach Wunsch")
+    notes = [note for note in notes if note not in names["unwichtig"]]
     same = names["gleich"].get(name, name)
     one = names["einzahl"].get(same, same)
     return {
@@ -225,6 +229,7 @@ def ingredient_names(site):
         "mehrzahl": plurals,
         "einzahl": {many: one for one, many in plurals.items()},
         "gleich": settings.get("gleich") or {},
+        "unwichtig": settings.get("unwichtig") or [],
     }
 
 
@@ -520,6 +525,8 @@ def card(recipe, colour, site, place):
     items = [shopping_item(text, False, ingredient_names(site)) for text in ingredients]
     both = [item[form] for item in items for form in ("name", "mehrzahl")]  # "Zwiebeln" also finds "1 Zwiebel"
     words = [recipe["titel"], recipe["kategorie"], recipe["intro"], *recipe["tags"], *ingredients, *both]
+    text = " ".join(words)
+    words += [other for word, others in (site.get("suche") or {}).items() if word in text for other in others]
     wait = f" + {recipe['wartezeit']}" if recipe.get("wartezeit") else ""
     note = f"{duration(recipe['zeit'])}{wait} · {recipe['aufwand']}"
     count = count_ingredients(recipe, site)
@@ -530,7 +537,7 @@ def card(recipe, colour, site, place):
         f'data-suche="{html.escape(search_text(words))}"><a href="rezepte/{recipe["slug"]}.html">'
         f'<strong>{html.escape(recipe["titel"])}</strong>{picture(recipe, "")}<span class="text">'
         f'<span>{html.escape(note)}<span class="zutatenzahl" hidden> · {count}&nbsp;Zutaten</span></span>'
-        f"<span>{html.escape(main_ingredients(recipe))}</span></span></a></li>"
+        f"<span>{html.escape(main_ingredients(recipe, site))}</span></span></a></li>"
     )
 
 

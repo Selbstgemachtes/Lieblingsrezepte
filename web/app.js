@@ -84,24 +84,45 @@ function uploadResults() {
     box.append(close);
     area.querySelector(`[data-nummer="${nummer}"]`)?.remove();
     area.append(box);
-    document.querySelector("p.danke").hidden = true;
+  }
+
+  // The thank-you stays until the result is there. After a reload, a shorter text takes its place for a day.
+  function showWaiting(uploads, results) {
+    const waiting = uploads.some(({ nummer, zeit, gesehen }) => !results[nummer] && !gesehen && Date.now() - zeit < 24 * 60 * 60 * 1000);
+    const box = $("nachsehen").parentElement;
+    if (waiting && box.hidden) {
+      $("angekommen").hidden = true;
+      $("wartet").hidden = false;
+    }
+    box.hidden = !waiting;
   }
 
   async function check() {
     const uploads = loadUploads();
-    if (!uploads.length || document.visibilityState !== "visible") return;
+    if (!uploads.length || document.visibilityState !== "visible") return true;
     let results;
     try {
       const answer = await fetch(`einsendungen.json?${Date.now()}`, { cache: "no-store" });
       results = await answer.json();
-    } catch { return; } // offline: the next check tries again
+    } catch { return false; } // offline: the next check tries again
+    showWaiting(uploads, results);
     for (const { nummer, gesehen } of uploads) {
       const text = JSON.stringify(results[nummer]);
       if (!text || text === gesehen || text === shown.get(nummer)) continue;
       shown.set(nummer, text);
       show(nummer, results[nummer]);
     }
+    return true;
   }
+
+  $("nachsehen").hidden = !loadUploads().length; // without a number there is nothing to look up
+  $("nachsehen").addEventListener("click", async () => {
+    $("nachsehen").disabled = true;
+    const reached = await check();
+    $("nachsehen").disabled = false;
+    const time = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+    $("nachgesehen").textContent = reached ? `Um ${time} Uhr nachgesehen: noch kein Ergebnis.` : "Gerade keine Verbindung. Bitte später noch einmal versuchen.";
+  });
 
   check();
   document.addEventListener("visibilitychange", check);

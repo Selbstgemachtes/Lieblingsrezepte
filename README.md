@@ -54,6 +54,8 @@ Ein Satz zum Rezept.
   Bearbeiten hinein, bei Bedarf mit einem Satz zum Grund. Der Browser merkt sich die Nummer der Einsendung, und die
   Startseite zeigt das Ergebnis auf demselben Gerät, bis es weggetippt wird.
   Bis dahin sieht die offene Seite alle 30 Sekunden nach, und mit "Jetzt nachsehen" sofort.
+- Fehlt etwas, das nur die einsendende Person weiß, steht in `einsendungen.yml` eine `rueckfrage`. Sie erscheint beim
+  Ergebnis, mit einem Knopf zum Formular für Rückmeldungen. `web/antwort.html` führt danach zurück zur Startseite.
 - "Neueste" sortiert danach, wann die Datei eines Rezepts ins Repository kam. Das liest der Build aus dem Git-Verlauf,
   einzutragen ist nichts. Spätere Änderungen zählen nicht, ein neuer Dateiname schon.
 - `aufwand` bewertet die Handarbeit, nicht die Zeit im Ofen. **einfach:** wenige Handgriffe, eine Schüssel oder ein Topf.

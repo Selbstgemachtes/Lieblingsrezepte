@@ -8,10 +8,12 @@ else recipePage();
 // Tally sends people back here with "?danke" after a form was sent. Reloading the page does not thank them again.
 function showThanks() {
   const url = new URL(location.href);
-  const thanks = document.querySelector(".danke");
-  if (!thanks || !url.searchParams.has("danke")) return;
   const number = url.searchParams.get("danke"); // after an upload: its number in Tally
-  if (/^\w{1,30}$/.test(number) && $("ergebnisse")) rememberUpload(number);
+  const answered = number === "antwort"; // after a question about an upload, by way of web/antwort.html
+  const thanks = (answered && $("beantwortet")) || document.querySelector(".danke");
+  if (!thanks || number === null) return;
+  if (answered) rememberAnswer();
+  else if (/^\w{1,30}$/.test(number) && $("ergebnisse")) rememberUpload(number);
   url.searchParams.delete("danke");
   history.replaceState(history.state, "", url);
   thanks.hidden = false;
@@ -35,6 +37,11 @@ function rememberUpload(nummer) {
   if (!uploads.some((upload) => upload.nummer === nummer)) saveUploads([...uploads, { nummer, zeit: Date.now() }]);
 }
 
+// The question is answered: its result stays away until it changes.
+function rememberAnswer() {
+  saveUploads(loadUploads().map(({ antwortet, ...upload }) => (antwortet ? { ...upload, gesehen: antwortet, zeit: Date.now() } : upload)));
+}
+
 // Tells people on the start page what became of their recipe. The answers come from einsendungen.yml.
 function uploadResults() {
   const area = $("ergebnisse");
@@ -44,13 +51,13 @@ function uploadResults() {
     const text = JSON.stringify(result);
     saveUploads(loadUploads().flatMap((upload) => {
       if (upload.nummer !== nummer) return [upload];
-      return result.offen ? [{ ...upload, gesehen: text }] : []; // an open one can still change
+      return result.offen || result.rueckfrage ? [{ ...upload, gesehen: text }] : []; // these can still change
     }));
     box.remove();
   }
 
   function show(nummer, result) {
-    const { online = [], vorhanden = [], aehnlich = [], offen, abgelehnt, grund } = result;
+    const { online = [], vorhanden = [], aehnlich = [], offen, abgelehnt, grund, rueckfrage } = result;
     const box = document.createElement("section");
     box.className = "danke";
     box.dataset.nummer = nummer;
@@ -72,10 +79,25 @@ function uploadResults() {
     if (offen) part(some ? "Den Rest müssen wir noch prüfen." : "Dein Rezept müssen wir noch prüfen.");
     if (abgelehnt) part(some ? "Den Rest können wir so nicht aufnehmen." : "Dein Rezept können wir so nicht aufnehmen.");
     if (aehnlich.length) part(aehnlich.length > 1 ? "Ähnliche Rezepte haben wir schon:" : "Ein ähnliches Rezept haben wir schon:", aehnlich);
-    if (grund) {
-      const reason = document.createElement("p");
-      reason.textContent = grund;
-      box.append(reason);
+    const sentence = (text) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      box.append(paragraph);
+    };
+    if (grund) sentence(grund);
+    if (rueckfrage) {
+      part("Kannst du uns helfen?");
+      sentence(rueckfrage);
+      const answer = document.createElement("a");
+      const about = online.length === 1 ? { rezept: online[0][1] } : {};
+      const fields = Object.entries({ ...about, einsendung: nummer, seite: "antwort", rueckfrage });
+      answer.href = `${area.dataset.formular}?${fields.map(([name, value]) => `${name}=${encodeURIComponent(value)}`).join("&")}`;
+      answer.className = "antworten";
+      answer.textContent = "Antworten";
+      answer.addEventListener("click", () => {
+        saveUploads(loadUploads().map((upload) => (upload.nummer === nummer ? { ...upload, antwortet: JSON.stringify(result) } : upload)));
+      });
+      box.append(answer);
     }
     const close = document.createElement("button");
     close.type = "button";

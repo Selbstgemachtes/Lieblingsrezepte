@@ -1,0 +1,13 @@
+# Was aus den Einsendungen geworden ist. Wer ein Rezept eingesendet hat, sieht es auf der Startseite, auf demselben Gerät.
+# Diese Datei ist öffentlich: keine Namen, keine Quellen, nichts aus der Einsendung zitieren.
+#
+# "GeNjVRO":                             Nummer der Einsendung in Tally, in Anführungszeichen
+#   online: [blaetterteig-haeppchen]     neue Rezepte daraus
+#   vorhanden: [mohnkuchen]              Rezepte, die es schon gab
+#   aehnlich: [apfelkuchen]              ähnliche Rezepte, die es schon gab
+#   offen: true                          etwas muss noch geprüft werden
+#   abgelehnt: true                      geht nicht, zum Beispiel weil die Fotos nicht lesbar sind
+#   grund: Die Backzeit fehlt.           ein kurzer, freundlicher Satz dazu; Pflicht bei aehnlich, offen und abgelehnt
+#
+# Neue Einträge nach oben. Einträge, die älter als ein Monat sind, können weg.
+{}

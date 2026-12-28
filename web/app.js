@@ -10,9 +10,103 @@ function showThanks() {
   const url = new URL(location.href);
   const thanks = document.querySelector(".danke");
   if (!thanks || !url.searchParams.has("danke")) return;
+  const number = url.searchParams.get("danke"); // after an upload: its number in Tally
+  if (/^\w{1,30}$/.test(number) && $("ergebnisse")) rememberUpload(number);
   url.searchParams.delete("danke");
   history.replaceState(history.state, "", url);
   thanks.hidden = false;
+}
+
+// Uploads sent from this browser, until their result was seen: number, time and the result that was closed last.
+function loadUploads() {
+  try {
+    const uploads = JSON.parse(localStorage.getItem("einsendungen"));
+    if (Array.isArray(uploads)) return uploads.filter(({ zeit }) => Date.now() - zeit < 30 * 24 * 60 * 60 * 1000);
+  } catch { /* storage blocked or unreadable */ }
+  return [];
+}
+
+function saveUploads(uploads) {
+  try { localStorage.setItem("einsendungen", JSON.stringify(uploads)); } catch { /* storage blocked */ }
+}
+
+function rememberUpload(nummer) {
+  const uploads = loadUploads();
+  if (!uploads.some((upload) => upload.nummer === nummer)) saveUploads([...uploads, { nummer, zeit: Date.now() }]);
+}
+
+// Tells people on the start page what became of their recipe. The answers come from einsendungen.yml.
+function uploadResults() {
+  const area = $("ergebnisse");
+  const shown = new Map(); // number: the result on the page
+
+  function seen(nummer, result, box) {
+    const text = JSON.stringify(result);
+    saveUploads(loadUploads().flatMap((upload) => {
+      if (upload.nummer !== nummer) return [upload];
+      return result.offen ? [{ ...upload, gesehen: text }] : []; // an open one can still change
+    }));
+    box.remove();
+  }
+
+  function show(nummer, result) {
+    const { online = [], vorhanden = [], aehnlich = [], offen, abgelehnt, grund } = result;
+    const box = document.createElement("section");
+    box.className = "danke";
+    box.dataset.nummer = nummer;
+    const part = (title, recipes = []) => {
+      const heading = document.createElement("b");
+      heading.textContent = title;
+      box.append(heading);
+      for (const [slug, name] of recipes) {
+        const link = document.createElement("a");
+        link.href = `rezepte/${slug}.html`;
+        link.textContent = name;
+        link.addEventListener("click", () => seen(nummer, result, box));
+        box.append(link);
+      }
+    };
+    if (online.length) part(online.length > 1 ? "Deine Rezepte sind online:" : "Dein Rezept ist online:", online);
+    if (vorhanden.length) part(vorhanden.length > 1 ? "Diese Rezepte haben wir schon:" : "Dieses Rezept haben wir schon:", vorhanden);
+    const some = box.childElementCount > 0;
+    if (offen) part(some ? "Den Rest müssen wir noch prüfen." : "Dein Rezept müssen wir noch prüfen.");
+    if (abgelehnt) part(some ? "Den Rest können wir so nicht aufnehmen." : "Dein Rezept können wir so nicht aufnehmen.");
+    if (aehnlich.length) part(aehnlich.length > 1 ? "Ähnliche Rezepte haben wir schon:" : "Ein ähnliches Rezept haben wir schon:", aehnlich);
+    if (grund) {
+      const reason = document.createElement("p");
+      reason.textContent = grund;
+      box.append(reason);
+    }
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "OK";
+    close.addEventListener("click", () => seen(nummer, result, box));
+    box.append(close);
+    area.querySelector(`[data-nummer="${nummer}"]`)?.remove();
+    area.append(box);
+    document.querySelector("p.danke").hidden = true;
+  }
+
+  async function check() {
+    const uploads = loadUploads();
+    if (!uploads.length || document.visibilityState !== "visible") return;
+    let results;
+    try {
+      const answer = await fetch(`einsendungen.json?${Date.now()}`, { cache: "no-store" });
+      results = await answer.json();
+    } catch { return; } // offline: the next check tries again
+    for (const { nummer, gesehen } of uploads) {
+      const text = JSON.stringify(results[nummer]);
+      if (!text || text === gesehen || text === shown.get(nummer)) continue;
+      shown.set(nummer, text);
+      show(nummer, results[nummer]);
+    }
+  }
+
+  check();
+  document.addEventListener("visibilitychange", check);
+  // While somebody waits on the page. Later on, opening the page is enough.
+  setInterval(() => { if (loadUploads().some(({ zeit }) => Date.now() - zeit < 60 * 60 * 1000)) check(); }, 30 * 1000);
 }
 
 // The shopping list lives in this browser only: recipes with their portions, what is ticked off,
@@ -77,6 +171,7 @@ function findsWord(text, term) {
 }
 
 function startPage() {
+  uploadResults();
   kitchenTimers();
   $("modus").addEventListener("click", modus.change);
   modus.show();

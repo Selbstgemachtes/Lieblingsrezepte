@@ -40,8 +40,11 @@ The person gives you a link, a photo, a handwritten card or plain text.
    python3 build.py
    python3 -m http.server 8123 -d _site
    ```
-6. Publish it with one commit per recipe. Report everything you guessed, converted or
-   could not read.
+6. Publish it with one commit per recipe. If it came through the upload form, enter the result in
+   `einsendungen.yml` in the same commit, also when we already had it or a similar one, or something is unclear: the
+   sender sees it on the start page. `grund` is one short, friendly sentence in our own words that says what is unclear
+   or how the recipes differ. The file is public: no names, no sources, no quotes from the entry.
+   Report everything you guessed, converted or could not read.
 7. When someone has cooked it, put in their corrections and set `gekocht: true`. If it was bad, remove the recipe.
 
 The repository is public. A complete new recipe from the site's owner may go to `main` right away, with the spellings

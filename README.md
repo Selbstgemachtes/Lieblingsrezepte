@@ -47,9 +47,12 @@ Ein Satz zum Rezept.
   schlichter Knopf für Rückmeldungen. Die Zeile kommt dazu, sobald jemand es nachgekocht hat und Fehler korrigiert sind.
 - `frage` ist eine kurze Ja/Nein-Frage zur unsichersten Stelle eines neuen Rezepts, bei der "Ja" heißt: passt so.
   Sie steht bei "Schon nachgekocht?", am Ende des Kochmodus und im Formular. Ist sie beantwortet, wird die Zeile gelöscht.
-- Nach dem Absenden leitet Tally zurück auf die Seite: `index.html?danke` nach "Rezept einsenden",
+- Nach dem Absenden leitet Tally zurück auf die Seite: `index.html?danke=<Nummer>` nach "Rezept einsenden",
   `rezepte/<seite>.html?danke` nach einer Rückmeldung. Dort steht dann oben, dass alles angekommen ist. Die Adressen
   stehen in Tally unter Settings → Redirect on completion.
+- Was aus einem eingesendeten Rezept geworden ist, steht in `einsendungen.yml`. Claude schreibt es beim
+  Bearbeiten hinein, bei Bedarf mit einem Satz zum Grund. Der Browser merkt sich die Nummer der Einsendung, und die
+  Startseite zeigt das Ergebnis auf demselben Gerät, bis es weggetippt wird.
 - `aufwand` bewertet die Handarbeit, nicht die Zeit im Ofen. **einfach:** wenige Handgriffe, eine Schüssel oder ein Topf.
   **mittel:** mehrere Teile, viel Schneiden oder Schritte, bei denen man aufpassen muss. **aufwendig:** viele Stücke
   einzeln formen, füllen oder überziehen, oder mehrere anspruchsvolle Schritte.

@@ -43,7 +43,10 @@ The person gives you a link, a photo, a handwritten card or plain text.
 6. Publish it with one commit per recipe. If it came through the upload form, enter the result in
    `einsendungen.yml` in the same commit, also when we already had it or a similar one, or something is unclear: the
    sender sees it on the start page. `grund` is one short, friendly sentence in our own words that says what is unclear
-   or how the recipes differ. The file is public: no names, no sources, no quotes from the entry.
+   or how the recipes differ. If only the sender can clear something
+   up, such as an unreadable amount, ask it in `rueckfrage`, also when the recipe is online with an assumption: one short,
+   friendly question that a single sentence answers. An answer is not feedback from cooking, so it never sets
+   `gekocht: true`. The file is public: no names, no sources, no quotes from the entry.
    Report everything you guessed, converted or could not read.
 7. When someone has cooked it, put in their corrections and set `gekocht: true`. If it was bad, remove the recipe.
 

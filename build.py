@@ -594,18 +594,20 @@ def submissions(recipes):
     entries = yaml.safe_load((ROOT / "einsendungen.yml").read_text(encoding="utf-8")) or {}
     titles = {recipe["slug"]: recipe["titel"] for recipe in recipes}
     result, lists, flags = {}, ("online", "vorhanden", "aehnlich"), ("offen", "abgelehnt")
+    texts = ("grund", "rueckfrage")
     for number, entry in entries.items():
         where = f"einsendungen.yml: {number}"
         if not isinstance(number, str) or not re.fullmatch(r"\w+", number):
             sys.exit(f"{where}: Nummer bitte in Anführungszeichen")
-        if not isinstance(entry, dict) or not set(entry) - {"grund"} or set(entry) - {*lists, *flags, "grund"}:
-            sys.exit(f"{where}: erlaubt sind {', '.join((*lists, *flags))} und grund")
+        if not isinstance(entry, dict) or not set(entry) - set(texts) or set(entry) - {*lists, *flags, *texts}:
+            sys.exit(f"{where}: erlaubt sind {', '.join((*lists, *flags, *texts))}")
         shown = {flag: True for flag in flags if entry.get(flag)}
-        reason = entry.get("grund", "")
-        if not isinstance(reason, str) or len(reason) > 200:
-            sys.exit(f"{where}: grund ist ein kurzer Satz, höchstens 200 Zeichen")
-        if not reason and (shown or entry.get("aehnlich")):
-            sys.exit(f"{where}: grund fehlt")
+        for name in texts:
+            if not isinstance(entry.get(name, ""), str) or len(entry.get(name, "")) > 200:
+                sys.exit(f"{where}: {name} ist ein kurzer Satz, höchstens 200 Zeichen")
+        words = {name: entry[name] for name in texts if entry.get(name)}
+        if not words and (shown or entry.get("aehnlich")):
+            sys.exit(f"{where}: grund oder rueckfrage fehlt")
         for state in lists:
             slugs = entry.get(state, [])
             if not isinstance(slugs, list):
@@ -616,9 +618,7 @@ def submissions(recipes):
                 else:
                     print(f"Hinweis: {where}: Rezept '{slug}' gibt es nicht")
         if shown:
-            if reason:
-                shown["grund"] = reason
-            result[number] = shown
+            result[number] = shown | words
     return result
 
 
@@ -650,6 +650,9 @@ def main():
     version = hashlib.sha256(b"".join((OUT / name).read_bytes() for name in ASSETS)).hexdigest()[:8]
     page = Template((ROOT / "web/rezept.html").read_text(encoding="utf-8"))
     leftovers = find_leftovers(recipes, site)
+    if any(recipe["slug"] == "antwort" for recipe in recipes):
+        sys.exit("rezepte/antwort.md: Der Name ist vergeben, bitte einen anderen wählen")
+    shutil.copy(ROOT / "web/antwort.html", OUT / "rezepte/antwort.html")
     for recipe in recipes:
         colour = categories[recipe["kategorie"]]
         (OUT / "rezepte" / f"{recipe['slug']}.html").write_text(
@@ -666,6 +669,7 @@ def main():
     (OUT / "index.html").write_text(index.substitute(
         version=version,
         einsenden=html.escape(site["einsenden"]),
+        rueckmeldung=html.escape(site["rueckmeldung"]),
         titel=html.escape(site["titel"]),
         ueberschrift=heading_html(site),
         untertitel=html.escape(site["untertitel"]),

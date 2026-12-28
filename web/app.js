@@ -40,6 +40,66 @@ function rememberAnswer() {
   saveUploads(loadUploads().map(({ antwortet, ...upload }) => (antwortet ? { ...upload, gesehen: antwortet, zeit: Date.now() } : upload)));
 }
 
+// The recipes this browser has seen on the start page, or null on the first visit.
+function knownRecipes() {
+  try {
+    const known = JSON.parse(localStorage.getItem("bekannt"));
+    if (Array.isArray(known)) return known;
+  } catch { /* storage blocked or unreadable */ }
+  return null;
+}
+
+const recipeOf = (card) => card.querySelector("a").getAttribute("href").replace(/^rezepte\/|\.html$/g, "");
+
+// Only ever adds: without a connection an older copy of the page may be shown, which lacks the latest recipes.
+function rememberRecipes(slugs = []) {
+  const here = [...document.querySelectorAll(".karte")].map(recipeOf);
+  const known = new Set([...(knownRecipes() || here), ...slugs]);
+  try { localStorage.setItem("bekannt", JSON.stringify([...known])); } catch { /* storage blocked: nothing is announced */ }
+}
+
+// Names the recipes added since the last visit, once. Coming back from one of them shows the others again.
+function announceRecipes(cards, showNewest) {
+  const longest = 5;
+  const known = knownRecipes();
+  const back = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+  const before = (back && history.state?.neu) || [];
+  const fresh = cards.filter((card) => before.includes(recipeOf(card)) || (known && !known.includes(recipeOf(card))))
+    .sort((a, b) => a.dataset.neueste - b.dataset.neueste);
+  rememberRecipes(cards.map(recipeOf));
+  history.replaceState({ ...history.state, neu: fresh.map(recipeOf) }, "");
+  const wanted = fresh.filter((card) => !onlyVegetarian() || card.dataset.vegetarisch === "true");
+  if (!wanted.length) return;
+
+  const links = wanted.slice(0, longest).map((card) => {
+    const link = document.createElement("a");
+    link.href = card.querySelector("a").href;
+    link.textContent = card.querySelector("strong").textContent;
+    return link;
+  });
+  const text = document.createElement("p");
+  $("neu").replaceChildren(text);
+  if (wanted.length === 1) text.append("Neu: ", links[0]);
+  else {
+    text.textContent = "Neu seit deinem letzten Besuch:";
+    const list = document.createElement("ul");
+    list.append(...links.map((link) => {
+      const item = document.createElement("li");
+      item.append(link);
+      return item;
+    }));
+    $("neu").append(list);
+  }
+  if (wanted.length > longest) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.textContent = `${wanted.length - longest} weitere zeigen`;
+    more.addEventListener("click", showNewest);
+    $("neu").append(more);
+  }
+  $("neu").hidden = false;
+}
+
 // Tells people on the start page what became of their recipe. The answers come from einsendungen.yml.
 function uploadResults() {
   const area = $("ergebnisse");
@@ -56,6 +116,7 @@ function uploadResults() {
 
   function show(nummer, result) {
     const { online = [], vorhanden = [], aehnlich = [], offen, abgelehnt, grund, rueckfrage } = result;
+    rememberRecipes(online.map(([slug]) => slug)); // the sender learns it here, not as news
     const box = document.createElement("section");
     box.className = "danke";
     box.dataset.nummer = nummer;
@@ -145,10 +206,10 @@ function uploadResults() {
     $("nachgesehen").textContent = reached ? `Um ${time} Uhr nachgesehen: noch kein Ergebnis.` : "Gerade keine Verbindung. Bitte später noch einmal versuchen.";
   });
 
-  check();
   document.addEventListener("visibilitychange", check);
   // While somebody waits on the page. Later on, opening the page is enough.
   setInterval(() => { if (loadUploads().some(({ zeit }) => Date.now() - zeit < 60 * 60 * 1000)) check(); }, 30 * 1000);
+  return check;
 }
 
 // The shopping list lives in this browser only: recipes with their portions, what is ticked off,
@@ -214,7 +275,7 @@ function findsWord(text, term) {
 }
 
 function startPage() {
-  uploadResults();
+  const checkResults = uploadResults();
   kitchenTimers();
   $("modus").addEventListener("click", modus.change);
   modus.show();
@@ -262,17 +323,18 @@ function startPage() {
     if (input.value.trim()) query.set("q", input.value.trim());
     if (category) query.set("k", category);
     if (sorting.value) query.set("s", sorting.value);
-    history.replaceState(null, "", query.size ? `?${query}` : location.pathname);
+    history.replaceState(history.state, "", query.size ? `?${query}` : location.pathname);
   }
 
   input.addEventListener("input", update);
   sorting.addEventListener("change", () => { sort(); update(); });
   input.addEventListener("keydown", (event) => { if (event.key === "Enter") input.blur(); });
+  // The top of the list, below the search that stays in view.
+  const listTop = () => document.querySelector("main").offsetTop - document.querySelector(".suche").offsetHeight;
   function choose(tab) {
     category = tab.dataset.kategorie;
     update();
-    // Start at the top of the new list, below the search that stays in view.
-    scrollTo(0, Math.min(scrollY, document.querySelector("main").offsetTop - document.querySelector(".suche").offsetHeight));
+    scrollTo(0, Math.min(scrollY, listTop()));
     tab.scrollIntoView({ block: "nearest", inline: "center" });
   }
   for (const tab of tabs) tab.addEventListener("click", () => choose(tab));
@@ -299,6 +361,23 @@ function startPage() {
   window.addEventListener("storage", () => { vegetarian = onlyVegetarian(); update(); });
   sort();
   update();
+
+  // A page opened in the background has not been seen yet.
+  async function announce() {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", announce);
+    await checkResults(); // first, so that senders don't get their own recipe as news
+    announceRecipes(cards, () => {
+      input.value = "";
+      category = "";
+      sorting.value = "neueste";
+      sort();
+      update();
+      scrollTo(0, listTop());
+    });
+  }
+  document.addEventListener("visibilitychange", announce);
+  announce();
 
   onListChange(() => {
     const count = Object.keys(loadList().rezepte).length;

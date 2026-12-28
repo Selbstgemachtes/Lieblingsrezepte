@@ -82,6 +82,15 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .oben a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .5rem; color: var(--leise); font-weight: 500; }
 #modus { display: grid; place-items: center; width: 2.75rem; padding: 0; background: none; }
 #modus::before { content: ""; width: 1.2rem; height: 1.2rem; border: 2px solid var(--leise); border-radius: 50%; background: linear-gradient(90deg, var(--leise) 50%, transparent 50%); }
+/* New since the last visit (web/app.js): quieter than an answer to somebody's own recipe */
+#neu { margin: .5rem max(1rem, calc((100vw - 68rem) / 2)) .25rem; padding: .5rem 1.1rem; border-radius: .8rem; background: var(--blass); }
+#neu a { padding: .45rem 0; color: var(--marke); font-weight: 700; }
+#neu li a { display: block; width: fit-content; }
+#neu ul { padding-left: 1.1rem; list-style: disc; }
+#neu li::marker { color: var(--marke); }
+#neu p { padding-block: .3rem; }
+#neu p:not(:only-child) { padding-bottom: 0; }
+#neu button { padding: 0; background: none; color: var(--marke); }
 .suche { position: sticky; top: 0; z-index: 2; padding-block: .5rem .25rem; background: var(--grund); }
 .suche input {
   width: 100%; height: 3rem; padding: 0 1rem; border: 0; border-radius: .8rem;
@@ -253,4 +262,4 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke { display: none; } }
+@media print { .leiste, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }

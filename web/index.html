@@ -14,7 +14,12 @@
 <script src="app.js?v=$version" defer></script>
 </head>
 <body class="start">
-<p class="danke" role="status" hidden><b>Danke! Dein Rezept ist angekommen.</b> Es wird automatisch verarbeitet und ist meist in etwa 10 Minuten online. Das Ergebnis siehst du dann hier.</p>
+<section class="danke" hidden>
+  <p id="angekommen" role="status"><b>Danke! Dein Rezept ist angekommen.</b> Es wird automatisch verarbeitet und ist meist in etwa 10 Minuten online. Das Ergebnis siehst du dann hier.</p>
+  <p id="wartet" hidden><b>Dein Rezept wird noch bearbeitet.</b> Das Ergebnis erscheint hier von selbst.</p>
+  <p id="nachgesehen" role="status"></p>
+  <button type="button" id="nachsehen">Jetzt nachsehen</button>
+</section>
 <div id="ergebnisse" role="status"></div>
 <header class="kopf">
   <h1><img src="logo.svg?v=$version" alt="" width="28" height="28"><span>$ueberschrift</span></h1>

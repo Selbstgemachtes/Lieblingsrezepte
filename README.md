@@ -53,6 +53,7 @@ Ein Satz zum Rezept.
 - Was aus einem eingesendeten Rezept geworden ist, steht in `einsendungen.yml`. Claude schreibt es beim
   Bearbeiten hinein, bei Bedarf mit einem Satz zum Grund. Der Browser merkt sich die Nummer der Einsendung, und die
   Startseite zeigt das Ergebnis auf demselben Gerät, bis es weggetippt wird.
+  Bis dahin sieht die offene Seite alle 30 Sekunden nach, und mit "Jetzt nachsehen" sofort.
 - `aufwand` bewertet die Handarbeit, nicht die Zeit im Ofen. **einfach:** wenige Handgriffe, eine Schüssel oder ein Topf.
   **mittel:** mehrere Teile, viel Schneiden oder Schritte, bei denen man aufpassen muss. **aufwendig:** viele Stücke
   einzeln formen, füllen oder überziehen, oder mehrere anspruchsvolle Schritte.

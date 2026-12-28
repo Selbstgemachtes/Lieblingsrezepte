@@ -58,6 +58,8 @@ Ein Satz zum Rezept.
   Ergebnis, mit einem Knopf zum Formular für Rückmeldungen. `web/antwort.html` führt danach zurück zur Startseite.
 - "Neueste" sortiert danach, wann die Datei eines Rezepts ins Repository kam. Das liest der Build aus dem Git-Verlauf,
   einzutragen ist nichts. Spätere Änderungen zählen nicht, ein neuer Dateiname schon.
+- Wer wiederkommt, sieht oben auf der Startseite einmal, welche Rezepte seitdem dazugekommen sind. Welche schon bekannt
+  sind, merkt sich der Browser am Dateinamen: Ein umbenanntes Rezept gilt wieder als neu.
 - `aufwand` bewertet die Handarbeit, nicht die Zeit im Ofen. **einfach:** wenige Handgriffe, eine Schüssel oder ein Topf.
   **mittel:** mehrere Teile, viel Schneiden oder Schritte, bei denen man aufpassen muss. **aufwendig:** viele Stücke
   einzeln formen, füllen oder überziehen, oder mehrere anspruchsvolle Schritte.

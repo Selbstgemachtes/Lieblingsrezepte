@@ -1,5 +1,8 @@
 const $ = (id) => document.getElementById(id);
 
+// Saves the site on the device for use without a connection. See web/sw.js.
+navigator.serviceWorker?.register(new URL("sw.js", document.currentScript.src)).catch(() => { /* works without */ });
+
 // Tally sends people back here with "?danke" after a form was sent. Reloading the page does not thank them again.
 function showThanks() {
   const url = new URL(location.href);

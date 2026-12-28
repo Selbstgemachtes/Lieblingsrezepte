@@ -68,6 +68,8 @@ Ein Satz zum Rezept.
   `seite.yml` unter `alltaeglich`. Unter `suche` stehen andere Wörter für dasselbe, etwa "Porree" für "Lauch".
 - Die Zeile "Reste" unter einem Rezept (z. B. "Eiweiß übrig?") entsteht von selbst aus den Zutaten. Sie erscheint nur,
   wenn ein anderes Rezept den Rest braucht. Was als Rest zählt, steht in `seite.yml` unter `reste`.
+- Nach dem ersten Besuch funktioniert die Seite auch ohne Internet: `web/sw.js` legt alle Seiten im Browser ab, nur Fotos
+  nicht. Mit Verbindung kommt immer der neueste Stand. Bei schwachem Empfang erscheint nach 3 Sekunden die Kopie.
 - Die Seite ist öffentlich: Texte und Fotos aus Büchern oder von anderen Seiten nicht übernehmen,
   Zubereitung in eigenen Worten schreiben. Handyfotos vorher ohne Standortdaten exportieren und verkleinern.
 

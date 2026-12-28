@@ -6,6 +6,7 @@ import html
 import json
 import re
 import shutil
+import subprocess
 import sys
 import unicodedata
 from pathlib import Path
@@ -493,7 +494,28 @@ def feedback_html(recipe, site):
     )
 
 
-def card(recipe, colour, site):
+def newest_first():
+    """For each recipe file its place in the order of adding, 1 for the latest commit. One not committed yet is missing."""
+    def git(*arguments):
+        return subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+    try:
+        if git("rev-parse", "--is-shallow-repository").strip() == "true":
+            raise OSError("history is incomplete")
+        log = git("log", "--no-renames", "--diff-filter=A", "--format=tformat:commit", "--name-only", "--", "rezepte/*.md")
+    except (OSError, subprocess.CalledProcessError):
+        print("Hinweis: Ohne vollständigen Git-Verlauf ist die Sortierung 'Neueste' nicht möglich")
+        return {}
+    places, commit = {}, 0
+    for line in filter(None, log.splitlines()):
+        if line == "commit":
+            commit += 1
+        else:
+            places.setdefault(Path(line).stem, commit)
+    return places
+
+
+def card(recipe, colour, site, place):
     ingredients = [text for kind, text in recipe["Zutaten"] if kind == "item"]
     items = [shopping_item(text, False, ingredient_names(site)) for text in ingredients]
     both = [item[form] for item in items for form in ("name", "mehrzahl")]  # "Zwiebeln" also finds "1 Zwiebel"
@@ -503,7 +525,7 @@ def card(recipe, colour, site):
     count = count_ingredients(recipe, site)
     return (
         f'<li class="karte" style="--k:{colour}" data-kategorie="{html.escape(recipe["kategorie"])}" '
-        f'data-vegetarisch="{str("vegetarisch" in recipe["tags"]).lower()}" data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" '
+        f'data-vegetarisch="{str("vegetarisch" in recipe["tags"]).lower()}" data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" data-neueste="{place}" '
         f'data-tags="{html.escape(" ".join(recipe["tags"]).lower())}" '
         f'data-suche="{html.escape(search_text(words))}"><a href="rezepte/{recipe["slug"]}.html">'
         f'<strong>{html.escape(recipe["titel"])}</strong>{picture(recipe, "")}<span class="text">'
@@ -662,6 +684,7 @@ def main():
         f'aria-pressed="false">{html.escape(name)}</button>'
         for name, colour in categories.items() if name in used
     )
+    places = newest_first()
     index = Template((ROOT / "web/index.html").read_text(encoding="utf-8"))
     (OUT / "index.html").write_text(index.substitute(
         version=version,
@@ -670,7 +693,7 @@ def main():
         ueberschrift=heading_html(site),
         untertitel=html.escape(site["untertitel"]),
         reiter=tabs,
-        karten="\n".join(card(recipe, categories[recipe["kategorie"]], site) for recipe in recipes),
+        karten="\n".join(card(recipe, categories[recipe["kategorie"]], site, places.get(recipe["slug"], 0)) for recipe in recipes),
     ), encoding="utf-8")
     shopping = Template((ROOT / "web/einkaufsliste.html").read_text(encoding="utf-8"))
     (OUT / "einkaufsliste.html").write_text(shopping.substitute(

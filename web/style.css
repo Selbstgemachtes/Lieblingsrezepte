@@ -55,6 +55,14 @@ button[aria-pressed="true"] { background: var(--knopf); color: #fff; }
 button:disabled { opacity: .4; cursor: default; }
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
 
+/* A form was sent (web/app.js) */
+.danke {
+  position: relative; z-index: 1; max-width: 42rem; margin: calc(.75rem + env(safe-area-inset-top)) auto 0; padding: .8rem 1.1rem;
+  border-radius: .8rem; background: var(--knopf); color: #fff;
+}
+.start .danke { width: calc(100% - 2rem); }
+.danke b { display: block; }
+
 /* Start page */
 /* Swiping sideways changes the category (web/app.js), so the browser must not use it to go back. */
 html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
@@ -239,4 +247,4 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung { display: none; } }
+@media print { .leiste, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke { display: none; } }

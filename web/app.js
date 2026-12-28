@@ -1,8 +1,19 @@
 const $ = (id) => document.getElementById(id);
 
+showThanks();
 if (document.body.classList.contains("start")) startPage();
 else if (document.body.classList.contains("einkaufsliste")) shoppingPage();
 else recipePage();
+
+// Tally sends people back here with "?danke" after a form was sent. Reloading the page does not thank them again.
+function showThanks() {
+  const url = new URL(location.href);
+  const thanks = document.querySelector(".danke");
+  if (!thanks || !url.searchParams.has("danke")) return;
+  url.searchParams.delete("danke");
+  history.replaceState(history.state, "", url);
+  thanks.hidden = false;
+}
 
 // The shopping list lives in this browser only: recipes with their portions, what is ticked off,
 // and for each recipe the ingredients that are already there (vorhanden).

@@ -1,10 +1,5 @@
 const $ = (id) => document.getElementById(id);
 
-showThanks();
-if (document.body.classList.contains("start")) startPage();
-else if (document.body.classList.contains("einkaufsliste")) shoppingPage();
-else recipePage();
-
 // Tally sends people back here with "?danke" after a form was sent. Reloading the page does not thank them again.
 function showThanks() {
   const url = new URL(location.href);
@@ -69,7 +64,8 @@ function uploadResults() {
         const link = document.createElement("a");
         link.href = `rezepte/${slug}.html`;
         link.textContent = name;
-        link.addEventListener("click", () => seen(nummer, result, box));
+        // A question stays until it is answered or closed: people look at the recipe first.
+        link.addEventListener("click", () => { if (!result.rueckfrage) seen(nummer, result, box); });
         box.append(link);
       }
     };
@@ -206,8 +202,9 @@ function onSwipe(action) {
 const notInside = { lauch: /knoblauch/g, reis: /[dkp]reis/g, wein: /schwein/g };
 
 // A word counts from its beginning. Four letters or more may also stand inside it: "fleisch" finds "Hackfleisch".
+// "Ei" must be a word of its own, because "ein" and "einfach" are everywhere.
 function findsWord(text, term) {
-  if (` ${text}`.replace(/[^\p{L}\d]+/gu, " ").includes(` ${term}`)) return true;
+  if (` ${text} `.replace(/[^\p{L}\d]+/gu, " ").includes(term === "ei" ? " ei " : ` ${term}`)) return true;
   if (term.length < 4) return false;
   const trap = Object.keys(notInside).find((word) => word.startsWith(term));
   return (trap ? text.replace(notInside[trap], " ") : text).includes(term);
@@ -977,3 +974,9 @@ function shoppingPage() {
   load();
   onListChange(load);
 }
+
+// Last, so that every constant above is ready.
+showThanks();
+if (document.body.classList.contains("start")) startPage();
+else if (document.body.classList.contains("einkaufsliste")) shoppingPage();
+else recipePage();

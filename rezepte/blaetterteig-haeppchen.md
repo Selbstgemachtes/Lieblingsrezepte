@@ -28,7 +28,7 @@ Kleine Blätterteigstücke, zur Hälfte mit Mozzarella und Tomate, zur Hälfte m
 
 ## Zubereitung
 1. Backofen auf 200 °C Umluft vorheizen. Ein Blech mit Backpapier belegen.
-2. Blätterteig entrollen. Ei verquirlen und den Teig damit bestreichen.
+2. Blätterteig zu einem Rechteck auslegen, einzelne Platten an den Rändern zusammendrücken. Ei verquirlen und den Teig damit bestreichen.
 3. Den Teig halbieren und die Hälften mit der bestrichenen Seite nach oben aufeinanderlegen. Längs in 4 und quer in 5 Streifen schneiden, sodass 20 Stücke entstehen.
 4. Die Stücke auf das Blech legen und 12 Minuten goldbraun backen. Abkühlen lassen, den Ofen anlassen.
 5. Mozzarella und Brie in dünne Scheiben schneiden. Die eine Hälfte der Stücke mit Mozzarella belegen, die andere mit Brie.

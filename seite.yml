@@ -70,6 +70,23 @@ einkaufsliste:
     Knoblauch: Knoblauchzehe
     längliche Schalotten: Schalotte
     mittelgroße Kartoffeln: Kartoffel
+  # Angaben in Klammern, die beim Kochen zählen, aber nicht beim Einkaufen.
+  unwichtig: [weich, kalt, lauwarm, heiß, geschält, gehäuft, abgetropft, aufgetaut, abgerieben, Schale abgerieben,
+    fein gerieben, frisch gerieben, frisch gemahlen, vor dem Pressen gewogen, zum Einreiben]
+
+# Andere Wörter, mit denen jemand sucht. Links steht, was im Rezept vorkommt; Groß- und Kleinschreibung zählt.
+suche:
+  Desserts: [Nachtisch, Nachspeise]
+  Frikadellen: [Buletten]
+  Lauch: [Porree]
+  Möhre: [Karotte, Karotten]
+  Pfannkuchen: [Eierkuchen]
+  Pilze: [Champignons]
+  Plätzchen: [Kekse]
+
+# Stehen auf den Kacheln der Startseite nur, wenn ein Rezept sonst wenig Zutaten hat: sie sagen kaum etwas über das Gericht.
+alltaeglich: [Mehl, Zucker, Puderzucker, Vanillezucker, Backpulver, Butter, Margarine, Milch, Ei, Eigelb, Eiweiß,
+  Mineralwasser, Zwiebel, Knoblauchzehe]
 
 # Zählen nicht mit, wenn nach "Wenige Zutaten" sortiert wird: hat jeder da oder ist keine Zutat.
 grundzutaten: [Salz, Pfeffer, Wasser, Öl, Olivenöl, Fett, Holzspieße, Papierförmchen]

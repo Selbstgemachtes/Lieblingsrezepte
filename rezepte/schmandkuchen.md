@@ -5,7 +5,7 @@ zeit: 100
 aufwand: mittel
 portionen: 1
 einheit: Springform (Ø 26 cm)
-wartezeit: 3 Std. abkühlen
+wartezeit: 4 Std. abkühlen
 tags: [vegetarisch]
 frage: Ist die Creme nach dem Abkühlen fest geworden?
 ---

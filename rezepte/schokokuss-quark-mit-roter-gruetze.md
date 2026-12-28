@@ -1,0 +1,27 @@
+---
+titel: Schokokuss-Quark mit roter Grütze
+kategorie: Desserts
+zeit: 30
+aufwand: einfach
+portionen: 12
+tags: [vegetarisch]
+frage: Hat die Menge für 12 Portionen gereicht?
+---
+Geschichtetes Dessert aus lockerer Quarkcreme mit Schokoküssen, roter Grütze und gerösteten Kokosraspeln.
+
+## Zutaten
+- 100 g Kokosraspeln
+- 16 Schokoküsse
+- 500 g Quark (Magerquark)
+- 500 ml Schlagsahne
+- 1 kg rote Grütze
+
+## Zubereitung
+1. Kokosraspeln in einer Pfanne ohne Fett unter Rühren goldbraun rösten. Auf einem Teller abkühlen lassen.
+2. Die Waffeln von den Schokoküssen lösen und klein schneiden. Unter die Kokosraspeln mischen. {Schokoküsse}
+3. Schokoküsse ohne Waffeln in einer großen Schüssel zerdrücken und mit dem Quark verrühren.
+4. Schlagsahne steif schlagen und unter die Quarkcreme heben.
+5. Quarkcreme, rote Grütze und Kokosraspeln mit Waffeln abwechselnd in eine Glasschüssel schichten. {rote Grütze}
+
+## Tipps
+- Bis zum Servieren kalt stellen. Die Waffeln werden mit der Zeit weich.

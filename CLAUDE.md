@@ -72,7 +72,8 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
   - **Names:** one simple name per product, because the shopping list adds up equal names: Zwiebel, Möhre, Pilze, Öl (any
     neutral oil), Semmelbrösel, Vanillezucker, Aprikosenmarmelade, Mandelblättchen. If the build reports a missing
     plural, or a new spelling means the same product, add it to `einkaufsliste` in `seite.yml`. Details that
-    matter only for cooking ("weich") go there under `unwichtig`.
+    matter only for cooking ("weich") go there under `unwichtig`. If people would call it by a more general name at home
+    ("Käse" for Gouda), add it to `passt_auch`, so that "Was habe ich da?" finds the recipe.
   - **Units:** g, ml, EL, TL, Prise, Päckchen, Bund, Zweig, Stiel, Blatt; kg and l from 1000 up. Dose and Becher with their
     size in brackets. Metric and °C only, but keep spoons and pieces as they are.
   - **Numbers:** `1/2` for spoons and pieces, otherwise a comma (`1,2 kg`, `0,5 cm`). Ranges are `2-3` in the ingredients

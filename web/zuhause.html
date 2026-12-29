@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Was habe ich da? – $seite</title>
+<script src="modus.js?v=$version"></script>
+<link rel="stylesheet" href="style.css?v=$version">
+<link rel="icon" href="logo-rund.png?v=$version" sizes="512x512">
+<link rel="icon" href="logo.svg?v=$version" type="image/svg+xml">
+<link rel="apple-touch-icon iphone" href="logo.png?v=$version">
+<link rel="manifest" href="symbol.webmanifest?v=$version">
+<script src="app.js?v=$version" defer></script>
+</head>
+<body class="rezept zuhause">
+<main>
+  <header>
+    <h1>Was habe ich da?</h1>
+    <p>Ein paar Zutaten reichen, am besten die, die wegmüssen.</p>
+  </header>
+  <form id="dazu">
+    <input id="eintrag" type="text" placeholder="Zutat, zum Beispiel Möhren" aria-label="Zutat, die da ist" maxlength="80" autocomplete="off" enterkeyhint="done">
+    <ul id="vorschlaege" aria-label="Vorschläge" hidden></ul>
+  </form>
+  <ul id="da" aria-label="Das ist da"></ul>
+  <div class="reiter" role="group" aria-label="Kategorie" hidden>
+    <button type="button" data-kategorie="" aria-pressed="true">Alle</button>$reiter
+  </div>
+  <div class="uebersicht">
+    <label class="schalter"><input id="vegetarisch" type="checkbox" role="switch" autocomplete="off">Vegetarisch</label>
+    <button type="button" id="leeren" hidden>Alle entfernen</button>
+  </div>
+  <p id="ohne" role="status"></p>
+  <p id="nichts" hidden>In dieser Kategorie passt noch nichts dazu.</p>
+  <ul id="treffer" class="karten"></ul>
+  <button type="button" id="mehr" hidden></button>
+</main>
+<nav class="leiste"><a class="knopf leise pfeil" href="index.html" aria-label="Alle Rezepte" title="Alle Rezepte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a id="zur-liste" class="knopf leise" href="einkaufsliste.html">Einkaufsliste</a></nav>
+<div id="timer-seite"><ul id="timer" class="timer" aria-label="Timer" hidden></ul></div>
+<script type="application/json" id="daten">$daten</script>
+</body>
+</html>

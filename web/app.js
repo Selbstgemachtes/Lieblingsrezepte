@@ -241,6 +241,13 @@ function onlyVegetarian() {
   try { return localStorage.getItem("vegetarisch") === "ja"; } catch { return false; }
 }
 
+function setOnlyVegetarian(on) {
+  try {
+    if (on) localStorage.setItem("vegetarisch", "ja");
+    else localStorage.removeItem("vegetarisch");
+  } catch { /* storage blocked: only for this page */ }
+}
+
 // Also after going back and after changes in another tab.
 function onListChange(update) {
   window.addEventListener("pageshow", update);
@@ -358,10 +365,7 @@ function startPage() {
   $("zuruecksetzen").addEventListener("click", () => { input.value = ""; category = ""; update(); });
   vegetarianSwitch.addEventListener("change", () => {
     vegetarian = vegetarianSwitch.checked;
-    try {
-      if (vegetarian) localStorage.setItem("vegetarisch", "ja");
-      else localStorage.removeItem("vegetarisch");
-    } catch { /* storage blocked: only for this page */ }
+    setOnlyVegetarian(vegetarian);
     update();
   });
   window.addEventListener("storage", () => { vegetarian = onlyVegetarian(); update(); });
@@ -388,9 +392,9 @@ function startPage() {
   onListChange(() => {
     const { rezepte, eigene } = loadList();
     const count = Object.keys(rezepte).length;
-    const button = $("zur-liste").firstElementChild;
+    const button = $("zur-liste");
     button.classList.toggle("leise", !count && !eigene.length);
-    button.textContent = count ? `Einkaufsliste (${count === 1 ? "1 Rezept" : `${count} Rezepte`})` : "Einkaufsliste";
+    button.textContent = count ? `Einkaufsliste (${count})` : "Einkaufsliste";
   });
 }
 
@@ -444,10 +448,10 @@ function hideMeatLeftovers() {
 function recipePage() {
   // Return to the filtered list instead of opening a fresh one.
   $("zurueck").addEventListener("click", (event) => {
-    const list = new URL($("zurueck").href).pathname.replace(/index\.html$/, "");
+    const lists = ["../", "../zuhause.html"].map((page) => new URL(page, location.href).pathname);
     if (!document.referrer) return;
     const from = new URL(document.referrer);
-    if (from.origin === location.origin && from.pathname.replace(/index\.html$/, "") === list) {
+    if (from.origin === location.origin && lists.includes(from.pathname.replace(/index\.html$/, ""))) {
       event.preventDefault();
       history.back();
     }
@@ -563,7 +567,14 @@ function recipePage() {
   onListChange(followList);
   const keepAmounts = () => keep({ menge: count, form: tin, haken: ticked(), liste: listAmount });
   $("zutaten").addEventListener("change", () => { showListButton(); keepAmounts(); });
-  const there = kept.haken || loadList().vorhanden[rezept] || [];
+  // Coming from "Was habe ich da?", what was found there is ticked.
+  const url = new URL(location.href);
+  const found = (url.searchParams.get("da") || "").split(",").map((index) => (index && lines[index])).filter(Boolean);
+  if (url.searchParams.has("da")) {
+    url.searchParams.delete("da");
+    history.replaceState(history.state, "", url);
+  }
+  const there = kept.haken || [...(loadList().vorhanden[rezept] || []), ...found.map((line) => line.dataset.zeile)];
   for (const line of lines) line.checked = there.includes(line.dataset.zeile);
   for (const button of tins) button.addEventListener("click", () => { scale(count, Number(button.dataset.form)); keepAmounts(); });
   for (const button of document.querySelectorAll("[data-schritt]")) {
@@ -965,7 +976,8 @@ function readOwn(line, { eigeneEinheiten, namen }) {
 }
 
 // Returns a function that completes what is being typed: "2 zwi" becomes "2 Zwiebeln".
-function suggestions(data) {
+// Where useful is given, only products it accepts are suggested.
+function suggestions(data, useful = () => true) {
   const plain = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   const products = new Map();
   const learn = (one, many, text, spelling) => {
@@ -980,6 +992,7 @@ function suggestions(data) {
     learn(one, many, many === `${one}e` ? one : many, spelling); // of these, one is usually enough: Brot, Blumenkohl
   }
   for (const recipe of Object.values(data.rezepte)) for (const item of recipe.zutaten) products.get(item.name).uses += 1;
+  for (const [key, { one, many }] of products) if (!useful({ name: one, mehrzahl: many })) products.delete(key);
 
   return (line) => {
     const { text, menge, einheit, vorn } = readOwn(line, data);
@@ -1090,6 +1103,65 @@ function addUp(list, data) {
   }).sort((a, b) => (a.platz ?? Infinity) - (b.platz ?? Infinity) || a.name.localeCompare(b.name, "de"));
 }
 
+function element(tag, properties, ...children) {
+  const node = Object.assign(document.createElement(tag), properties);
+  node.append(...children);
+  return node;
+}
+
+// The field for typing in products, with suggestions. Calls add with each line that is chosen.
+function entryField(data, add, useful) {
+  const typed = () => $("eintrag").value.trim().replace(/\s+/g, " ");
+  const suggest = suggestions(data, useful);
+  const products = new Set([...Object.keys(data.namen), ...data.vorschlaege.map((name) => name.toLowerCase())]);
+  // The typed text itself is always among the entries, so that everything is added in the same way: by a tap on it.
+  function showSuggestions() {
+    const text = typed();
+    const lines = suggest(text);
+    const entry = (line, label = line) => {
+      const button = element("button", { type: "button" }, label);
+      button.addEventListener("click", () => choose(line));
+      return element("li", {}, button);
+    };
+    const entries = lines.map((line) => entry(line));
+    if (text && !lines.some((line) => line.toLowerCase() === text.toLowerCase())) {
+      if (products.has(readOwn(text, data).text.toLowerCase())) entries.unshift(entry(text));
+      else entries.push(entry(text, `„${text}“ hinzufügen`));
+    }
+    $("vorschlaege").replaceChildren(...entries);
+    $("vorschlaege").hidden = !entries.length;
+  }
+  function hideSuggestions() {
+    $("vorschlaege").hidden = true;
+  }
+  $("eintrag").addEventListener("input", showSuggestions);
+  $("eintrag").addEventListener("focus", showSuggestions);
+  $("vorschlaege").addEventListener("mousedown", (event) => event.preventDefault()); // keeps the keyboard open
+  $("dazu").addEventListener("focusout", (event) => { if (!$("dazu").contains(event.relatedTarget)) hideSuggestions(); });
+  $("dazu").addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      $("eintrag").focus();
+      hideSuggestions();
+    }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (!step || $("vorschlaege").hidden) return;
+    event.preventDefault();
+    const stops = [$("eintrag"), ...$("vorschlaege").querySelectorAll("button")];
+    stops[(Math.max(stops.indexOf(document.activeElement), 0) + step + stops.length) % stops.length].focus();
+  });
+
+  $("dazu").addEventListener("submit", (event) => {
+    event.preventDefault();
+    choose(typed());
+  });
+  function choose(line) {
+    $("eintrag").value = "";
+    $("eintrag").focus(); // ready for the next one
+    hideSuggestions();
+    if (line) add(line);
+  }
+}
+
 function shoppingPage() {
   kitchenTimers();
   const data = JSON.parse($("daten").textContent);
@@ -1100,12 +1172,6 @@ function shoppingPage() {
     const bought = list.erledigt[item.schluessel];
     if (typeof bought !== "object") return bought === item.menge;
     return Object.entries(item.bedarf).every(([unit, amount]) => amount <= bought[unit] * 1.000001);
-  }
-
-  function element(tag, properties, ...children) {
-    const node = Object.assign(document.createElement(tag), properties);
-    node.append(...children);
-    return node;
   }
 
   function removeOwn(key) {
@@ -1231,54 +1297,8 @@ function shoppingPage() {
     });
   }
 
-  const typed = () => $("eintrag").value.trim().replace(/\s+/g, " ");
-  const suggest = suggestions(data);
-  const products = new Set([...Object.keys(data.namen), ...data.vorschlaege.map((name) => name.toLowerCase())]);
-  // The typed text itself is always among the entries, so that everything is added in the same way: by a tap on it.
-  function showSuggestions() {
-    const text = typed();
-    const lines = suggest(text);
-    const entry = (line, label = line) => {
-      const button = element("button", { type: "button" }, label);
-      button.addEventListener("click", () => addOwn(line));
-      return element("li", {}, button);
-    };
-    const entries = lines.map((line) => entry(line));
-    if (text && !lines.some((line) => line.toLowerCase() === text.toLowerCase())) {
-      if (products.has(readOwn(text, data).text.toLowerCase())) entries.unshift(entry(text));
-      else entries.push(entry(text, `„${text}“ hinzufügen`));
-    }
-    $("vorschlaege").replaceChildren(...entries);
-    $("vorschlaege").hidden = !entries.length;
-  }
-  function hideSuggestions() {
-    $("vorschlaege").hidden = true;
-  }
-  $("eintrag").addEventListener("input", showSuggestions);
-  $("eintrag").addEventListener("focus", showSuggestions);
-  $("vorschlaege").addEventListener("mousedown", (event) => event.preventDefault()); // keeps the keyboard open
-  $("dazu").addEventListener("focusout", (event) => { if (!$("dazu").contains(event.relatedTarget)) hideSuggestions(); });
-  $("dazu").addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      $("eintrag").focus();
-      hideSuggestions();
-    }
-    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-    if (!step || $("vorschlaege").hidden) return;
-    event.preventDefault();
-    const stops = [$("eintrag"), ...$("vorschlaege").querySelectorAll("button")];
-    stops[(Math.max(stops.indexOf(document.activeElement), 0) + step + stops.length) % stops.length].focus();
-  });
-
-  $("dazu").addEventListener("submit", (event) => {
-    event.preventDefault();
-    addOwn(typed());
-  });
+  entryField(data, addOwn);
   function addOwn(line) {
-    $("eintrag").value = "";
-    $("eintrag").focus(); // ready for the next one
-    hideSuggestions();
-    if (!line) return;
     const part = readOwn(line, data);
     const before = items.find((item) => item.schluessel === part.name);
     // Bought and typed in again: it is missing again, so the old entry no longer counts.
@@ -1324,8 +1344,144 @@ function shoppingPage() {
   onListChange(load);
 }
 
+// What somebody has at home, as typed in. Stays until it is removed.
+function loadHome() {
+  try {
+    const lines = JSON.parse(localStorage.getItem("zuhause"));
+    if (Array.isArray(lines)) return lines.filter((line) => typeof line === "string");
+  } catch { /* storage blocked or unreadable */ }
+  return null;
+}
+
+// Finds recipes for what is there. People type in only a few things, so whatever a recipe needs besides
+// is named for them to check, and never rules it out.
+function homePage() {
+  kitchenTimers();
+  const data = JSON.parse($("daten").textContent);
+  const few = 10;
+  const tabs = [...document.querySelectorAll(".reiter button")];
+  let lines = loadHome() ?? [];
+  // Kept for coming back from a recipe.
+  let { kategorie: category = "", alle: all = false } = history.state || {};
+
+  // Whether a product can be used where a recipe asks for the ingredient with this name.
+  const words = (text) => ` ${text.toLowerCase()} `;
+  function fits(product, name) {
+    if (product.name.toLowerCase() === name.toLowerCase() || data.passtAuch[product.name.toLowerCase()]?.includes(name)) return true;
+    if (/^getrocknet/.test(name)) return false; // dried tomatoes are something else
+    return [product.name, product.mehrzahl].some((form) => words(name).includes(words(form))); // Bohnen: "grüne Bohnen"
+  }
+  // "Margarine (oder Butter)" is also there for those who have butter.
+  const usedBy = (product, item) => [item.name, ...(item.hinweis.match(/\boder ([^,]+)/)?.slice(1) ?? [])].some((name) => fits(product, name));
+  const recipes = Object.entries(data.rezepte).map(([slug, recipe]) => ({ slug, ...recipe }));
+  const useful = (product) => !data.grundzutaten.includes(product.name) && recipes.some(({ zutaten }) => zutaten.some((item) => usedBy(product, item)));
+  const everyday = (name) => data.alltaeglich.includes(name) || data.grundzutaten.includes(name);
+
+  function find(products) {
+    return recipes.filter((recipe) => !onlyVegetarian() || recipe.vegetarisch).map((recipe) => {
+      const found = products.filter((product) => recipe.zutaten.some((item) => usedBy(product, item)));
+      const there = recipe.zutaten.map((item) => found.some((product) => usedBy(product, item)));
+      const names = recipe.zutaten.filter((item, index) => !there[index] && !item.wunsch && !data.grundzutaten.includes(item.name));
+      const missing = [...new Map(names.map((item) => [item.name, item])).values()];
+      return {
+        recipe, there, main: found.filter(({ name }) => !everyday(name)).length, count: found.length,
+        missing: [...missing.filter(({ name }) => !everyday(name)), ...missing.filter(({ name }) => everyday(name))],
+      };
+    }).filter(({ count }) => count)
+      .sort((a, b) => b.main - a.main || b.count - a.count || a.missing.length - b.missing.length || a.recipe.zeit - b.recipe.zeit);
+  }
+
+  function card({ recipe, there, missing }) {
+    const used = recipe.zutaten.filter((item, index) => there[index]).map(({ zeile }) => zeile.replace(/ #\d+$|\s*\([^)]*\)/g, ""));
+    const row = (title, text) => element("span", {}, element("b", { textContent: title }), ` ${text}`);
+    // The recipe opens with these ingredients ticked, so that only the others go on the shopping list.
+    const marks = there.flatMap((is, index) => (is ? [index] : [])).join(",");
+    const box = element("li", { className: "karte" }, element("a", { href: `rezepte/${recipe.slug}.html?da=${marks}` },
+      element("strong", { textContent: recipe.titel }),
+      element("span", { className: "text" },
+        element("span", { textContent: recipe.text }),
+        row("Verwendet:", used.join(", ")),
+        missing.length ? row("Dazu noch:", missing.map(({ text }) => text).join(", ")) : row("Dazu noch:", "nur Grundzutaten wie Salz und Öl"))));
+    box.style.setProperty("--k", recipe.farbe);
+    return box;
+  }
+
+  function show() {
+    const products = lines.map((line) => ({ line, ...readOwn(line, data) }));
+    $("da").replaceChildren(...products.map(({ line }) => {
+      const button = element("button", { type: "button" }, line, element("span", { textContent: "×" }));
+      button.setAttribute("aria-label", `${line} entfernen`);
+      button.addEventListener("click", () => {
+        save(lines.filter((other) => other !== line));
+        $("eintrag").focus({ preventScroll: true });
+      });
+      return element("li", {}, button);
+    }));
+    const everywhere = find(products);
+    // Only categories that lead somewhere, and the chosen one.
+    if (!everywhere.length) category = "";
+    for (const tab of tabs) {
+      const name = tab.dataset.kategorie;
+      tab.hidden = name !== "" && name !== category && !everywhere.some(({ recipe }) => recipe.kategorie === name);
+      tab.setAttribute("aria-pressed", name === category);
+    }
+    document.querySelector(".reiter").hidden = !everywhere.length;
+    const results = everywhere.filter(({ recipe }) => !category || recipe.kategorie === category);
+    // Flour or eggs alone say little: such recipes wait behind the button if there are better ones.
+    const good = results.filter(({ main }) => main).length || results.length;
+    const shown = all ? results.length : Math.min(good, few);
+    $("treffer").replaceChildren(...results.slice(0, shown).map(card));
+    $("mehr").hidden = shown === results.length;
+    $("mehr").textContent = `${results.length - shown} weitere zeigen`;
+    const without = products.filter((product) => !everywhere.some(({ recipe }) => recipe.zutaten.some((item) => usedBy(product, item))));
+    $("ohne").textContent = without.length ? `Noch kein ${onlyVegetarian() ? "vegetarisches " : ""}Rezept mit: ${without.map(({ line }) => line).join(", ")}` : "";
+    $("nichts").hidden = !everywhere.length || results.length > 0;
+    history.replaceState({ ...history.state, kategorie: category, alle: all }, "");
+    $("leeren").hidden = lines.length < 2;
+    $("vegetarisch").checked = onlyVegetarian();
+  }
+
+  function save(next) {
+    lines = next;
+    all = false;
+    try { localStorage.setItem("zuhause", JSON.stringify(lines)); } catch { /* storage blocked: only for this page */ }
+    show();
+  }
+
+  entryField(data, (line) => {
+    const { name } = readOwn(line, data);
+    save([...lines.filter((other) => readOwn(other, data).name !== name), line]);
+  }, useful);
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      category = tab.dataset.kategorie;
+      all = false;
+      show();
+    });
+  }
+  $("leeren").addEventListener("click", () => save([]));
+  $("mehr").addEventListener("click", () => {
+    const next = $("treffer").children.length;
+    all = true;
+    show();
+    $("treffer").children[next].querySelector("a").focus({ preventScroll: true });
+  });
+  $("vegetarisch").addEventListener("change", () => {
+    setOnlyVegetarian($("vegetarisch").checked);
+    show();
+  });
+  show();
+  onListChange(() => {
+    lines = loadHome() ?? lines;
+    show();
+    const count = Object.keys(loadList().rezepte).length;
+    $("zur-liste").textContent = count ? `Einkaufsliste (${count})` : "Einkaufsliste";
+  });
+}
+
 // Last, so that every constant above is ready.
 showThanks();
 if (document.body.classList.contains("start")) startPage();
 else if (document.body.classList.contains("einkaufsliste")) shoppingPage();
+else if (document.body.classList.contains("zuhause")) homePage();
 else recipePage();

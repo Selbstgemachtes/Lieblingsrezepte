@@ -308,7 +308,7 @@ function startPage() {
   }
 
   function update() {
-    const terms = input.value.normalize("NFC").toLowerCase().replaceAll("ß", "ss").split(/\s+/).filter(Boolean);
+    const terms = input.value.normalize("NFC").toLowerCase().replaceAll("ß", "ss").split(/[^\p{L}\d]+/u).filter(Boolean);
     let count = 0;
     for (const card of cards) {
       const hit = (!vegetarian || card.dataset.vegetarisch === "true")
@@ -427,6 +427,11 @@ function findTin(portions, original, sizes) {
   return { size: original, count: portions };
 }
 
+// "1 Portion", but "2 Portionen" and "2 Springformen".
+function unitName(unit, count) {
+  return count > 1 ? unit.replace(/^(?:Spring|Kasten)form\b/, "$&en") : unit.replace(/ortionen$/, "ortion");
+}
+
 function tinName(unit, size) {
   return unit.replace(/Ø \d+/, `Ø ${size}`);
 }
@@ -471,19 +476,23 @@ function recipePage() {
     tin = nextTin;
     portions = tin ? count * (tin / originalTin) ** 2 : count;
     $("portionen").textContent = formatAmount(count);
+    $("einheit").textContent = unitName(tin ? tinName(unit, tin) : unit, count);
     for (const amount of document.querySelectorAll("[data-menge]")) {
       const value = amount.dataset.menge * portions / base;
       const step = Number(amount.dataset.rundung);
       // Another tin gives crooked factors, so eggs are rounded to halves there; otherwise quarters are close enough.
       const exact = portions === base;
-      amount.textContent = formatAmount(exact ? value : roundAmount(value, tin === originalTin || !tin ? Math.min(step, 0.25) : step));
+      const shown = exact ? value : roundAmount(value, step < 1 && (tin === originalTin || !tin) ? Math.min(step, 0.25) : step);
+      amount.textContent = formatAmount(shown);
+      // Of "1–2 Eier" the second number decides, which comes last.
+      const word = amount.parentElement.querySelector("[data-eins]");
+      if (word) word.textContent = shown > 1 ? word.dataset.viele : word.dataset.eins;
     }
     document.querySelector('[data-schritt="-1"]').disabled = nextCount(count, base, -1) >= count;
     if (tin) showTin();
     showListButton();
   }
   function showTin() {
-    $("einheit").textContent = tinName(unit, tin);
     for (const button of tins) button.setAttribute("aria-pressed", Number(button.dataset.form) === tin);
     $("backzeit").hidden = tin === originalTin;
     $("backzeit").textContent = tin < originalTin
@@ -804,6 +813,7 @@ function cookingMode(screenOn, timers, { kept, keep, keepAmounts }) {
   const pages = steps.length + (feedback ? 1 : 0); // a last page asks how it went
   let current = Math.min(kept.schritt || 0, pages - 1);
   let showList = false;
+  let leaving = false; // a double tap must not go back twice, which would leave the recipe
 
   // What this step needs, with the amounts as converted above, and its timers.
   function details(step) {
@@ -871,6 +881,12 @@ function cookingMode(screenOn, timers, { kept, keep, keepAmounts }) {
     $("weiter").textContent = atEnd ? "Beenden" : current === steps.length - 1 ? "Fertig" : "Weiter";
   }
 
+  function leave() {
+    if (leaving) return;
+    leaving = true;
+    history.back();
+  }
+
   function close() {
     home.append(ingredients);
     timers.moveTo($("timer-seite"));
@@ -880,6 +896,7 @@ function cookingMode(screenOn, timers, { kept, keep, keepAmounts }) {
 
   function open() {
     showList = false;
+    leaving = false;
     if (!dialog.open) dialog.showModal();
     timers.moveTo($("timer-kochmodus"));
     show();
@@ -893,8 +910,8 @@ function cookingMode(screenOn, timers, { kept, keep, keepAmounts }) {
     history.pushState({ ...history.state, kochmodus: true }, "");
     open();
   });
-  $("schliessen").addEventListener("click", () => history.back());
-  dialog.addEventListener("cancel", (event) => { event.preventDefault(); history.back(); });
+  $("schliessen").addEventListener("click", leave);
+  dialog.addEventListener("cancel", (event) => { event.preventDefault(); leave(); });
   dialog.addEventListener("close", close);
   window.addEventListener("popstate", (event) => {
     if (event.state?.kochmodus) open();
@@ -906,7 +923,8 @@ function cookingMode(screenOn, timers, { kept, keep, keepAmounts }) {
   $("vor").addEventListener("click", () => { current -= 1; show(); });
   $("liste").addEventListener("click", () => { showList = !showList; show(); });
   $("weiter").addEventListener("click", () => {
-    if (current === pages - 1) { current = 0; history.back(); return; }
+    if (leaving) return;
+    if (current === pages - 1) { current = 0; leave(); return; }
     current += 1;
     show();
   });
@@ -1035,7 +1053,7 @@ function addUp(list, data) {
 
   function amountText(amount, unit) {
     if (unit === "g" || unit === "ml") {
-      if (amount < 1000) return `${formatAmount(amount)} ${unit}`;
+      if (amount < 1000) return `${formatAmount(roundAmount(amount, 1))} ${unit}`;
       const large = (amount / 1000).toLocaleString("de-DE", { maximumFractionDigits: 2 });
       return `${large} ${unit === "g" ? "kg" : "l"}`;
     }
@@ -1171,7 +1189,7 @@ function shoppingPage() {
       ...(there.length ? [element("p", { textContent: `Schon da: ${there.join(", ")}` })] : []),
       element("div", { className: "zaehler" }, less,
         element("output", {}, element("b", { textContent: formatAmount(count) }),
-          ` ${tin ? tinName(recipe.einheit, tin.size) : recipe.einheit}`), more));
+          ` ${unitName(tin ? tinName(recipe.einheit, tin.size) : recipe.einheit, count)}`), more));
   }
 
   // What has left the list is no longer in the basket when it returns another day. Returns whether anything changed.

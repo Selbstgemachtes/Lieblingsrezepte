@@ -72,7 +72,8 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
     groups for separate parts such as Teig and Belag.
   - **Names:** one simple name per product, because the shopping list adds up equal names: Zwiebel, Möhre, Pilze, Öl (any
     neutral oil), Semmelbrösel, Vanillezucker, Aprikosenmarmelade, Mandelblättchen. If the build reports a missing
-    plural, or a new spelling means the same product, add it to `einkaufsliste` in `seite.yml`. Details that
+    plural, or a new spelling means the same product, add it to `einkaufsliste` in `seite.yml`. A new product also
+    needs its shop section there, under `abteilungen`; the build reports a missing one. Details that
     matter only for cooking ("weich") go there under `unwichtig`. If people would call it by a more general name at home
     ("Käse" for Gouda), add it to `passt_auch`, so that "Kochen, was da ist" finds the recipe.
   - **Units:** g, ml, EL, TL, Prise, Päckchen, Bund, Zweig, Stiel, Blatt; kg and l from 1000 up. Dose and Becher with their

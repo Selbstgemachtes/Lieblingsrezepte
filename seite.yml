@@ -174,6 +174,58 @@ einkaufsliste:
     Tee, Teelichter, Thunfisch, Tiefkühlgemüse, Tiefkühlpizza, Toast, Tomatensoße, Tortellini, Tortillas, Trauben,
     Walnüsse, Waschmittel, Wattepads, Wattestäbchen, WC-Reiniger, Weichspüler, Wein, Weißwein, Windeln, Wraps,
     Wurst, Würstchen, Zahnbürste, Zahnpasta, Zahnseide, Zwieback]
+  # Wo etwas im Laden steht, in der Reihenfolge eines Einkaufs. Was hier fehlt, findet die Seite oft über das Ende
+  # des Namens (Kirschsaft über Saft), sonst steht es unter "Sonstiges".
+  abteilungen:
+    Obst und Gemüse: [Ananas, Apfel, Aprikose, Aubergine, Avocado, Banane, Basilikum, Beeren, Biozitrone, Birne,
+      Blaubeeren, Blumenkohl, Brokkoli, Chilischote, Clementine, Dill, Eisbergsalat, Erdbeeren, Feigen, Feldsalat,
+      Fenchel, Frühlingszwiebel, Gemüse, Gemüsezwiebel, Granatapfel, Grapefruit, grüne Bohnen, grüner Spargel, Gurke,
+      Himbeeren, Ingwer, Kartoffel, Kirschen, Kirschtomaten, Kiwi, Knoblauchzehe, Kohl, Kohlrabi, Kopfsalat,
+      Koriander, Kräuter, Kürbis, Lauch, Lauchzwiebel, Limette, Mango, Melone, Minze, Möhre, Muskatkürbis, Nektarine,
+      Obst, Orange, Orangenschale, Paprika, Pastinake, Petersilie, Pfirsich, Pflaume, Pilze, Radieschen, Rosenkohl,
+      Rosmarin, Rote Bete, Rucola, Salat, Schalotte, Schnittlauch, Sellerie, Spargel, Spinat, Suppengrün,
+      Süßkartoffel, Thai-Chili, Tomate, Trauben, Wassermelone, Weißkohl, Zitrone, Zucchini, Zwiebel]
+    Brot und Gebäck: [Aufbackbrötchen, Baguette, Brot, Brötchen, Croissant, Fladenbrot, Knäckebrot, Kuchen, Toast,
+      Tortillas, Wraps, Zwieback]
+    Fleisch und Fisch: [Aufschnitt, Bratwurst, Entenbrustfilet, Filet, Fisch, Fleisch, Garnelen, gemischtes
+      Hackfleisch, Hackfleisch, Hähnchen, Hähnchenbrust, Kochschinken, Lachs, Leberwurst, Putenbrust, Räucherlachs,
+      Rinderhackfleisch, Salami, Schinken, Schnitzel, Schweinehackfleisch, Speck, Steak, Wurst, Würstchen]
+    Kühlregal: [Blätterteig, Brie, Butter, Buttermilch, Camembert, Cheddar, Crème fraîche, Ei, Emmentaler, Feta, Fleischsalat,
+      frische Hefe, Frischkäse, Gouda, Hüttenkäse, Joghurt, Kartoffelsalat, Käse, Kefir, Kräuter-Crème-fraîche,
+      Margarine, Mascarpone, Milch, Mozzarella, Nudelsalat, Parmesan, Pudding, Quark, Reibekäse, Sauerrahm,
+      Schlagsahne, Schmand, Skyr, Tofu, vegane Butter, veganer Joghurt, veganer Parmesan]
+    Vorräte und Gewürze: [Ahornsirup, Aprikosenmarmelade, Balsamico, Basilikumpesto, Bohnen, Bulgur, Butterschmalz,
+      Cashewkerne, Chiasamen, Chiliflocken, Cornflakes, Couscous, Cranberrysauce, Currypulver, Erbsen, Erdnussbutter,
+      Essig, Fett, Fischsauce, gegrillte Paprika, gehackte Tomaten, Gemüsebrühe, geräuchertes Paprikapulver,
+      getrocknete Tomaten, getrocknetes Basilikum, Gewürz, Gewürzgurken, Gewürzmischung, Glasnudeln, Gnocchi,
+      Haferflocken, Honig, Kalbsfond, Kapern, Kardamom, Ketchup, Kichererbsen, Kidneybohnen, Klöße, Knoblauchpulver,
+      Knödel, Kokosmilch, Kreuzkümmel, Kürbiskerne, Kürbiskernöl, Lasagneplatten, Leinsamen, Limettensaft, Linsen,
+      Mais, Mandarinen, Marmelade, Maultaschen, Mayonnaise, Muskatnuss, Müsli, Nudeln, Nutella, Obstessig, Öl, Oliven,
+      Olivenöl, Oregano, Paprikapulver, passierte Tomaten, Pesto, Pfeffer, Pfefferkörner, Pinienkerne, Pulver,
+      Punschgewürz, Quinoa, Rapsöl, Reis, Reisessig, Reispapier, Remoulade, Röstzwiebeln, rote Grütze, rote Linsen,
+      Rotkohl, Saaten, Salz, Sauce, Sauerkraut, Semmelbrösel, Senf, Sesam, Sesamöl, Sojasauce, Sonnenblumenkerne,
+      Sonnenblumenöl, Soße, Spaghetti, Stachelbeeren, stückige Tomaten, Suppe, Thunfisch, Thymian, Tomatenmark,
+      Tomatensoße, Tortellini, vegane Mayonnaise, Zimt, Zitronensaft]
+    Backen: [Backpulver, brauner Zucker, Dattelsüße, Datteln, Dinkelvollkornmehl, gehackte Haselnüsse, gehackte
+      Mandeln, Gehackte Nüsse, Gelatine, gemahlene Haselnüsse, gemahlene Mandeln, Haselnüsse, Kakao, Kandierte rote
+      Kirschen, Kokosraspeln, Lebkuchengewürz, Mandelblättchen, Mandeln, Mandelstifte, Mehl, Mohn, Natron, Nüsse,
+      Oblate, Orangeat, Papierförmchen, Puddingpulver, Puderzucker, Rosinen, Schokotröpfchen, Speisestärke,
+      Trockenhefe, Vanillepuddingpulver, Vanilleschote, Vanillezucker, Vollmilchkuvertüre, Walnusskerne, Walnüsse,
+      Zartbitterschokolade, Zitronat, Zucker]
+    Süßes und Knabbereien: [Bonbons, Chips, Erdnüsse, Gummibärchen, Hustenbonbons, Kaugummi, Kekse, Salzstangen,
+      Schokokuss, Schokolade]
+    Getränke: [Apfelsaft, Bier, Cola, Eistee, Espresso, Hafermilch, Kaffee, Kaffeebohnen, Korn, Limonade, Mandelmilch, Maracujasaft,
+      Mineralwasser, Orangensaft, Rotwein, Saft, Sekt, Sojamilch, Tee, Wasser, Wein, Weißwein]
+    Tiefkühl: [Eis, Fischstäbchen, Kroketten, Pizza, Pommes, Speiseeis, Tiefkühlgemüse, Tiefkühlpizza]
+    Drogerie und Haushalt: [Allzweckreiniger, Alufolie, Babybrei, Backpapier, Badreiniger, Batterie, Batterien, Binden,
+      Biomüllbeutel, Blumen, Blumenerde, Bodylotion, Deo, Duschgel, Entkalker, Feuchttücher, Feuerzeug,
+      Fleckentferner, Folie, Frischhaltefolie, Gefrierbeutel, Geschenkpapier, Geschirrtücher, Glasreiniger,
+      Glühbirnen, Grillkohle, Haarspray, Handcreme, Handseife, Holzspieße, Hundefutter, Kaffeefilter, Katzenfutter,
+      Katzenstreu, Kerzen, Klarspüler, Klebeband, Klopapier, Kopfschmerztabletten, Küchenrolle, Müllbeutel,
+      Mundspülung, Pflaster, Putzlappen, Rasierklingen, Rasierschaum, Reiniger, Schwämme, Seife, Servietten, Shampoo,
+      Slipeinlagen, Sonnencreme, Sonnenmilch, Spülmaschinensalz, Spülmaschinentabs, Spülmittel, Spülung,
+      Staubsaugerbeutel, Streichhölzer, Tabletten, Tabs, Tampons, Taschentücher, Teelichter, Waschmittel, Wattepads,
+      Wattestäbchen, WC-Reiniger, Weichspüler, Windeln, Zahnbürste, Zahncreme, Zahnpasta, Zahnseide]
 
 # Andere Wörter, mit denen jemand sucht. Links steht, was im Rezept vorkommt; Groß- und Kleinschreibung zählt.
 suche:

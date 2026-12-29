@@ -1045,6 +1045,22 @@ function suggestions(data, useful = () => true) {
   };
 }
 
+// The section of the shop where a product is, as its place in data.abteilungen. Of a name we don't know, the end tells most:
+// "Kirschsaft" is a juice, "rote Zwiebeln" are onions. What is left comes last.
+function sectionOf(name, { abteilungen, abteilung, namen }) {
+  const text = name.toLowerCase().replace(/\s*\(.*$/, "");
+  const find = (word) => {
+    if (Object.hasOwn(abteilung, word)) return abteilung[word];
+    return Object.hasOwn(namen, word) ? abteilung[namen[word][0].toLowerCase()] : undefined;
+  };
+  const known = find(text);
+  if (known !== undefined) return known;
+  if (/^(tk|tiefkühl|tiefgekühlt)/.test(text)) return find("tiefkühlgemüse");
+  const ends = [...Object.keys(abteilung), ...Object.keys(namen)].filter((word) => (
+    text.endsWith(word) && (word.length > 3 || text.endsWith(` ${word}`)) && find(word) !== undefined));
+  return ends.length ? find(ends.reduce((a, b) => (b.length > a.length ? b : a))) : abteilungen.length;
+}
+
 // Add up the ingredients of all recipes on the list and what people typed in.
 function addUp(list, data) {
   const { einheiten, rezepte } = data;
@@ -1090,7 +1106,7 @@ function addUp(list, data) {
   return [...items.values()].map((item) => {
     const own = item.eigene;
     // For the tick, before anything is converted for display.
-    const always = { schluessel: item.name, bedarf: Object.fromEntries(item.mengen), quellen: [...item.quellen], platz: item.platz };
+    const always = { abteilung: sectionOf(item.name, data), schluessel: item.name, bedarf: Object.fromEntries(item.mengen), quellen: [...item.quellen], platz: item.platz };
     // A single entry stays as it was typed in.
     if (own.length === 1 && !item.imRezept) {
       const [{ zeile, vorn }] = own;
@@ -1128,8 +1144,7 @@ function addUp(list, data) {
       eigen: item.imRezept ? own.filter((part) => part.menge !== null).map((part) => part.zeile).join(", ") : "",
       eintrag: own.map((part) => part.zeile).join(", "),
     };
-    // Own entries first, the newest on top, right below the field.
-  }).sort((a, b) => (a.platz ?? Infinity) - (b.platz ?? Infinity) || a.name.localeCompare(b.name, "de"));
+  }).sort((a, b) => a.abteilung - b.abteilung || a.name.localeCompare(b.name, "de"));
 }
 
 // A link that carries the whole list, so that somebody else can tick it off on their phone. It holds a copy: later
@@ -1312,7 +1327,10 @@ function shoppingPage() {
     if (tidyTicks()) saveList(list);
     const buy = items.filter((item) => !item.vorrat);
     const stock = items.filter((item) => item.vorrat);
-    $("kaufen").replaceChildren(...buy.map(itemRow));
+    $("kaufen").replaceChildren(...[...data.abteilungen, "Sonstiges"].flatMap((section, place) => {
+      const rows = buy.filter((item) => item.abteilung === place).map(itemRow);
+      return rows.length ? [element("section", {}, element("h3", { textContent: section }), element("ul", { className: "zutaten" }, ...rows))] : [];
+    }));
     $("vorrat").replaceChildren(...stock.map(itemRow));
     $("rezepte").replaceChildren(...slugs.map(recipeRow));
     $("vorrat-teil").hidden = !stock.length;
@@ -1333,6 +1351,7 @@ function shoppingPage() {
     action();
     saveList(list);
     show();
+    $("zuletzt").textContent = "";
     removed = { before, after: structuredClone(list) };
     $("meldung").firstElementChild.textContent = message;
     $("meldung").hidden = false;
@@ -1368,6 +1387,8 @@ function shoppingPage() {
     saveList(list);
     $("meldung").hidden = true; // undoing something older would take the new entry away
     show();
+    const { abteilung } = items.find((item) => item.schluessel === part.name);
+    $("zuletzt").textContent = `Eingetragen unter „${data.abteilungen[abteilung] ?? "Sonstiges"}“: ${line}`;
   }
   $("rueckgaengig").addEventListener("click", () => {
     undo(removed);

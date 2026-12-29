@@ -155,7 +155,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .titelzeile h2 { margin: 0; }
 .spalten > section > .titelzeile { min-height: 2.75rem; margin-bottom: .5rem; }
 /* What changes something is green, so that it can't be taken for a row of the list. */
-.zaehler { display: flex; align-items: center; gap: .6rem; max-width: 100%; }
+.zaehler { display: flex; align-items: center; gap: .6rem; max-width: 100%; margin-left: auto; } /* + is in the same place on every page */
 .zaehler button { flex: none; }
 .zaehler output { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .zaehler button { width: 2.75rem; padding: 0; border-radius: 50%; font-size: 1.5rem; }
@@ -237,7 +237,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .weg { flex: none; width: 2.75rem; margin-right: -.75rem; padding: 0; background: none; color: var(--leise); font-size: 1.4rem; font-weight: 400; }
 .einkaufsliste #leer { padding-top: 1.25rem; }
 #leer .schritte { margin: .5rem 0 1.5rem; }
-#leer .knopf { max-width: 20rem; }
+#leer .knopf { max-width: 22rem; }
 .zutaten small { display: block; color: var(--leise); font-size: .95rem; }
 #vorrat-teil { margin-top: 2rem; }
 #rezepte li { padding: .75rem 0 1rem; }

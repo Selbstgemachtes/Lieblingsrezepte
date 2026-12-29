@@ -9,7 +9,7 @@ wartezeit: 4 Std. abkühlen
 tags: [vegetarisch]
 frage: Ist die Creme nach dem Abkühlen fest geworden?
 ---
-Rührteigboden mit einer Creme aus Schmand und Vanillepudding und Mandarinen.
+Rührteigboden mit Mandarinen in einer Creme aus Schmand und Vanillepudding.
 
 ## Zutaten
 ### Boden
@@ -25,7 +25,7 @@ Rührteigboden mit einer Creme aus Schmand und Vanillepudding und Mandarinen.
 - 175 g Zucker
 - 500 ml Milch
 - 2 Dosen Mandarinen (je 175 g Abtropfgewicht)
-- 3 Becher Schmand (200 g)
+- 3 Becher Schmand (je 200 g)
 - 2 Eier
 
 ### Für die Form

@@ -683,7 +683,7 @@ def recipe_page(template, recipe, leftovers, colour, site, version):
         wartezeit=wait,
         aufwand=html.escape(recipe["aufwand"]),
         portionen=recipe["portionen"],
-        einheit=html.escape(str(recipe.get("einheit", "Portionen"))),
+        einheit="Springform" if tin_size(recipe) else html.escape(str(recipe.get("einheit", "Portionen"))),  # the buttons below show its size
         zutaten=recipe["zutatenliste"],
         formen=tins_html(recipe),
         schritte=recipe["schritte"],

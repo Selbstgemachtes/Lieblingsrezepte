@@ -69,6 +69,8 @@ Ein Satz zum Rezept.
   Angaben wie "weich", die beim Einkaufen egal sind, stehen dort unter `unwichtig`.
   Dieselben Namen erkennen auch, was jemand selbst auf die Liste schreibt ("2 Zwiebeln"), und werden beim Tippen
   vorgeschlagen. Weitere Vorschläge wie Klopapier stehen unter `vorschlaege`.
+  Ein Haken gilt bis zu der Menge, bei der er gesetzt wurde: Wird es mehr, ist er weg, wird es weniger, bleibt er.
+  Wird ein Rezept umbenannt oder entfernt, meldet die Liste es als nicht gefunden.
 - Die Kacheln der Startseite nennen zuerst die Zutaten, die ein Rezept ausmachen. Was dafür zu alltäglich ist, steht in
   `seite.yml` unter `alltaeglich`. Unter `suche` stehen andere Wörter für dasselbe, etwa "Porree" für "Lauch".
 - Die Zeile "Reste" unter einem Rezept (z. B. "Eiweiß übrig?") entsteht von selbst aus den Zutaten. Sie erscheint nur,

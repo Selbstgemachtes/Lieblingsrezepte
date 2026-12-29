@@ -279,4 +279,17 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #dazu, .weg, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }
+@media print { .leiste, #dazu, .weg, .entfernen, .meldung, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }
+/* The shopping list on paper or as a PDF: what is still to buy, on one page if possible. */
+@media print {
+  .einkaufsliste .spalten { display: block; margin-top: 1rem; }
+  .einkaufsliste .zutaten { columns: 2; column-gap: 2rem; }
+  .einkaufsliste .zutaten li { break-inside: avoid; }
+  .einkaufsliste .zutaten li:has(:checked) { display: none; }
+  .einkaufsliste .zutaten label { padding: .25rem 0; }
+  .einkaufsliste :is(#vorrat-teil, #rezepte-teil) { margin-top: 1.25rem; }
+  .einkaufsliste h2 { margin-bottom: .4rem; font-size: 1.2rem; break-after: avoid; }
+  .einkaufsliste #rezepte li { padding: 0; border: 0; }
+  .einkaufsliste #rezepte .zeile { margin: 0; }
+  .einkaufsliste #rezepte a { padding: .1rem 0; }
+}

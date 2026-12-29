@@ -28,35 +28,56 @@ tags: [vegan, vegetarisch, Grillen, Weihnachten]
 einkaufsliste:
   # Zutaten, die man stückweise zählt: Einzahl und Mehrzahl.
   mehrzahl:
+    Ananas: Ananas
     Apfel: Äpfel
     Aprikose: Aprikosen
     Aubergine: Auberginen
     Aufbackbrötchen: Aufbackbrötchen
     Avocado: Avocados
+    Baguette: Baguettes
     Banane: Bananen
     Biozitrone: Biozitronen
     Birne: Birnen
     Blumenkohl: Blumenkohle
     Brot: Brote
     Brötchen: Brötchen
+    Clementine: Clementinen
+    Croissant: Croissants
     Ei: Eier
     Eigelb: Eigelb
     Eiweiß: Eiweiß
     Entenbrustfilet: Entenbrustfilets
+    Fladenbrot: Fladenbrote
     Frühlingszwiebel: Frühlingszwiebeln
     Gemüsezwiebel: Gemüsezwiebeln
+    Granatapfel: Granatäpfel
+    Grapefruit: Grapefruits
     Gurke: Gurken
     Kartoffel: Kartoffeln
+    Kiwi: Kiwis
     Knoblauchzehe: Knoblauchzehen
+    Kohlrabi: Kohlrabi
+    Kopfsalat: Kopfsalate
+    Kürbis: Kürbisse
+    Limette: Limetten
+    Mango: Mangos
+    Melone: Melonen
     Möhre: Möhren
+    Nektarine: Nektarinen
     Oblate: Oblaten
     Orange: Orangen
     Paprika: Paprika
+    Pfirsich: Pfirsiche
+    Pflaume: Pflaumen
     Schalotte: Schalotten
+    Schnitzel: Schnitzel
     Schokokuss: Schokoküsse
+    Steak: Steaks
+    Süßkartoffel: Süßkartoffeln
     Thai-Chili: Thai-Chilis
     Tomate: Tomaten
     Vanilleschote: Vanilleschoten
+    Wassermelone: Wassermelonen
     Weißkohl: Weißkohle
     Zitrone: Zitronen
     Zucchini: Zucchini
@@ -81,15 +102,42 @@ einkaufsliste:
     Knoblauch: Knoblauchzehe
     längliche Schalotten: Schalotte
     mittelgroße Kartoffeln: Kartoffel
+    Heidelbeeren: Blaubeeren
+    Küchenpapier: Küchenrolle
+    Muskat: Muskatnuss
+    Paniermehl: Semmelbrösel
+    Sahne: Schlagsahne
+    Salatgurke: Gurke
+    saure Sahne: Sauerrahm
+    Sojasoße: Sojasauce
+    Toastbrot: Toast
+    Toilettenpapier: Klopapier
   # Angaben in Klammern, die beim Kochen zählen, aber nicht beim Einkaufen.
   unwichtig: [weich, kalt, lauwarm, heiß, geschält, gehäuft, abgetropft, aufgetaut, abgerieben, Schale abgerieben,
     fein gerieben, frisch gerieben, frisch gemahlen, vor dem Pressen gewogen, zum Einreiben]
   # Was die Liste beim Eintippen außer den Zutaten der Rezepte noch vorschlägt.
-  vorschlaege: [Alufolie, Backpapier, Batterien, Bier, Chips, Cola, Deo, Duschgel, Essig, Fisch, Frischhaltefolie,
-    Geschirrtücher, Glühbirnen, Haferflocken, Hähnchenbrust, Hundefutter, Joghurt, Kaffee, Kaffeefilter, Käse, Katzenfutter,
-    Katzenstreu, Kekse, Kerzen, Ketchup, Klopapier, Knoblauch, Küchenrolle, Marmelade, Mayonnaise, Müllbeutel, Müsli, Nudeln,
-    Pflaster, Reis, Saft, Salat, Seife, Senf, Servietten, Shampoo, Spaghetti, Spülmaschinensalz, Spülmaschinentabs, Spülmittel,
-    Schwämme, Taschentücher, Tee, Tiefkühlpizza, Toast, Waschmittel, Wein, Windeln, Wurst, Zahnbürste, Zahnpasta]
+  vorschlaege: [Ahornsirup, Allzweckreiniger, Alufolie, Apfelsaft, Aufschnitt, Babybrei, Backpapier, Badreiniger,
+    Balsamico, Batterien, Bier, Binden, Biomüllbeutel, Blaubeeren, Blumen, Blumenerde, Bodylotion, Bohnen, Bonbons,
+    Bratwurst, brauner Zucker, Brokkoli, Bulgur, Buttermilch, Camembert, Cashewkerne, Chiasamen, Chips, Cola,
+    Cornflakes, Couscous, Datteln, Deo, Duschgel, Eis, Eisbergsalat, Eistee, Entkalker, Erbsen, Erdbeeren,
+    Erdnussbutter, Erdnüsse, Espresso, Essig, Feigen, Feldsalat, Fenchel, Feuchttücher, Feuerzeug, Fisch,
+    Fischstäbchen, Fleckentferner, Frischhaltefolie, Garnelen, Gefrierbeutel, gehackte Tomaten, Gelatine,
+    Geschenkpapier, Geschirrtücher, Gewürzgurken, Glasreiniger, Glühbirnen, Gnocchi, Grillkohle, Gummibärchen,
+    Haarspray, Hackfleisch, Haferflocken, Hafermilch, Hähnchen, Hähnchenbrust, Handcreme, Handseife, Himbeeren,
+    Hundefutter, Hustenbonbons, Hüttenkäse, Joghurt, Kaffee, Kaffeefilter, Kapern, Käse, Katzenfutter, Katzenstreu,
+    Kaugummi, Kefir, Kekse, Kerzen, Ketchup, Kichererbsen, Kidneybohnen, Kirschen, Kirschtomaten, Klarspüler,
+    Klebeband, Klopapier, Klöße, Knäckebrot, Knoblauch, Knödel, Kopfschmerztabletten, Kroketten, Kuchen,
+    Küchenrolle, Lachs, Lasagneplatten, Leberwurst, Leinsamen, Limonade, Linsen, Mais, Mandelmilch, Marmelade,
+    Mascarpone, Maultaschen, Mayonnaise, Minze, Müllbeutel, Mundspülung, Müsli, Natron, Nudeln, Nüsse, Nutella,
+    Oliven, Orangensaft, Parmesan, passierte Tomaten, Pesto, Pflaster, Pizza, Pommes, Pudding, Putenbrust,
+    Putzlappen, Quinoa, Radieschen, Rapsöl, Rasierklingen, Rasierschaum, Reibekäse, Reis, Remoulade, Rosenkohl,
+    Rosinen, Röstzwiebeln, Rote Bete, Rotkohl, Rotwein, Rucola, Saft, Salat, Salzstangen, Sauerkraut, Schinken,
+    Schnittlauch, Schwämme, Seife, Sekt, Sellerie, Senf, Servietten, Sesam, Shampoo, Skyr, Slipeinlagen, Sojamilch,
+    Sonnenblumenkerne, Sonnenblumenöl, Sonnencreme, Spaghetti, Spargel, Spinat, Spülmaschinensalz,
+    Spülmaschinentabs, Spülmittel, Spülung, Staubsaugerbeutel, Streichhölzer, Suppengrün, Tampons, Taschentücher,
+    Tee, Teelichter, Thunfisch, Tiefkühlgemüse, Tiefkühlpizza, Toast, Tomatensoße, Tortellini, Tortillas, Trauben,
+    Walnüsse, Waschmittel, Wattepads, Wattestäbchen, WC-Reiniger, Weichspüler, Wein, Weißwein, Windeln, Wraps,
+    Wurst, Würstchen, Zahnbürste, Zahnpasta, Zahnseide, Zwieback]
 
 # Andere Wörter, mit denen jemand sucht. Links steht, was im Rezept vorkommt; Groß- und Kleinschreibung zählt.
 suche:

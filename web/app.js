@@ -512,20 +512,50 @@ function recipePage() {
     $("einkaufen").setAttribute("aria-pressed", same);
     $("zur-liste").textContent = count ? `Einkaufsliste (${count})` : "Einkaufsliste";
   }
+  // Cook the amount that was bought: if this page showed the amount on the list and it was changed there, change it here too.
+  let listAmount = kept.liste;
+  function followList() {
+    const listed = loadList().rezepte[rezept];
+    if (listed && listed !== portions && listAmount === portions) showPortions(listed);
+    rememberListAmount(listed);
+    showListButton();
+  }
+  function rememberListAmount(amount) {
+    listAmount = amount;
+    keep({ liste: amount });
+  }
+  // What was in the basket for this recipe has to be bought again when the recipe returns to the list another day.
+  // Whoever only tapped the button by mistake gets the ticks back.
+  let removedTicks = {};
+  function removeTicks(list) {
+    removedTicks = {};
+    for (const { dataset: { artikel } } of lines) {
+      for (const name of ["Eigelb", "Eiweiß"].includes(artikel) ? [artikel, "Ei"] : [artikel]) {
+        if (name in list.erledigt) removedTicks[name] = list.erledigt[name];
+        delete list.erledigt[name];
+      }
+    }
+  }
   $("einkaufen").addEventListener("click", () => {
     const list = loadList();
     const { there, same } = compareWithList();
     delete list.vorhanden[rezept];
-    if (same || there.length === lines.length) delete list.rezepte[rezept];
-    else {
+    if (same || there.length === lines.length) {
+      delete list.rezepte[rezept];
+      removeTicks(list);
+    } else {
       list.rezepte[rezept] = portions;
+      list.erledigt = { ...removedTicks, ...list.erledigt };
+      removedTicks = {};
       if (there.length) list.vorhanden[rezept] = there;
     }
-    if (saveList(list)) showListButton();
-    else $("einkaufen").textContent = "Geht in diesem Browser nicht";
+    if (saveList(list)) {
+      rememberListAmount(list.rezepte[rezept]);
+      showListButton();
+    } else $("einkaufen").textContent = "Geht in diesem Browser nicht";
   });
-  onListChange(showListButton);
-  const keepAmounts = () => keep({ menge: count, form: tin, haken: ticked() });
+  onListChange(followList);
+  const keepAmounts = () => keep({ menge: count, form: tin, haken: ticked(), liste: listAmount });
   $("zutaten").addEventListener("change", () => { showListButton(); keepAmounts(); });
   const there = kept.haken || loadList().vorhanden[rezept] || [];
   for (const line of lines) line.checked = there.includes(line.dataset.zeile);
@@ -533,13 +563,13 @@ function recipePage() {
   for (const button of document.querySelectorAll("[data-schritt]")) {
     button.addEventListener("click", () => { scale(nextCount(count, base, Number(button.dataset.schritt))); keepAmounts(); });
   }
-  // Cook the amount that was bought.
-  const bought = loadList().rezepte[rezept] || base;
-  if (kept.menge) scale(kept.menge, kept.form || originalTin);
-  else if (originalTin) {
-    const found = findTin(bought, originalTin, tins.map((button) => Number(button.dataset.form)));
+  function showPortions(amount) {
+    if (!originalTin) return scale(amount);
+    const found = findTin(amount, originalTin, tins.map((button) => Number(button.dataset.form)));
     scale(found.count, found.size);
-  } else scale(bought);
+  }
+  if (kept.menge) scale(kept.menge, kept.form || originalTin);
+  else showPortions(loadList().rezepte[rezept] || base);
   const screenOn = keepScreenOn();
   cookingMode(screenOn, kitchenTimers(rezept, screenOn), { kept, keep, keepAmounts });
 }
@@ -893,11 +923,13 @@ function wholeEggs(parts) {
 // Read what somebody typed in, such as "2 Zwiebeln", "500g Mehl" or "Milch 1 l", like a line of a recipe.
 // Whatever is not understood stays a name without an amount.
 function readOwn(line, { eigeneEinheiten, namen }) {
-  const number = "\\d+\\s*/\\s*[1-9]\\d*|\\d+(?:[.,]\\d+)?";
-  const value = (text) => {
-    const [top, bottom = 1] = text.split("/").map((part) => Number(part.trim().replace(/\.(?=\d{3}$)/, "").replace(",", ".")));
-    return top / bottom;
-  };
+  const number = "(?:\\d+\\s+)?\\d+\\s*/\\s*[1-9]\\d*|(?:\\d+\\s*)?[¼⅓½⅔¾]|\\d+(?:[.,]\\d+)?";
+  const signs = { "¼": " 1/4", "⅓": " 1/3", "½": " 1/2", "⅔": " 2/3", "¾": " 3/4" };
+  // "1 1/2" and "1½" are the sum of their parts.
+  const value = (text) => text.replace(/[¼⅓½⅔¾]/, (sign) => signs[sign]).replace(/\s*\/\s*/, "/").trim().split(/\s+/).reduce((sum, part) => {
+    const [top, bottom = 1] = part.split("/").map((digits) => Number(digits.replace(/\.(?=\d{3}$)/, "").replace(",", ".")));
+    return sum + top / bottom;
+  }, 0);
   const find = (table, word) => (Object.hasOwn(table, word.toLowerCase()) ? table[word.toLowerCase()] : undefined);
   const known = (name) => find(namen, name);
   const unitOf = (word) => find(eigeneEinheiten, word);
@@ -980,6 +1012,7 @@ function addUp(list, data) {
   }
   for (const [slug, portions] of Object.entries(list.rezepte)) {
     const recipe = rezepte[slug];
+    if (!recipe) continue; // see recipeRow
     for (const part of wholeEggs(recipe.zutaten.filter((item) => !list.vorhanden[slug]?.includes(item.zeile)))) {
       add(part, part.menge === null ? null : part.menge * portions / recipe.portionen).imRezept = true;
     }
@@ -1008,7 +1041,10 @@ function addUp(list, data) {
     // A single entry stays as it was typed in.
     if (own.length === 1 && !item.imRezept) {
       const [{ zeile, vorn }] = own;
-      return { schluessel: item.name, menge: vorn, name: zeile.slice(vorn.length).trim(), hinweis: "", vorrat: false, platz: item.platz, eigen: "" };
+      return {
+        schluessel: item.name, menge: vorn, mengen: Object.fromEntries(item.mengen), name: zeile.slice(vorn.length).trim(),
+        hinweis: "", vorrat: false, platz: item.platz, eigen: "", eintrag: zeile,
+      };
     }
     // Roughly right for ml and for g, and rather too much than too little.
     for (const unit of ["ml", "g"].filter((name) => item.mengen.has(name))) {
@@ -1034,11 +1070,13 @@ function addUp(list, data) {
     return {
       schluessel: item.name,
       menge: units.map((unit) => amountText(item.mengen.get(unit), unit)).join(" + "),
+      mengen: Object.fromEntries(item.mengen),
       name: !units.length ? item.text : single ? item.name : item.mehrzahl,
       hinweis: hints.join(", "),
       vorrat: stock,
       platz: item.platz,
       eigen: item.imRezept ? own.filter((part) => part.menge !== null).map((part) => part.zeile).join(", ") : "",
+      eintrag: own.map((part) => part.zeile).join(", "),
     };
     // Own entries first, the newest on top, right below the field.
   }).sort((a, b) => (a.platz ?? Infinity) - (b.platz ?? Infinity) || a.name.localeCompare(b.name, "de"));
@@ -1047,9 +1085,14 @@ function addUp(list, data) {
 function shoppingPage() {
   kitchenTimers();
   const data = JSON.parse($("daten").textContent);
-  let list, items, before;
-  // A tick counts only for the amount it was set for.
-  const done = (item) => list.erledigt[item.schluessel] === item.menge;
+  let list, items, removed;
+  // A tick counts up to the amount it was set for: whoever needs more has to buy again, whoever needs less does not.
+  // Ticks from before 2026-12-29 hold the amount as text.
+  function done(item) {
+    const bought = list.erledigt[item.schluessel];
+    if (typeof bought !== "object") return bought === item.menge;
+    return Object.entries(item.mengen).every(([unit, amount]) => amount <= bought[unit] * 1.000001);
+  }
 
   function element(tag, properties, ...children) {
     const node = Object.assign(document.createElement(tag), properties);
@@ -1064,7 +1107,7 @@ function shoppingPage() {
   function itemRow(item) {
     const box = element("input", { type: "checkbox", checked: done(item) });
     box.addEventListener("change", () => {
-      if (box.checked) list.erledigt[item.schluessel] = item.menge;
+      if (box.checked) list.erledigt[item.schluessel] = item.mengen;
       else delete list.erledigt[item.schluessel];
       saveList(list);
     });
@@ -1074,34 +1117,48 @@ function shoppingPage() {
     const row = element("li", {}, element("label", {}, box, text));
     if (item.platz === undefined) return row;
     const remove = element("button", { type: "button", className: "weg", textContent: "×" });
-    const entry = item.eigen || `${item.menge} ${item.name}`.trim();
-    remove.setAttribute("aria-label", `Eigenen Eintrag entfernen: ${entry}`);
-    remove.addEventListener("click", () => change(`${entry} entfernt.`, () => removeOwn(item.schluessel)));
+    remove.setAttribute("aria-label", `Eigenen Eintrag entfernen: ${item.eintrag}`);
+    remove.addEventListener("click", () => change(`${item.eintrag} entfernt.`, () => removeOwn(item.schluessel)));
     row.className = "eigen";
     row.append(remove);
     return row;
   }
 
+  function removeButton(slug, title) {
+    const button = element("button", { type: "button", className: "entfernen", textContent: "Entfernen" });
+    button.setAttribute("aria-label", `${title} entfernen`);
+    button.addEventListener("click", () => change(`${title} entfernt.`, () => { delete list.rezepte[slug]; delete list.vorhanden[slug]; }));
+    return button;
+  }
+
   function recipeRow(slug) {
     const recipe = data.rezepte[slug];
+    // Taken off the site or renamed, or this is an older copy of the page without a connection. Better say so than drop it.
+    if (!recipe) {
+      return element("li", {},
+        element("div", { className: "zeile" }, element("span", { textContent: slug.replaceAll("-", " ") }), removeButton(slug, "Rezept")),
+        element("p", { textContent: "Dieses Rezept wurde nicht gefunden. Seine Zutaten fehlen auf der Liste." }));
+    }
     const portions = list.rezepte[slug];
     const there = [...new Set(recipe.zutaten.filter((part) => list.vorhanden[slug]?.includes(part.zeile)).map((part) => part.text))];
     const tin = recipe.form && findTin(portions, recipe.form, data.formen);
     const count = tin ? tin.count : portions;
     const base = tin ? 1 : recipe.portionen;
     const portionsAfter = (direction) => nextCount(count, base, direction) * (tin ? (tin.size / recipe.form) ** 2 : 1);
-    const set = (next) => { list.rezepte[slug] = next; saveList(list); show(); };
+    const set = (next, { target }) => {
+      list.rezepte[slug] = next;
+      saveList(list);
+      show();
+      document.querySelector(`#rezepte [aria-label="${target.getAttribute("aria-label")}"]`)?.focus(); // the row is a new one
+    };
     const less = element("button", { type: "button", textContent: "−", disabled: nextCount(count, base, -1) >= count });
     const more = element("button", { type: "button", textContent: "+" });
-    const remove = element("button", { type: "button", className: "entfernen", textContent: "Entfernen" });
     less.setAttribute("aria-label", `Weniger ${recipe.titel}`);
     more.setAttribute("aria-label", `Mehr ${recipe.titel}`);
-    remove.setAttribute("aria-label", `${recipe.titel} entfernen`);
-    less.addEventListener("click", () => set(portionsAfter(-1)));
-    more.addEventListener("click", () => set(portionsAfter(1)));
-    remove.addEventListener("click", () => change(`${recipe.titel} entfernt.`, () => { delete list.rezepte[slug]; delete list.vorhanden[slug]; }));
+    less.addEventListener("click", (event) => set(portionsAfter(-1), event));
+    more.addEventListener("click", (event) => set(portionsAfter(1), event));
     return element("li", {},
-      element("div", { className: "zeile" }, element("a", { href: `rezepte/${slug}.html`, textContent: recipe.titel }), remove),
+      element("div", { className: "zeile" }, element("a", { href: `rezepte/${slug}.html`, textContent: recipe.titel }), removeButton(slug, recipe.titel)),
       ...(there.length ? [element("p", { textContent: `Schon da: ${there.join(", ")}` })] : []),
       element("div", { className: "zaehler" }, less,
         element("output", {}, element("b", { textContent: formatAmount(count) }),
@@ -1111,6 +1168,12 @@ function shoppingPage() {
   function show() {
     items = addUp(list, data);
     const slugs = Object.keys(list.rezepte);
+    // What has left the list is no longer in the basket when it returns another day.
+    const gone = Object.keys(list.erledigt).filter((key) => !items.some((item) => item.schluessel === key));
+    if (gone.length && slugs.every((slug) => data.rezepte[slug])) {
+      for (const key of gone) delete list.erledigt[key];
+      saveList(list);
+    }
     const buy = items.filter((item) => !item.vorrat);
     const stock = items.filter((item) => item.vorrat);
     $("kaufen").replaceChildren(...buy.map(itemRow));
@@ -1125,20 +1188,33 @@ function shoppingPage() {
 
   function load() {
     list = loadList();
-    // Recipes can disappear from the site.
-    for (const slug of Object.keys(list.rezepte)) if (!data.rezepte[slug]) delete list.rezepte[slug];
     show();
   }
 
   function change(message, action) {
-    before = structuredClone(list);
+    const before = structuredClone(list);
     action();
     saveList(list);
     show();
+    removed = { before, after: structuredClone(list) };
     $("meldung").firstElementChild.textContent = message;
     $("meldung").hidden = false;
     clearTimeout(change.timer);
     change.timer = setTimeout(() => { $("meldung").hidden = true; }, 8000);
+  }
+
+  // Brings back only what was removed: ticks, portions and entries changed since then, also in another tab, stay.
+  function undo({ before, after }) {
+    for (const part of ["rezepte", "vorhanden", "erledigt"]) {
+      const back = Object.entries(before[part]).filter(([key]) => !(key in after[part]) || key in list[part]);
+      list[part] = { ...Object.fromEntries(back), ...list[part] };
+    }
+    const left = [...after.eigene];
+    before.eigene.forEach((line, place) => {
+      const index = left.indexOf(line);
+      if (index < 0) list.eigene.splice(place, 0, line);
+      else left.splice(index, 1);
+    });
   }
 
   const typed = () => $("eintrag").value.trim().replace(/\s+/g, " ");
@@ -1190,30 +1266,31 @@ function shoppingPage() {
     show();
   }
   $("rueckgaengig").addEventListener("click", () => {
-    list = before;
+    undo(removed);
     saveList(list);
     $("meldung").hidden = true;
     show();
   });
   $("leeren").addEventListener("click", () => change("Liste geleert.", () => { list = emptyList(); }));
 
-  const label = navigator.share ? "Liste teilen" : "Liste kopieren";
-  $("teilen").textContent = label;
-  $("teilen").addEventListener("click", async () => {
+  function listText() {
     const lines = (stock) => items.filter((item) => item.vorrat === stock && !done(item))
       .map((item) => `- ${item.menge} ${item.name}`.replace("  ", " ") + (item.hinweis ? ` (${item.hinweis})` : ""));
     const stock = lines(true);
-    const text = ["Einkaufsliste", ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : [])].join("\n");
+    return ["Einkaufsliste", ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : [])].join("\n");
+  }
+  async function copy() {
     let result = "Kopiert";
-    try {
-      if (navigator.share) return await navigator.share({ text });
-      await navigator.clipboard.writeText(text);
-    } catch (error) {
-      if (error.name === "AbortError") return;
-      try { await navigator.clipboard.writeText(text); } catch { result = "Geht gerade nicht"; }
-    }
-    $("teilen").textContent = result;
-    setTimeout(() => { $("teilen").textContent = label; }, 3000);
+    try { await navigator.clipboard.writeText(listText()); } catch { result = "Geht gerade nicht"; }
+    $("kopieren").textContent = result;
+    clearTimeout(copy.timer);
+    copy.timer = setTimeout(() => { $("kopieren").textContent = "Kopieren"; }, 3000);
+  }
+  $("kopieren").addEventListener("click", copy);
+  // Which apps are offered is up to the phone.
+  $("teilen").hidden = !navigator.share;
+  $("teilen").addEventListener("click", async () => {
+    try { await navigator.share({ text: listText() }); } catch (error) { if (error.name !== "AbortError") copy(); }
   });
 
   load();

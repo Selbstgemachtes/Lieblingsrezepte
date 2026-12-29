@@ -993,10 +993,12 @@ function readOwn(line, { eigeneEinheiten, namen }) {
   return part(line, null, ["", 1], "");
 }
 
+// For comparing what people type: "creme fraiche" for Crème fraîche, "Weisskohl" for Weißkohl.
+const plain = (text) => text.toLowerCase().replaceAll("ß", "ss").normalize("NFD").replace(/\p{M}/gu, "");
+
 // Returns a function that completes what is being typed: "2 zwi" becomes "2 Zwiebeln".
 // Where useful is given, only products it accepts are suggested.
 function suggestions(data, useful = () => true) {
-  const plain = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   const products = new Map();
   const learn = (one, many, text, spelling) => {
     if (!products.has(one)) products.set(one, { one, many, text, names: [one, many, text].map(plain), others: [], uses: 0 });
@@ -1280,7 +1282,8 @@ function shoppingPage() {
     $("vorrat-teil").hidden = !stock.length;
     $("rezepte-teil").hidden = !slugs.length;
     const empty = !slugs.length && !list.eigene.length;
-    $("inhalt").hidden = $("teilen-leiste").hidden = empty;
+    $("inhalt").hidden = $("kopieren").hidden = empty; // the way back stays
+    $("teilen").hidden = empty || !navigator.share;
     $("leer").hidden = !empty;
   }
 
@@ -1353,7 +1356,6 @@ function shoppingPage() {
   }
   $("kopieren").addEventListener("click", copy);
   // Which apps are offered is up to the phone.
-  $("teilen").hidden = !navigator.share;
   $("teilen").addEventListener("click", async () => {
     try { await navigator.share({ text: listText() }); } catch (error) { if (error.name !== "AbortError") copy(); }
   });
@@ -1382,22 +1384,57 @@ function homePage() {
   // Kept for coming back from a recipe.
   let { kategorie: category = "", alle: all = false } = history.state || {};
 
+  const known = new Map(Object.entries(data.namen).map(([spelling, names]) => [plain(spelling), names]));
+  const saysNothing = new Set(data.nebensache.map(plain));
+  // Several things typed in at once: "Möhren, Lauch und Eier" or "Butter Milch Eier".
+  function split(line) {
+    return line.split(/\s*(?:[;+&]|,(?!\d)|\s(?:und|oder)\s)\s*/i).filter(Boolean).flatMap((part) => {
+      const single = part.split(" ");
+      return !known.has(plain(part)) && single.every((word) => known.has(plain(word))) ? single : [part];
+    });
+  }
+  // The product somebody means: "Rest Sahne" is Schlagsahne. Of "rote Zwiebeln" we only know the Zwiebeln, so they
+  // fit only where a recipe asks for just that (genau): "weiße Bohnen" are no "grüne Bohnen".
+  function recognise(line) {
+    const { text } = readOwn(line, data);
+    const product = (typed, genau = false) => {
+      const [name, mehrzahl] = known.get(plain(typed)) ?? [typed, typed];
+      return { line, name, mehrzahl, genau };
+    };
+    if (known.has(plain(text))) return product(text);
+    const all = text.replace(/\([^)]*\)/g, " ").replace(/^(?:TK|H|Bio)-/i, "").trim().split(/\s+/);
+    const rest = all.filter((word) => !saysNothing.has(plain(word)));
+    const short = rest.join(" ") || text;
+    if (known.has(plain(short)) || rest.some((word) => /^getrocknet/i.test(word))) return product(short);
+    for (let length = rest.length - 1; length > 0; length -= 1) {
+      for (let start = 0; start + length <= rest.length; start += 1) {
+        const part = rest.slice(start, start + length).join(" ");
+        if (known.has(plain(part))) return product(part, true);
+      }
+    }
+    return product(short);
+  }
+
   // Whether a product can be used where a recipe asks for the ingredient with this name.
   const words = (text) => ` ${text.toLowerCase()} `;
   function fits(product, name) {
-    if (product.name.toLowerCase() === name.toLowerCase() || data.passtAuch[product.name.toLowerCase()]?.includes(name)) return true;
-    if (/^getrocknet/.test(name)) return false; // dried tomatoes are something else
+    if (product.name.toLowerCase() === name.toLowerCase()) return true;
+    if (product.genau) return false;
+    if (data.passtAuch[product.name.toLowerCase()]?.includes(name)) return true;
+    if (/^(getrocknet|kandiert)/i.test(name)) return false; // dried tomatoes are something else
     return [product.name, product.mehrzahl].some((form) => words(name).includes(words(form))); // Bohnen: "grüne Bohnen"
   }
   // "Margarine (oder Butter)" is also there for those who have butter.
   const usedBy = (product, item) => [item.name, ...(item.hinweis.match(/\boder ([^,]+)/)?.slice(1) ?? [])].some((name) => fits(product, name));
+  // "Mehl für die Form" is no reason to bake a bread without other flour.
+  const forTin = (item) => item.menge === null && /^für d/.test(item.hinweis) && everyday(item.name);
   const recipes = Object.entries(data.rezepte).map(([slug, recipe]) => ({ slug, ...recipe }));
   const useful = (product) => !data.grundzutaten.includes(product.name) && recipes.some(({ zutaten }) => zutaten.some((item) => usedBy(product, item)));
   const everyday = (name) => data.alltaeglich.includes(name) || data.grundzutaten.includes(name);
 
   function find(products) {
     return recipes.filter((recipe) => !onlyVegetarian() || recipe.vegetarisch).map((recipe) => {
-      const found = products.filter((product) => recipe.zutaten.some((item) => usedBy(product, item)));
+      const found = products.filter((product) => recipe.zutaten.some((item) => !forTin(item) && usedBy(product, item)));
       const there = recipe.zutaten.map((item) => found.some((product) => usedBy(product, item)));
       const names = recipe.zutaten.filter((item, index) => !there[index] && !item.wunsch && !data.grundzutaten.includes(item.name));
       const missing = [...new Map(names.map((item) => [item.name, item])).values()];
@@ -1425,7 +1462,7 @@ function homePage() {
   }
 
   function show() {
-    const products = lines.map((line) => ({ line, ...readOwn(line, data) }));
+    const products = lines.map(recognise);
     $("da").replaceChildren(...products.map(({ line }) => {
       const button = element("button", { type: "button" }, line, element("span", { textContent: "×" }));
       button.setAttribute("aria-label", `${line} entfernen`);
@@ -1466,10 +1503,10 @@ function homePage() {
     show();
   }
 
-  entryField(data, (line) => {
-    const { name } = readOwn(line, data);
-    save([...lines.filter((other) => readOwn(other, data).name !== name), line]);
-  }, useful);
+  entryField(data, (typed) => save(split(typed).reduce((list, line) => {
+    const { name } = recognise(line);
+    return [...list.filter((other) => recognise(other).name !== name), line];
+  }, lines)), useful);
   for (const tab of tabs) {
     tab.addEventListener("click", () => {
       category = tab.dataset.kategorie;

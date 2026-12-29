@@ -23,13 +23,15 @@
     <input id="eintrag" type="text" placeholder="Zutat, zum Beispiel Möhren" aria-label="Zutat, die da ist" maxlength="80" autocomplete="off" enterkeyhint="done">
     <ul id="vorschlaege" aria-label="Vorschläge" hidden></ul>
   </form>
-  <ul id="da" aria-label="Das ist da"></ul>
+  <div class="vorhanden">
+    <ul id="da" aria-label="Das ist da"></ul>
+    <button type="button" id="leeren" hidden>Alle entfernen</button>
+  </div>
   <div class="reiter" role="group" aria-label="Kategorie" hidden>
     <button type="button" data-kategorie="" aria-pressed="true">Alle</button>$reiter
   </div>
   <div class="uebersicht">
     <label class="schalter"><input id="vegetarisch" type="checkbox" role="switch" autocomplete="off">Vegetarisch</label>
-    <button type="button" id="leeren" hidden>Alle entfernen</button>
   </div>
   <p id="ohne" role="status"></p>
   <p id="nichts" hidden>In dieser Kategorie passt noch nichts dazu.</p>

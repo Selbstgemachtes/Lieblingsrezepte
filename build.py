@@ -398,6 +398,8 @@ def home_data(shopping, recipes, site):
     return shopping | {
         "rezepte": {slug: recipe | more[slug] for slug, recipe in shopping["rezepte"].items()},
         "vorschlaege": list(also),
+        "namen": {name.lower(): (name, name) for name in also} | shopping["namen"],
+        "nebensache": site.get("nebensache") or [],
         "passtAuch": {name.lower(): names for name, names in also.items()},
         "grundzutaten": site.get("grundzutaten") or [],
         "alltaeglich": [name for name in site.get("alltaeglich") or [] if name not in left_over],

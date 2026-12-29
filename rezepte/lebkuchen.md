@@ -18,8 +18,8 @@ Weiche Nusslebkuchen ohne Mehl auf Oblaten, mit Schokolade überzogen.
 - 1 Biozitrone
 - 50 g Zitronat
 - 50 g Orangeat
-- 200 g Mandeln (gemahlen)
-- 100 g Haselnüsse (gemahlen)
+- 200 g gemahlene Mandeln
+- 100 g gemahlene Haselnüsse
 - 3 TL Lebkuchengewürz
 - 1/4 TL Backpulver
 - 3 EL Orangensaft

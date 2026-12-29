@@ -214,14 +214,15 @@ function uploadResults() {
 
 // The shopping list lives in this browser only: recipes with their portions, what is ticked off,
 // for each recipe the ingredients that are already there (vorhanden), and what people typed in themselves (eigene).
+// For each product ticked off, quellen names the recipes that need it, with "" for own entries.
 function emptyList() {
-  return { rezepte: {}, erledigt: {}, vorhanden: {}, eigene: [] };
+  return { rezepte: {}, erledigt: {}, vorhanden: {}, eigene: [], quellen: {} };
 }
 
 function loadList() {
   try {
     const list = JSON.parse(localStorage.getItem("einkaufsliste"));
-    if (list?.rezepte && list.erledigt) return { vorhanden: {}, eigene: [], ...list };
+    if (list?.rezepte && list.erledigt) return { ...emptyList(), ...list };
   } catch { /* storage blocked or unreadable */ }
   return emptyList();
 }
@@ -516,26 +517,31 @@ function recipePage() {
   let listAmount = kept.liste;
   function followList() {
     const listed = loadList().rezepte[rezept];
-    if (listed && listed !== portions && listAmount === portions) showPortions(listed);
+    const follow = listed && listed !== portions && listAmount === portions;
+    if (follow) showPortions(listed);
     rememberListAmount(listed);
+    if (follow) keepAmounts();
     showListButton();
   }
   function rememberListAmount(amount) {
     listAmount = amount;
     keep({ liste: amount });
   }
-  // What was in the basket for this recipe has to be bought again when the recipe returns to the list another day.
-  // Whoever only tapped the button by mistake gets the ticks back.
+  // What was in the basket only for this recipe has to be bought again when it returns to the list another day.
+  // Whoever just tapped the button by mistake gets the ticks back.
   let removedTicks = {};
   function removeTicks(list) {
     removedTicks = {};
-    for (const { dataset: { artikel } } of lines) {
-      for (const name of ["Eigelb", "Eiweiß"].includes(artikel) ? [artikel, "Ei"] : [artikel]) {
-        if (name in list.erledigt) removedTicks[name] = list.erledigt[name];
-        delete list.erledigt[name];
-      }
+    for (const [name, needed] of Object.entries(list.quellen)) {
+      if (!needed.includes(rezept)) continue;
+      list.quellen[name] = needed.filter((slug) => slug !== rezept);
+      if (list.quellen[name].length) continue;
+      if (name in list.erledigt) removedTicks[name] = list.erledigt[name];
+      delete list.erledigt[name];
+      delete list.quellen[name];
     }
   }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") removedTicks = {}; });
   $("einkaufen").addEventListener("click", () => {
     const list = loadList();
     const { there, same } = compareWithList();
@@ -931,7 +937,7 @@ function readOwn(line, { eigeneEinheiten, namen }) {
     return sum + top / bottom;
   }, 0);
   const find = (table, word) => (Object.hasOwn(table, word.toLowerCase()) ? table[word.toLowerCase()] : undefined);
-  const known = (name) => find(namen, name);
+  const known = (name) => find(namen, name) ?? find(namen, name.replace(/[()]/g, "")); // also "Mandeln (gemahlen)"
   const unitOf = (word) => find(eigeneEinheiten, word);
   const part = (name, amount, [unit, factor], front) => {
     const [one, many] = known(name) ?? [name.toLowerCase(), name];
@@ -1002,7 +1008,7 @@ function addUp(list, data) {
   const { einheiten, rezepte } = data;
   const items = new Map();
   function add(part, amount) {
-    if (!items.has(part.name)) items.set(part.name, { ...part, mengen: new Map(), hinweise: new Set(), wunsch: true, eigene: [] });
+    if (!items.has(part.name)) items.set(part.name, { ...part, mengen: new Map(), quellen: new Set(), hinweise: new Set(), wunsch: true, eigene: [] });
     const item = items.get(part.name);
     if (amount !== null) item.mengen.set(part.einheit, (item.mengen.get(part.einheit) || 0) + amount);
     else item.ohneMenge = true;
@@ -1014,13 +1020,16 @@ function addUp(list, data) {
     const recipe = rezepte[slug];
     if (!recipe) continue; // see recipeRow
     for (const part of wholeEggs(recipe.zutaten.filter((item) => !list.vorhanden[slug]?.includes(item.zeile)))) {
-      add(part, part.menge === null ? null : part.menge * portions / recipe.portionen).imRezept = true;
+      const item = add(part, part.menge === null ? null : part.menge * portions / recipe.portionen);
+      item.imRezept = true;
+      item.quellen.add(slug);
     }
   }
   list.eigene.forEach((line, place) => {
     const part = readOwn(line, data);
     const item = add(part, part.menge);
     item.platz ??= place;
+    item.quellen.add("");
     item.eigene.push(part);
   });
 
@@ -1038,12 +1047,13 @@ function addUp(list, data) {
 
   return [...items.values()].map((item) => {
     const own = item.eigene;
+    // For the tick, before anything is converted for display.
+    const always = { schluessel: item.name, bedarf: Object.fromEntries(item.mengen), quellen: [...item.quellen], platz: item.platz };
     // A single entry stays as it was typed in.
     if (own.length === 1 && !item.imRezept) {
       const [{ zeile, vorn }] = own;
       return {
-        schluessel: item.name, menge: vorn, mengen: Object.fromEntries(item.mengen), name: zeile.slice(vorn.length).trim(),
-        hinweis: "", vorrat: false, platz: item.platz, eigen: "", eintrag: zeile,
+        ...always, menge: vorn, name: zeile.slice(vorn.length).trim(), hinweis: "", vorrat: false, eigen: "", eintrag: zeile,
       };
     }
     // Roughly right for ml and for g, and rather too much than too little.
@@ -1068,13 +1078,11 @@ function addUp(list, data) {
     if (item.wunsch) hints.unshift("nach Wunsch");
     if (!stock && item.ohneMenge && units.length) hints.push("etwas mehr einplanen");
     return {
-      schluessel: item.name,
+      ...always,
       menge: units.map((unit) => amountText(item.mengen.get(unit), unit)).join(" + "),
-      mengen: Object.fromEntries(item.mengen),
       name: !units.length ? item.text : single ? item.name : item.mehrzahl,
       hinweis: hints.join(", "),
       vorrat: stock,
-      platz: item.platz,
       eigen: item.imRezept ? own.filter((part) => part.menge !== null).map((part) => part.zeile).join(", ") : "",
       eintrag: own.map((part) => part.zeile).join(", "),
     };
@@ -1087,11 +1095,11 @@ function shoppingPage() {
   const data = JSON.parse($("daten").textContent);
   let list, items, removed;
   // A tick counts up to the amount it was set for: whoever needs more has to buy again, whoever needs less does not.
-  // Ticks from before 2026-12-29 hold the amount as text.
+  // "Some more" without an amount changes nothing. Ticks from before 2026-12-29 hold the amount as text.
   function done(item) {
     const bought = list.erledigt[item.schluessel];
     if (typeof bought !== "object") return bought === item.menge;
-    return Object.entries(item.mengen).every(([unit, amount]) => amount <= bought[unit] * 1.000001);
+    return Object.entries(item.bedarf).every(([unit, amount]) => amount <= bought[unit] * 1.000001);
   }
 
   function element(tag, properties, ...children) {
@@ -1107,8 +1115,9 @@ function shoppingPage() {
   function itemRow(item) {
     const box = element("input", { type: "checkbox", checked: done(item) });
     box.addEventListener("change", () => {
-      if (box.checked) list.erledigt[item.schluessel] = item.mengen;
+      if (box.checked) list.erledigt[item.schluessel] = item.bedarf;
       else delete list.erledigt[item.schluessel];
+      tidyTicks();
       saveList(list);
     });
     const text = element("span", {}, element("b", { textContent: item.menge }), ` ${item.name}`);
@@ -1165,15 +1174,20 @@ function shoppingPage() {
           ` ${tin ? tinName(recipe.einheit, tin.size) : recipe.einheit}`), more));
   }
 
+  // What has left the list is no longer in the basket when it returns another day. Returns whether anything changed.
+  function tidyTicks() {
+    if (!Object.keys(list.rezepte).every((slug) => data.rezepte[slug])) return false; // their products are unknown here
+    const before = JSON.stringify([list.erledigt, list.quellen]);
+    const ticked = items.filter((item) => item.schluessel in list.erledigt);
+    list.erledigt = Object.fromEntries(ticked.map(({ schluessel }) => [schluessel, list.erledigt[schluessel]]));
+    list.quellen = Object.fromEntries(ticked.map(({ schluessel, quellen }) => [schluessel, quellen]));
+    return JSON.stringify([list.erledigt, list.quellen]) !== before;
+  }
+
   function show() {
     items = addUp(list, data);
     const slugs = Object.keys(list.rezepte);
-    // What has left the list is no longer in the basket when it returns another day.
-    const gone = Object.keys(list.erledigt).filter((key) => !items.some((item) => item.schluessel === key));
-    if (gone.length && slugs.every((slug) => data.rezepte[slug])) {
-      for (const key of gone) delete list.erledigt[key];
-      saveList(list);
-    }
+    if (tidyTicks()) saveList(list);
     const buy = items.filter((item) => !item.vorrat);
     const stock = items.filter((item) => item.vorrat);
     $("kaufen").replaceChildren(...buy.map(itemRow));

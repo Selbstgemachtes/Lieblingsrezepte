@@ -236,6 +236,9 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   border-radius: .8rem; background: var(--schrift); color: var(--grund);
 }
 .meldung button { flex: none; background: none; color: inherit; font-weight: 700; }
+/* Above running timers */
+#timer-seite:has(li) ~ .meldung { bottom: calc(8.4rem + env(safe-area-inset-bottom)); }
+#timer-seite:has(li + li) ~ .meldung { bottom: calc(12rem + env(safe-area-inset-bottom)); }
 
 /* Cooking mode: readable from the worktop, one step at a time. */
 #kochmodus {

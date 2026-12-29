@@ -65,7 +65,7 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
   - **Title:** the name of the dish, without praise or "schnell". **Intro:** one plain sentence saying what it is.
   - **Ingredient line:** amount, unit, name, details in brackets: `- 2 Möhren (klein)`, `- 50 g Parmesan (fein gerieben)`,
     `- 1 TL Chiliflocken (nach Wunsch)`. Only leading amounts are rescaled. An adjective stays in front only if it makes
-    a different product (`rote Linsen`, `vegane Butter`). Without an amount, write just the name (`- Salz`).
+    a different product (`rote Linsen`, `vegane Butter`, `gemahlene Mandeln`: ground, chopped and whole nuts are bought separately). Without an amount, write just the name (`- Salz`).
     An alternative goes in brackets too, or the shopping list can't add it up: `- 200 g Margarine (oder Butter)`.
   - **Order:** as used, then Salz and Pfeffer, last what is for the tin, frying or decoration, and utensils. Use `###`
     groups for separate parts such as Teig and Belag.

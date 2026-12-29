@@ -26,6 +26,7 @@
     <input id="eintrag" type="text" placeholder="Was fehlt noch?" aria-label="Was fehlt noch?" maxlength="80" autocomplete="off" enterkeyhint="done">
     <ul id="vorschlaege" aria-label="Vorschläge" hidden></ul>
   </form>
+  <p id="zuletzt" role="status"></p>
   <div id="leer" hidden>
     <p>Noch nichts auf der Liste. Oben eintragen, was fehlt, zum Beispiel Klopapier, oder Zutaten aus Rezepten übernehmen:</p>
     <ol class="schritte">
@@ -37,7 +38,7 @@
   </div>
   <div id="inhalt" class="spalten" hidden>
     <section>
-      <ul id="kaufen" class="zutaten"></ul>
+      <div id="kaufen"></div>
       <div id="vorrat-teil">
         <h2>Vorrat prüfen</h2>
         <ul id="vorrat" class="zutaten"></ul>

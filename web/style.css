@@ -250,6 +250,8 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #leer .schritte { margin: .5rem 0 1.5rem; }
 #leer .knopf { max-width: 22rem; }
 .zutaten small { display: block; color: var(--leise); font-size: .95rem; }
+#kaufen section:first-child h3 { margin-top: 0; }
+#zuletzt:not(:empty) { margin-top: .5rem; color: var(--leise); overflow-wrap: anywhere; }
 #vorrat-teil { margin-top: 2rem; }
 #rezepte li { padding: .75rem 0 1rem; }
 .zeile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .25rem; }
@@ -309,13 +311,14 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #dazu, #geschickt, .weg, .entfernen, .meldung, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }
+@media print { .leiste, #dazu, #geschickt, #zuletzt, .weg, .entfernen, .meldung, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }
 /* The shopping list on paper or as a PDF: what is still to buy, on one page if possible. */
 @media print {
   .einkaufsliste .spalten { display: block; margin-top: 1rem; }
-  .einkaufsliste .zutaten { columns: 2; column-gap: 2rem; }
+  .einkaufsliste :is(#kaufen, #vorrat) { columns: 2; column-gap: 2rem; }
+  .einkaufsliste #kaufen h3 { margin: .6rem 0 .2rem; break-after: avoid; }
   .einkaufsliste .zutaten li { break-inside: avoid; }
-  .einkaufsliste .zutaten li:has(:checked) { display: none; }
+  .einkaufsliste .zutaten li:has(:checked), #kaufen section:not(:has(input:not(:checked))) { display: none; }
   .einkaufsliste .zutaten label { padding: .25rem 0; }
   .einkaufsliste :is(#vorrat-teil, #rezepte-teil) { margin-top: 1.25rem; }
   .einkaufsliste h2 { margin-bottom: .4rem; font-size: 1.2rem; break-after: avoid; }

@@ -66,6 +66,7 @@ Ein Satz zum Rezept.
   einzeln formen, füllen oder überziehen, oder mehrere anspruchsvolle Schritte.
 - Die Einkaufsliste zählt Zutaten mit gleichem Namen zusammen. Mehrzahl ("Zwiebel", "Zwiebeln") und andere
   Schreibweisen stehen in `seite.yml` unter `einkaufsliste`. Fehlt eine Mehrzahl, meldet das der Build.
+  Wo etwas im Laden steht, legt `abteilungen` fest. Auch das meldet der Build, wenn es bei einer Zutat fehlt.
   Aus derselben Tabelle nimmt die Rezeptseite das passende Wort, wenn die Menge geändert wird ("1 Ei", "2 Eier").
   Angaben wie "weich", die beim Einkaufen egal sind, stehen dort unter `unwichtig`.
   Dieselben Namen erkennen auch, was jemand selbst auf die Liste schreibt ("2 Zwiebeln"), und werden beim Tippen

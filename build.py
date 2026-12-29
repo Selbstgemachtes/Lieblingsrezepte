@@ -352,6 +352,23 @@ def known_names(data, names, site):
     return found
 
 
+def shop_sections(data, names, site):
+    """For each product the number of its section in the shop."""
+    found = {}
+    for place, products in enumerate(site["einkaufsliste"]["abteilungen"].values()):
+        for name in products:
+            if name.lower() in found:
+                print(f"Hinweis: seite.yml: '{name}' steht unter 'abteilungen' zweimal")
+            found[name.lower()] = place
+    listed = {names["gleich"].get(name, name) for name in site["einkaufsliste"]["vorschlaege"]}
+    listed = {names["einzahl"].get(name, name) for name in listed}
+    used = {item["name"] for recipe in data.values() for item in recipe["zutaten"]} - {"Eigelb", "Eiweiß"}  # bought as eggs
+    for name in sorted((used | listed | set(names["mehrzahl"])) - {"Eigelb", "Eiweiß"}):
+        if name.lower() not in found:
+            print(f"Hinweis: seite.yml: '{name}' fehlt unter 'abteilungen'")
+    return found
+
+
 def shopping_data(recipes, site):
     """Everything the shopping list page needs."""
     names = ingredient_names(site)
@@ -374,7 +391,9 @@ def shopping_data(recipes, site):
             "einheit": str(recipe.get("einheit", "Portionen")), "zutaten": items,
             "form": tin_size(recipe),
         }
+    sections = shop_sections(data, names, site)
     return {
+        "abteilungen": list(site["einkaufsliste"]["abteilungen"]), "abteilung": sections,
         "einheiten": UNIT_FORMS | OWN_UNIT_FORMS, "formen": TIN_SIZES, "rezepte": data,
         "namen": known_names(data, names, site), "eigeneEinheiten": {word.lower(): unit for word, unit in OWN_UNITS.items()},
         "vorschlaege": site["einkaufsliste"]["vorschlaege"],

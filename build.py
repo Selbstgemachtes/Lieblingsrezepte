@@ -17,7 +17,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
-ASSETS = ("style.css", "app.js", "modus.js", "logo.svg", "logo.png")
+ASSETS = ("style.css", "app.js", "modus.js", "logo.svg", "logo-rund.png", "logo.png")
 QUICK_MINUTES = 30
 TIN_SIZES = (20, 24, 26, 28)  # Springform diameters to choose from, in cm
 TIN = re.compile(r"^Springform \(Ø (\d+) cm\)$")

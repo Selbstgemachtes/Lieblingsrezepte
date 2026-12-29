@@ -143,7 +143,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .rezept main { padding-bottom: 7rem; }
 .rezept header { padding-bottom: 1.25rem; border-image: conic-gradient(var(--ton) 0 0) fill 0 / 0 / 50vh 100vw 0 100vw; }
 .rezept h1 { color: var(--tief); }
-.einkaufsliste h1 { padding-top: calc(1.25rem + env(safe-area-inset-top)); }
+:is(.einkaufsliste, .zuhause) h1 { padding-top: calc(1.25rem + env(safe-area-inset-top)); }
 .rezept header p { margin-top: .5rem; }
 .daten { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .6rem; font-weight: 600; }
 .rezept .foto { display: block; width: 100%; height: min(60vw, 24rem); object-fit: cover; margin-top: 1rem; border-radius: 1.1rem; }
@@ -195,7 +195,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .leiste > * { pointer-events: auto; }
 .knopf { display: flex; align-items: center; justify-content: center; }
 .knopf, .leiste button, #weiter { min-height: 3.25rem; background: var(--knopf); color: #fff; }
-.start .leiste .knopf { min-width: 13rem; }
+.start .leiste .knopf { flex: 0 1 13rem; padding: 0 .75rem; }
 .leiste .leise { background: var(--feld); color: var(--schrift); }
 .rezept .leiste > * { flex: 1 1 auto; min-width: 0; max-width: 18rem; padding: 0; font-size: min(1rem, 4.5vw); } /* all three fit with large text, too */
 .rezept .leiste .pfeil { flex: none; width: 3.25rem; }
@@ -216,6 +216,16 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 }
 #vorschlaege button { width: 100%; padding: .3rem .7rem; overflow-wrap: anywhere; background: none; color: var(--schrift); font-weight: 400; text-align: left; }
 #vorschlaege button:is(:hover, :focus-visible) { background: var(--blass); }
+/* What is there (web/zuhause.html) */
+#da { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+#da button { display: flex; align-items: center; gap: .5rem; max-width: 100%; border-radius: 2rem; background: var(--blass); color: var(--marke); overflow-wrap: anywhere; white-space: normal; text-align: left; }
+#da span { font-size: 1.3rem; font-weight: 400; }
+.zuhause #leeren { width: auto; margin: 0; padding: 0; background: none; color: var(--leise); font-weight: 500; }
+#ohne:not(:empty) { margin-bottom: .75rem; color: var(--leise); }
+.zuhause .reiter { margin-top: .5rem; }
+.zuhause .karte .text { grid-column: 1 / -1; }
+.zuhause .karte .text > span + span { margin-top: .25rem; }
+#mehr { width: 100%; }
 .eigen { display: flex; align-items: center; }
 .eigen label { flex: 1; min-width: 0; }
 .eigen span { min-width: 0; overflow-wrap: anywhere; }

@@ -353,7 +353,7 @@ def known_names(data, names, site):
 
 
 def shopping_data(recipes, site):
-    """Everything the shopping list page needs, as JSON for a script element."""
+    """Everything the shopping list page needs."""
     names = ingredient_names(site)
     data = {}
     for recipe in recipes:
@@ -374,12 +374,38 @@ def shopping_data(recipes, site):
             "einheit": str(recipe.get("einheit", "Portionen")), "zutaten": items,
             "form": tin_size(recipe),
         }
-    text = json.dumps({
+    return {
         "einheiten": UNIT_FORMS | OWN_UNIT_FORMS, "formen": TIN_SIZES, "rezepte": data,
         "namen": known_names(data, names, site), "eigeneEinheiten": {word.lower(): unit for word, unit in OWN_UNITS.items()},
         "vorschlaege": site["einkaufsliste"]["vorschlaege"],
-    }, ensure_ascii=False)
-    return text.replace("<", "\\u003c")
+    }
+
+
+def home_data(shopping, recipes, site):
+    """What the page "Kochen, was da ist" needs: the data of the shopping list and more about each recipe."""
+    more = {
+        recipe["slug"]: {
+            "zeit": recipe["zeit"], "kategorie": recipe["kategorie"], "farbe": site["kategorien"][recipe["kategorie"]],
+            "vegetarisch": "vegetarisch" in recipe["tags"],
+            "text": f"{duration(recipe['zeit'])}{f' + {wait}' if (wait := recipe.get('wartezeit')) else ''} · {recipe['aufwand']}",
+        } for recipe in recipes
+    }
+    also = site.get("passt_auch") or {}
+    used = {item["name"] for recipe in shopping["rezepte"].values() for item in recipe["zutaten"]}
+    for name in sorted({name for names in also.values() for name in names} - used):
+        print(f"Hinweis: seite.yml: '{name}' unter 'passt_auch' kommt in keinem Rezept vor")
+    left_over = (site.get("reste") or {}).get("bleibt") or {}  # whoever types these in wants to use them up
+    return shopping | {
+        "rezepte": {slug: recipe | more[slug] for slug, recipe in shopping["rezepte"].items()},
+        "vorschlaege": list(also),
+        "passtAuch": {name.lower(): names for name, names in also.items()},
+        "grundzutaten": site.get("grundzutaten") or [],
+        "alltaeglich": [name for name in site.get("alltaeglich") or [] if name not in left_over],
+    }
+
+
+def script_json(data):
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
 def split_step(text):
@@ -782,10 +808,12 @@ def main():
         reiter=tabs,
         karten="\n".join(card(recipe, categories[recipe["kategorie"]], site, place, position) for place, _, position, recipe in cards),
     ), encoding="utf-8")
-    shopping = Template((ROOT / "web/einkaufsliste.html").read_text(encoding="utf-8"))
-    (OUT / "einkaufsliste.html").write_text(shopping.substitute(
-        version=version, seite=html.escape(site["titel"]), daten=shopping_data(recipes, site),
-    ), encoding="utf-8")
+    shopping = shopping_data(recipes, site)
+    for name, data in (("einkaufsliste.html", shopping), ("zuhause.html", home_data(shopping, recipes, site))):
+        template = Template((ROOT / "web" / name).read_text(encoding="utf-8"))
+        (OUT / name).write_text(template.substitute(
+            version=version, seite=html.escape(site["titel"]), reiter=tabs, daten=script_json(data),
+        ), encoding="utf-8")
     (OUT / "einsendungen.json").write_text(json.dumps(submissions(recipes), ensure_ascii=False), encoding="utf-8")
     offline_copy(version)
     print(f"{len(recipes)} Rezepte gebaut: {OUT.name}/index.html")

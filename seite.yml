@@ -160,6 +160,26 @@ suche:
   Pilze: [Champignons]
   Plätzchen: [Kekse]
 
+# Für "Kochen, was da ist": Wer das Linke hat, kann damit auch Rezepte kochen, in denen das Rechte steht.
+# Ganze Wörter findet die Seite selbst, zum Beispiel "grüne Bohnen" bei Bohnen.
+passt_auch:
+  Ei: [Eigelb, Eiweiß]
+  Hackfleisch: [Rinderhackfleisch, Schweinehackfleisch]
+  Käse: [Brie, Emmentaler, Feta, Gouda, Mozzarella]
+  Kürbis: [Muskatkürbis]
+  Lachs: [Räucherlachs]
+  Limette: [Limettensaft]
+  Nüsse: [gemahlene Haselnüsse, Haselnüsse, Walnusskerne]
+  Orange: [Orangensaft, Orangenschale]
+  Schinken: [Kochschinken]
+  Schokolade: [Vollmilchkuvertüre, Zartbitterschokolade]
+  Walnüsse: [Gehackte Nüsse, Walnusskerne]
+  Zitrone: [Biozitrone, Zitronensaft]
+  Biozitrone: [Zitronensaft]
+  Zwiebel: [Gemüsezwiebel, Schalotte]
+  Gemüsezwiebel: [Zwiebel]
+  Schalotte: [Zwiebel]
+
 # Stehen auf den Kacheln der Startseite nur, wenn ein Rezept sonst wenig Zutaten hat: sie sagen kaum etwas über das Gericht.
 alltaeglich: [Mehl, Zucker, Puderzucker, Vanillezucker, Backpulver, Butter, Margarine, Milch, Ei, Eigelb, Eiweiß,
   Mineralwasser, Zwiebel, Knoblauchzehe]

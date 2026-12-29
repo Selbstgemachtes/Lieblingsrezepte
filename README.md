@@ -76,6 +76,8 @@ Ein Satz zum Rezept.
   `seite.yml` unter `alltaeglich`. Unter `suche` stehen andere Wörter für dasselbe, etwa "Porree" für "Lauch".
 - "Kochen, was da ist" (`web/zuhause.html`) findet Rezepte zu ein paar Zutaten. Was zusätzlich passt, etwa Gouda bei "Käse",
   steht in `seite.yml` unter `passt_auch`. Ganze Wörter wie "grüne Bohnen" bei "Bohnen" findet die Seite selbst.
+  Wörter, die sie überlesen soll ("Rest Sahne"), stehen unter `nebensache`. Mehrere Zutaten auf einmal gehen auch,
+  mit Komma oder "und" dazwischen.
 - Die Zeile "Reste" unter einem Rezept (z. B. "Eiweiß übrig?") entsteht von selbst aus den Zutaten. Sie erscheint nur,
   wenn ein anderes Rezept den Rest braucht. Was als Rest zählt, steht in `seite.yml` unter `reste`.
 - Nach dem ersten Besuch funktioniert die Seite auch ohne Internet: `web/sw.js` legt alle Seiten im Browser ab, nur Fotos

@@ -41,6 +41,7 @@ einkaufsliste:
     Blumenkohl: Blumenkohle
     Brot: Brote
     Brötchen: Brötchen
+    Chilischote: Chilischoten
     Clementine: Clementinen
     Croissant: Croissants
     Ei: Eier
@@ -59,6 +60,7 @@ einkaufsliste:
     Kohlrabi: Kohlrabi
     Kopfsalat: Kopfsalate
     Kürbis: Kürbisse
+    Lauchzwiebel: Lauchzwiebeln
     Limette: Limetten
     Mango: Mangos
     Melone: Melonen
@@ -67,6 +69,7 @@ einkaufsliste:
     Oblate: Oblaten
     Orange: Orangen
     Paprika: Paprika
+    Pastinake: Pastinaken
     Pfirsich: Pfirsiche
     Pflaume: Pflaumen
     Schalotte: Schalotten
@@ -120,6 +123,29 @@ einkaufsliste:
     Salatgurke: Gurke
     saure Sahne: Sauerrahm
     Sojasoße: Sojasauce
+    Aprikosenkonfitüre: Aprikosenmarmelade
+    Backkakao: Kakao
+    Curry: Currypulver
+    Fetakäse: Feta
+    Fischsoße: Fischsauce
+    Gehacktes: Hackfleisch
+    gekochter Schinken: Kochschinken
+    geräucherter Lachs: Räucherlachs
+    gemischtes Hack: gemischtes Hackfleisch
+    grünes Pesto: Basilikumpesto
+    Kokosflocken: Kokosraspeln
+    Konfitüre: Marmelade
+    Mayo: Mayonnaise
+    Paprikaschote: Paprika
+    Paprikaschoten: Paprika
+    Rinderhack: Rinderhackfleisch
+    Schoko: Schokolade
+    Schweinehack: Schweinehackfleisch
+    Sprudel: Mineralwasser
+    Stärke: Speisestärke
+    Walnuss: Walnüsse
+    Weizenmehl: Mehl
+    Zucchinis: Zucchini
     Toastbrot: Toast
     Toilettenpapier: Klopapier
   # Angaben in Klammern, die beim Kochen zählen, aber nicht beim Einkaufen.
@@ -155,49 +181,100 @@ suche:
   Frikadellen: [Buletten]
   Lauch: [Porree]
   Mandel: [Mandeln]
-  Möhre: [Karotte, Karotten]
+  Möhre: [Karotte, Karotten, Mohrrübe, Mohrrüben]
   Pfannkuchen: [Eierkuchen]
-  Pilze: [Champignons]
+  Pilze: [Champignon, Champignons]
   Plätzchen: [Kekse]
 
 # Für "Kochen, was da ist": Wer das Linke hat, kann damit auch Rezepte kochen, in denen das Rechte steht.
 # Ganze Wörter findet die Seite selbst, zum Beispiel "grüne Bohnen" bei Bohnen.
 passt_auch:
+  Apfelessig: [Obstessig]
   Aufschnitt: [Kochschinken, Salami]
   Bacon: [Speck]
   Beeren: [Stachelbeeren]
   Biozitrone: [Zitronensaft]
+  brauner Zucker: [Zucker]
   Brötchen: [Aufbackbrötchen]
   Brühe: [Gemüsebrühe]
+  Brühwürfel: [Gemüsebrühe]
+  Butter: [Margarine]
+  Butternut: [Muskatkürbis]
+  Camembert: [Brie]
   Chili: [Chiliflocken, Thai-Chili]
+  Chilischote: [Chiliflocken, Thai-Chili]
+  Crème fraîche: [Sauerrahm, Schmand]
+  Dinkelmehl: [Mehl]
+  Dosentomaten: [stückige Tomaten]
   Ei: [Eigelb, Eiweiß]
   Ente: [Entenbrustfilet]
+  Entenbrust: [Entenbrustfilet]
   Essig: [Obstessig, Reisessig]
   Fisch: [Räucherlachs]
   Fleisch: [Entenbrustfilet, gemischtes Hackfleisch, Rinderhackfleisch, Schweinehackfleisch]
+  Fond: [Kalbsfond]
+  gehackte Tomaten: [stückige Tomaten]
+  gemischtes Hackfleisch: [Rinderhackfleisch, Schweinehackfleisch]
   Gemüsezwiebel: [Zwiebel]
   Hack: [gemischtes Hackfleisch, Rinderhackfleisch, Schweinehackfleisch]
-  Hackfleisch: [Rinderhackfleisch, Schweinehackfleisch]
+  Hackfleisch: [gemischtes Hackfleisch, Rinderhackfleisch, Schweinehackfleisch]
+  Hafermilch: [Milch]
   Hefe: [Trockenhefe]
+  Hirtenkäse: [Feta]
+  Hokkaido: [Muskatkürbis]
+  Hokkaidokürbis: [Muskatkürbis]
+  Hühnerbrühe: [Gemüsebrühe]
   Käse: [Brie, Emmentaler, Feta, Gouda, Mozzarella]
   Kohl: [Blumenkohl, Weißkohl]
   Kürbis: [Muskatkürbis]
-  Kuvertüre: [Vollmilchkuvertüre, Zartbitterschokolade]
+  Kürbiskerne: [Saaten]
+  Kuvertüre: [Schokolade, Vollmilchkuvertüre, Zartbitterschokolade]
   Lachs: [Räucherlachs]
+  Lauchzwiebel: [Frühlingszwiebel]
+  Leinsamen: [Saaten]
   Limette: [Limettensaft]
+  Magerquark: [Quark]
   Mandeln: [Mandelblättchen]
   Marmelade: [Aprikosenmarmelade]
+  Naturjoghurt: [veganer Joghurt]
   Nudeln: [Glasnudeln]
   Nüsse: [gemahlene Haselnüsse, Haselnüsse, Walnusskerne]
   Orange: [Orangensaft, Orangenschale]
+  passierte Tomaten: [stückige Tomaten]
   Pesto: [Basilikumpesto]
+  Preiselbeeren: [Cranberrysauce]
+  Puddingpulver: [Vanillepuddingpulver]
+  Räuchertofu: [Tofu]
+  Reibekäse: [Emmentaler, Gouda]
+  Rinderhackfleisch: [gemischtes Hackfleisch]
+  Rohrzucker: [Zucker]
+  Schafskäse: [Feta]
   Schalotte: [Zwiebel]
   Schinken: [Kochschinken]
+  Schmand: [Crème fraîche, Sauerrahm]
   Schokolade: [Vollmilchkuvertüre, Zartbitterschokolade]
+  Schweinehackfleisch: [gemischtes Hackfleisch]
+  Sesam: [Saaten]
+  Sonnenblumenkerne: [Saaten]
+  Speckwürfel: [Speck]
+  Speisequark: [Quark]
+  Spitzkohl: [Weißkohl]
+  Vanille: [Vanilleschote]
+  Vollkornmehl: [Dinkelvollkornmehl]
+  Vollmilch: [Milch]
+  Vollmilchschokolade: [Schokolade, Vollmilchkuvertüre]
   Walnüsse: [Gehackte Nüsse, Walnusskerne]
+  Wodka: [Korn]
   Wurst: [Kochschinken, Salami]
+  Zartbitterschokolade: [Schokolade]
   Zitrone: [Biozitrone, Zitronensaft]
   Zwiebel: [Gemüsezwiebel, Schalotte]
+
+# Wörter, die "Kochen, was da ist" überliest: "Rest Sahne" ist Sahne.
+nebensache: [Rest, Reste, vom, von, aus, dem, der, die, ein, eine, einen, paar, etwas, wenig, viel, viele, übrig, übrige, noch,
+  halb, halbe, halber, halbes, offen, offene, offener, offenes, angebrochen, angebrochene, angebrochener, angebrochenes,
+  frisch, frische, frischer, frisches, reif, reife, reifer, klein, kleine, kleiner, groß, große, großer, gerieben,
+  geriebene, geriebener, tiefgekühlt, tiefgekühlte, tiefgekühlter, TK, Kühlregal, Kühlschrank, Dose, Glas, Packung]
 
 # Stehen auf den Kacheln der Startseite nur, wenn ein Rezept sonst wenig Zutaten hat: sie sagen kaum etwas über das Gericht.
 alltaeglich: [Mehl, Zucker, Puderzucker, Vanillezucker, Backpulver, Butter, Margarine, Milch, Ei, Eigelb, Eiweiß,

@@ -5,7 +5,7 @@ zeit: 20
 aufwand: einfach
 portionen: 4
 einheit: Liter
-wartezeit: 12 Std. abkühlen und kühlen
+wartezeit: 12 Std. kühlen
 tags: [vegetarisch]
 gekocht: true
 ---

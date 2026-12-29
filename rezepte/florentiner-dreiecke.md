@@ -5,7 +5,7 @@ zeit: 80
 aufwand: aufwendig
 portionen: 70
 einheit: Stück
-wartezeit: 1 Std. 30 Min. kühlen und abkühlen
+wartezeit: 1 Std. 30 Min. kühlen
 tags: [vegetarisch, Weihnachten]
 frage: Hatten die Dreiecke eine gute Größe?
 ---

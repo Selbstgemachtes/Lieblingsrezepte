@@ -275,15 +275,23 @@ function onSwipe(action) {
 }
 
 // Words that contain a shorter one by chance: "Lauch" is not in garlic, and "Wein" not in pork.
-const notInside = { lauch: /knoblauch/g, reis: /[dkp]reis/g, wein: /schwein/g };
+// Fish sauce is no fish, and chopped nuts are no mince.
+const notInside = { lauch: /knoblauch/g, reis: /[dkp]reis/g, wein: /schwein/g, fisch: /fischsauce/g, hack: /gehackt/g };
 
 // A word counts from its beginning. Four letters or more may also stand inside it: "fleisch" finds "Hackfleisch".
 // "Ei" must be a word of its own, because "ein" and "einfach" are everywhere.
 function findsWord(text, term) {
-  if (` ${text} `.replace(/[^\p{L}\d]+/gu, " ").includes(term === "ei" ? " ei " : ` ${term}`)) return true;
-  if (term.length < 4) return false;
   const trap = Object.keys(notInside).find((word) => word.startsWith(term));
-  return (trap ? text.replace(notInside[trap], " ") : text).includes(term);
+  const left = trap ? text.replace(notInside[trap], " ") : text;
+  if (` ${left} `.replace(/[^\p{L}\d]+/gu, " ").includes(/\bei$/.test(term) ? ` ${term} ` : ` ${term}`)) return true;
+  return term.length > 3 && !term.includes(" ") && left.includes(term);
+}
+
+// "ohne Ei" stays together. It finds only recipes that say so themselves: a list of everything without eggs would
+// look like a promise to people with an allergy, and the site can't keep it.
+function searchTerms(typed) {
+  const words = typed.normalize("NFC").toLowerCase().replaceAll("ß", "ss").split(/[^\p{L}\d]+/u).filter(Boolean).join(" ");
+  return words.replace(/\bohne eiern?\b/g, "ohne ei").match(/\bohne \S+|\S+/g) ?? [];
 }
 
 function startPage() {
@@ -315,7 +323,7 @@ function startPage() {
   }
 
   function update() {
-    const terms = input.value.normalize("NFC").toLowerCase().replaceAll("ß", "ss").split(/[^\p{L}\d]+/u).filter(Boolean);
+    const terms = searchTerms(input.value);
     let count = 0;
     for (const card of cards) {
       const hit = (!vegetarian || card.dataset.vegetarisch === "true")
@@ -696,6 +704,7 @@ function kitchenTimers(recipe, screenOn) {
 
   function show() {
     list.hidden = !timers.length;
+    if ($("klingelt")) $("klingelt").hidden = !timers.length;
     list.replaceChildren(...timers.map((timer) => {
       const row = document.createElement("li");
       row.innerHTML = '<span></span><b role="timer"></b><button type="button" class="mehr">+1 Min.</button>'
@@ -1438,12 +1447,16 @@ function homePage() {
       const there = recipe.zutaten.map((item) => found.some((product) => usedBy(product, item)));
       const names = recipe.zutaten.filter((item, index) => !there[index] && !item.wunsch && !data.grundzutaten.includes(item.name));
       const missing = [...new Map(names.map((item) => [item.name, item])).values()];
+      const main = found.filter(({ name }) => !everyday(name)).length;
+      const special = missing.filter(({ name }) => !everyday(name));
+      const common = missing.filter(({ name }) => everyday(name));
       return {
-        recipe, there, main: found.filter(({ name }) => !everyday(name)).length, count: found.length,
-        missing: [...missing.filter(({ name }) => !everyday(name)), ...missing.filter(({ name }) => everyday(name))],
+        recipe, there, main, count: found.length, missing: [...special, ...common],
+        // One more thing used up is worth buying up to four others. Flour or eggs are often there anyway.
+        effort: special.length + common.length / 2 - 4 * main - (found.length - main),
       };
     }).filter(({ count }) => count)
-      .sort((a, b) => b.main - a.main || b.count - a.count || a.missing.length - b.missing.length || a.recipe.zeit - b.recipe.zeit);
+      .sort((a, b) => (b.main > 0) - (a.main > 0) || a.effort - b.effort || b.count - a.count || a.recipe.zeit - b.recipe.zeit);
   }
 
   function card({ recipe, there, missing }) {

@@ -528,7 +528,7 @@ def newest_first():
     return places
 
 
-def card(recipe, colour, site, place):
+def card(recipe, colour, site, place, position):
     ingredients = [text for kind, text in recipe["Zutaten"] if kind == "item"]
     items = [shopping_item(text, False, ingredient_names(site)) for text in ingredients]
     both = [item[form] for item in items for form in ("name", "mehrzahl")]  # "Zwiebeln" also finds "1 Zwiebel"
@@ -540,7 +540,7 @@ def card(recipe, colour, site, place):
     count = count_ingredients(recipe, site)
     return (
         f'<li class="karte" style="--k:{colour}" data-kategorie="{html.escape(recipe["kategorie"])}" '
-        f'data-vegetarisch="{str("vegetarisch" in recipe["tags"]).lower()}" data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" data-neueste="{place}" '
+        f'data-vegetarisch="{str("vegetarisch" in recipe["tags"]).lower()}" data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" data-neueste="{place}" data-name="{position}" '
         f'data-tags="{html.escape(" ".join(recipe["tags"]).lower())}" '
         f'data-suche="{html.escape(search_text(words))}"><a href="rezepte/{recipe["slug"]}.html">'
         f'<strong>{html.escape(recipe["titel"])}</strong>{picture(recipe, "")}<span class="text">'
@@ -719,6 +719,10 @@ def main():
         for name, colour in categories.items() if name in used
     )
     places = newest_first()
+    # Newest first, like the page sorts them, so that nothing jumps when it opens.
+    cards = sorted(
+        (places.get(recipe["slug"], 0), recipe["zeit"], position, recipe) for position, recipe in enumerate(recipes)
+    )
     index = Template((ROOT / "web/index.html").read_text(encoding="utf-8"))
     (OUT / "index.html").write_text(index.substitute(
         version=version,
@@ -728,7 +732,7 @@ def main():
         ueberschrift=heading_html(site),
         untertitel=html.escape(site["untertitel"]),
         reiter=tabs,
-        karten="\n".join(card(recipe, categories[recipe["kategorie"]], site, places.get(recipe["slug"], 0)) for recipe in recipes),
+        karten="\n".join(card(recipe, categories[recipe["kategorie"]], site, place, position) for place, _, position, recipe in cards),
     ), encoding="utf-8")
     shopping = Template((ROOT / "web/einkaufsliste.html").read_text(encoding="utf-8"))
     (OUT / "einkaufsliste.html").write_text(shopping.substitute(

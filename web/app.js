@@ -290,14 +290,15 @@ function startPage() {
   let category = params.get("k") || "";
   if (!tabs.some((tab) => tab.dataset.kategorie === category)) category = "";
   input.value = params.get("q") || "";
-  sorting.value = params.get("s") || "";
-  if (sorting.selectedIndex < 0) sorting.value = "";
+  const newest = "neueste"; // the order the cards arrive in
+  sorting.value = params.get("s") || newest;
+  if (sorting.selectedIndex < 0) sorting.value = newest;
 
-  // The cards arrive in alphabetical order. Equal ones are sorted by time, then by name.
+  // Equal ones are sorted by time, then by name.
   function sort() {
     const key = sorting.value;
-    const sorted = key ? [...cards].sort((a, b) => a.dataset[key] - b.dataset[key] || a.dataset.zeit - b.dataset.zeit) : cards;
-    document.querySelector(".karten").append(...sorted);
+    cards.sort((a, b) => a.dataset[key] - b.dataset[key] || a.dataset.zeit - b.dataset.zeit || a.dataset.name - b.dataset.name);
+    document.querySelector(".karten").append(...cards);
     for (const count of document.querySelectorAll(".zutatenzahl")) count.hidden = key !== "zutaten";
   }
 
@@ -322,7 +323,7 @@ function startPage() {
     const query = new URLSearchParams();
     if (input.value.trim()) query.set("q", input.value.trim());
     if (category) query.set("k", category);
-    if (sorting.value) query.set("s", sorting.value);
+    if (sorting.value !== newest) query.set("s", sorting.value);
     history.replaceState(history.state, "", query.size ? `?${query}` : location.pathname);
   }
 
@@ -370,7 +371,7 @@ function startPage() {
     announceRecipes(cards, () => {
       input.value = "";
       category = "";
-      sorting.value = "neueste";
+      sorting.value = newest;
       sort();
       update();
       scrollTo(0, listTop());

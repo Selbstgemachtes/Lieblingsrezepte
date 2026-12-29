@@ -1,0 +1,7 @@
+{
+  "name": "Lieblingsrezepte",
+  "icons": [
+    { "src": "logo-voll.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "logo-rund.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

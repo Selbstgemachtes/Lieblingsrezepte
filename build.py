@@ -512,8 +512,7 @@ def ingredients_html(recipe, names):
             parts.append('<ul class="zutaten">')
             is_open = True
         key = next(keys)
-        name = shopping_item(text, False, names)["name"]
-        line = f' data-zeile="{html.escape(key)}" data-artikel="{html.escape(name)}"' if key else ""
+        line = f' data-zeile="{html.escape(key)}"' if key else ""
         parts.append(f'<li><label><input type="checkbox" autocomplete="off"{line}>{ingredient(text)}</label></li>')
     return "\n".join(parts) + "</ul>"
 

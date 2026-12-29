@@ -1,7 +1,7 @@
 titel: Lieblingsrezepte
 # Anfang des Titels, der auf der Startseite grün und fett steht.
 titel_betont: Lieblings
-untertitel: Was bei uns immer wieder auf den Tisch kommt
+untertitel: Rezepte zum Ausprobieren und Wiederkochen
 
 # Adresse des Formulars hinter "Rezept einsenden".
 einsenden: "https://tally.so/r/Z9JqD0"
@@ -179,6 +179,7 @@ einkaufsliste:
 suche:
   Desserts: [Nachtisch, Nachspeise]
   Frikadellen: [Buletten]
+  Lachs: [Fisch]
   Lauch: [Porree]
   Mandel: [Mandeln]
   Möhre: [Karotte, Karotten, Mohrrübe, Mohrrüben]
@@ -237,7 +238,6 @@ passt_auch:
   Mandeln: [Mandelblättchen]
   Marmelade: [Aprikosenmarmelade]
   Naturjoghurt: [veganer Joghurt]
-  Nudeln: [Glasnudeln]
   Nüsse: [gemahlene Haselnüsse, Haselnüsse, Walnusskerne]
   Orange: [Orangensaft, Orangenschale]
   passierte Tomaten: [stückige Tomaten]

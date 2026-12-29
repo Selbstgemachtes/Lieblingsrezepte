@@ -1233,22 +1233,35 @@ function shoppingPage() {
 
   const typed = () => $("eintrag").value.trim().replace(/\s+/g, " ");
   const suggest = suggestions(data);
-  function showSuggestions(lines) {
-    $("vorschlaege").replaceChildren(...lines.map((line) => {
-      const button = element("button", { type: "button" }, line);
+  const products = new Set([...Object.keys(data.namen), ...data.vorschlaege.map((name) => name.toLowerCase())]);
+  // The typed text itself is always among the entries, so that everything is added in the same way: by a tap on it.
+  function showSuggestions() {
+    const text = typed();
+    const lines = suggest(text);
+    const entry = (line, label = line) => {
+      const button = element("button", { type: "button" }, label);
       button.addEventListener("click", () => addOwn(line));
       return element("li", {}, button);
-    }));
-    $("vorschlaege").hidden = !lines.length;
+    };
+    const entries = lines.map((line) => entry(line));
+    if (text && !lines.some((line) => line.toLowerCase() === text.toLowerCase())) {
+      if (products.has(readOwn(text, data).text.toLowerCase())) entries.unshift(entry(text));
+      else entries.push(entry(text, `„${text}“ hinzufügen`));
+    }
+    $("vorschlaege").replaceChildren(...entries);
+    $("vorschlaege").hidden = !entries.length;
   }
-  $("eintrag").addEventListener("input", () => showSuggestions(suggest(typed())));
-  $("eintrag").addEventListener("focus", () => showSuggestions(suggest(typed())));
+  function hideSuggestions() {
+    $("vorschlaege").hidden = true;
+  }
+  $("eintrag").addEventListener("input", showSuggestions);
+  $("eintrag").addEventListener("focus", showSuggestions);
   $("vorschlaege").addEventListener("mousedown", (event) => event.preventDefault()); // keeps the keyboard open
-  $("dazu").addEventListener("focusout", (event) => { if (!$("dazu").contains(event.relatedTarget)) showSuggestions([]); });
+  $("dazu").addEventListener("focusout", (event) => { if (!$("dazu").contains(event.relatedTarget)) hideSuggestions(); });
   $("dazu").addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       $("eintrag").focus();
-      showSuggestions([]);
+      hideSuggestions();
     }
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
     if (!step || $("vorschlaege").hidden) return;
@@ -1264,7 +1277,7 @@ function shoppingPage() {
   function addOwn(line) {
     $("eintrag").value = "";
     $("eintrag").focus(); // ready for the next one
-    showSuggestions([]);
+    hideSuggestions();
     if (!line) return;
     const part = readOwn(line, data);
     const before = items.find((item) => item.schluessel === part.name);

@@ -1132,6 +1132,33 @@ function addUp(list, data) {
   }).sort((a, b) => (a.platz ?? Infinity) - (b.platz ?? Infinity) || a.name.localeCompare(b.name, "de"));
 }
 
+// A link that carries the whole list, so that somebody else can tick it off on their phone. It holds a copy: later
+// changes stay on each phone. What follows the # is never sent to a server.
+function listLink(list, done) {
+  const content = JSON.stringify([list.rezepte, list.vorhanden, list.eigene, done]);
+  const code = btoa(String.fromCharCode(...new TextEncoder().encode(content)));
+  const safe = code.replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+  return `${location.origin}${location.pathname}#liste=${safe}&v=1`; // a "-" at the end would not be part of the link in chats
+}
+
+// Reads such a link. Returns null without one, and false if it is damaged. Anyone can write a link, so nothing is taken on trust.
+function sentList() {
+  if (!location.hash.startsWith("#liste=")) return null;
+  try {
+    const [, code] = location.hash.match(/^#liste=([\w-]+)&v=1$/);
+    const bytes = Uint8Array.from(atob(code.replaceAll("-", "+").replaceAll("_", "/")), (sign) => sign.charCodeAt(0));
+    const [rezepte, vorhanden, eigene, erledigt] = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    const lines = (value, longest = 200) => (Array.isArray(value) ? value : [])
+      .filter((line) => typeof line === "string" && line.trim() && line.length <= longest).slice(0, 300);
+    const recipes = Object.entries(rezepte).filter(([slug, portions]) => /^[a-z\d-]{1,100}$/.test(slug) && portions > 0 && portions <= 1000);
+    const there = recipes.map(([slug]) => [slug, lines(vorhanden?.[slug])]).filter(([, found]) => found.length);
+    const list = {
+      ...emptyList(), rezepte: Object.fromEntries(recipes), vorhanden: Object.fromEntries(there), eigene: lines(eigene, 80),
+    };
+    return recipes.length || list.eigene.length ? { list, done: lines(erledigt) } : false;
+  } catch { return false; }
+}
+
 function element(tag, properties, ...children) {
   const node = Object.assign(document.createElement(tag), properties);
   node.append(...children);
@@ -1354,7 +1381,8 @@ function shoppingPage() {
     const lines = (stock) => items.filter((item) => item.vorrat === stock && !done(item))
       .map((item) => `- ${item.menge} ${item.name}`.replace("  ", " ") + (item.hinweis ? ` (${item.hinweis})` : ""));
     const stock = lines(true);
-    return ["Einkaufsliste", ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : [])].join("\n");
+    const link = listLink(list, items.filter(done).map((item) => item.schluessel));
+    return ["Einkaufsliste", ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : []), "", "Zum Abhaken öffnen:", link].join("\n");
   }
   async function copy() {
     let result = "Kopiert";
@@ -1369,8 +1397,45 @@ function shoppingPage() {
     try { await navigator.share({ text: listText() }); } catch (error) { if (error.name !== "AbortError") copy(); }
   });
 
+  // A list from somebody else is added to the one here, but only when asked to. Doing it twice changes nothing.
+  function addSent({ list: sent, done: ticked }) {
+    const bought = addUp(sent, data).filter((item) => ticked.includes(item.schluessel));
+    for (const slug of Object.keys(sent.rezepte)) delete list.vorhanden[slug];
+    Object.assign(list.rezepte, sent.rezepte);
+    Object.assign(list.vorhanden, sent.vorhanden);
+    const known = list.eigene.map((line) => line.toLowerCase());
+    list.eigene.push(...sent.eigene.filter((line) => !known.includes(line.toLowerCase())));
+    for (const { schluessel, bedarf } of bought) list.erledigt[schluessel] ??= bedarf;
+  }
+  function showSent() {
+    const sent = sentList();
+    $("geschickt").hidden = sent === null;
+    if (sent === null) return;
+    const count = (number, one, many) => (number ? [`${number} ${number === 1 ? one : many}`] : []);
+    const full = Object.keys(list.rezepte).length + list.eigene.length > 0;
+    $("geschickt").querySelector("p").textContent = sent
+      ? `Darauf: ${[...count(Object.keys(sent.list.rezepte).length, "Rezept", "Rezepte"), ...count(sent.list.eigene.length, "eigener Eintrag", "eigene Einträge")].join(" und ")}.${full ? " Sie kommt zu deiner Liste dazu." : ""}`
+      : "Der Link ist unvollständig. Lass ihn dir bitte noch einmal schicken.";
+    $("uebernehmen").hidden = !sent;
+    $("ablehnen").textContent = sent ? "Nein danke" : "OK";
+  }
+  function closeSent() {
+    history.replaceState(history.state, "", location.pathname);
+    showSent();
+  }
+  $("uebernehmen").addEventListener("click", () => {
+    addSent(sentList());
+    saveList(list);
+    $("meldung").hidden = true; // undoing something older would mix with the new list
+    show();
+    closeSent();
+  });
+  $("ablehnen").addEventListener("click", closeSent);
+  window.addEventListener("hashchange", showSent);
+
   load();
-  onListChange(load);
+  showSent();
+  onListChange(() => { load(); showSent(); });
 }
 
 // What somebody has at home, as typed in. Stays until it is removed.

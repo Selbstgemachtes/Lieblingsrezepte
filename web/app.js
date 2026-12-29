@@ -480,7 +480,7 @@ function recipePage() {
     tin = nextTin;
     portions = tin ? count * (tin / originalTin) ** 2 : count;
     $("portionen").textContent = formatAmount(count);
-    $("einheit").textContent = unitName(tin ? tinName(unit, tin) : unit, count);
+    $("einheit").textContent = unitName(unit, count);
     for (const amount of document.querySelectorAll("[data-menge]")) {
       const value = amount.dataset.menge * portions / base;
       const step = Number(amount.dataset.rundung);
@@ -1447,7 +1447,7 @@ function homePage() {
   }
 
   function card({ recipe, there, missing }) {
-    const used = recipe.zutaten.filter((item, index) => there[index]).map(({ zeile }) => zeile.replace(/ #\d+$|\s*\([^)]*\)/g, ""));
+    const used = recipe.zutaten.filter((item, index) => there[index]).map(({ zeile }) => zeile.replace(/ #\d+$|\s*\([^)]*\)/g, "").replace(/^(\d+)-(?=\d)/, "$1–"));
     const row = (title, text) => element("span", {}, element("b", { textContent: title }), ` ${text}`);
     // The recipe opens with these ingredients ticked, so that only the others go on the shopping list.
     const marks = there.flatMap((is, index) => (is ? [index] : [])).join(",");

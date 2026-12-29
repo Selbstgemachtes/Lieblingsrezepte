@@ -18,8 +18,8 @@ Blumenkohlsuppe mit Kartoffeln, Lauch, Kokosmilch und Curry.
 - 2 Würfel Gemüsebrühe
 - 1 Dose Kokosmilch (400 ml)
 - 2 EL Currypulver
-- 1/4 Bund Petersilie (glatt)
 - 1 Prise Chiliflocken
+- 1/4 Bund Petersilie (glatt)
 - 1 Prise Salz
 - 1 Prise Pfeffer (frisch gemahlen)
 

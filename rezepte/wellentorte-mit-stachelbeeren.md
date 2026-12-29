@@ -30,7 +30,7 @@ Zwei dünne Rührteigböden mit Mandelbaiser, gefüllt mit Stachelbeeren und Sah
 
 ### Für die Form und zum Bestäuben
 - Fett für die Form
-- Puderzucker (zum Bestäuben)
+- Puderzucker zum Bestäuben
 
 ## Zubereitung
 1. Backofen auf 180 °C Ober-/Unterhitze vorheizen. Zwei Springformen fetten.

@@ -19,12 +19,12 @@ Kleine Blätterteigstücke, zur Hälfte mit Mozzarella und Tomate, zur Hälfte m
 - 50 g getrocknete Tomaten
 - 5 TL Basilikumpesto
 - Pfeffer
-- Basilikum (zum Garnieren)
+- Basilikum zum Garnieren
 
 ### Belag mit Brie
 - 100 g Brie
 - 50 g Cranberrysauce
-- Rosmarin (zum Garnieren)
+- Rosmarin zum Garnieren
 
 ## Zubereitung
 1. Backofen auf 200 °C Umluft vorheizen. Ein Blech mit Backpapier belegen.

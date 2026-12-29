@@ -5,7 +5,7 @@ zeit: 85
 aufwand: mittel
 portionen: 1
 einheit: Kastenform (30 cm)
-wartezeit: abkühlen und kalt stellen
+wartezeit: 4 Std. abkühlen und kühlen
 tags: [vegetarisch]
 ---
 Französischer Kuchen aus vielen dünnen Apfelschichten und wenig Teig.

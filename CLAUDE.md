@@ -65,7 +65,8 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
   - **Title:** the name of the dish, without praise or "schnell". **Intro:** one plain sentence saying what it is.
   - **Ingredient line:** amount, unit, name, details in brackets: `- 2 Möhren (klein)`, `- 50 g Parmesan (fein gerieben)`,
     `- 1 TL Chiliflocken (nach Wunsch)`. Only leading amounts are rescaled. An adjective stays in front only if it makes
-    a different product (`rote Linsen`, `vegane Butter`, `gemahlene Mandeln`: ground, chopped and whole nuts are bought separately). Without an amount, write just the name (`- Salz`).
+    a different product (`rote Linsen`, `vegane Butter`, `gemahlene Mandeln`: ground, chopped and whole nuts are bought separately). Without an amount, write just the name (`- Salz`),
+    with its purpose behind it (`- Puderzucker zum Bestäuben`); with an amount the purpose goes in brackets too (`- 3 EL Zucker (zum Bestreuen)`).
     An alternative goes in brackets too, or the shopping list can't add it up: `- 200 g Margarine (oder Butter)`.
   - **Order:** as used, then Salz and Pfeffer, last what is for the tin, frying or decoration, and utensils. Use `###`
     groups for separate parts such as Teig and Belag.
@@ -99,8 +100,8 @@ it needs in `seite.yml`. Do not push anything else to `main` or merge without an
   animal rennet, such as Parmesan. If the owner agrees, name the vegetarian kind instead: `- 150 g Feta (vegetarisch)`.
   The switch "Vegetarisch" on the start page hides every recipe without one of these
   tags, so do not forget the tag either.
-- `zeit` is working and cooking time in minutes, with all batches. Waiting such as chilling goes into `wartezeit`
-  (`30 Min. kühlen`). `einheit` is `Stück` or the tin with its size (`Springform (Ø 26 cm)`); leave it out for portions.
+- `zeit` is working and cooking time in minutes, with all batches. Waiting such as chilling goes into `wartezeit`,
+  always with a duration (`30 Min. kühlen`). `einheit` is `Stück` or the tin with its size (`Springform (Ø 26 cm)`); leave it out for portions.
 - `aufwand` rates the hands-on work, not the oven time: `einfach`, `mittel` or `aufwendig`, as defined in `README.md`.
   Compare with similar recipes. Feedback from someone who cooked it wins over the first guess.
 - Photos must be the contributor's own, without location data, and at most about 1600 px wide.

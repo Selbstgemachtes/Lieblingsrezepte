@@ -17,8 +17,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
-# symbol.webmanifest gives Android the round logo, it would take the square one for iPhones otherwise. It has no name and no
-# start address on purpose: a recipe added to the home screen keeps its own.
+# logo.png is square, for Apple devices, which round it themselves. Android should get the round logo-rund.png instead:
+# - Chrome takes it from symbol.webmanifest. That has no name and no start address on purpose: a recipe added to the home
+#   screen keeps its own, and Firefox ignores the file. With a name, Firefox would fill the corners with green.
+# - Firefox prefers an apple-touch-icon, but only if "rel" says nothing else. The word "iphone" there hides it.
 ASSETS = ("style.css", "app.js", "modus.js", "logo.svg", "logo-rund.png", "logo.png", "symbol.webmanifest")
 QUICK_MINUTES = 30
 TIN_SIZES = (20, 24, 26, 28)  # Springform diameters to choose from, in cm

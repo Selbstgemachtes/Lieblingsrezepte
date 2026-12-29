@@ -213,13 +213,17 @@ function uploadResults() {
 }
 
 // The shopping list lives in this browser only: recipes with their portions, what is ticked off,
-// and for each recipe the ingredients that are already there (vorhanden).
+// for each recipe the ingredients that are already there (vorhanden), and what people typed in themselves (eigene).
+function emptyList() {
+  return { rezepte: {}, erledigt: {}, vorhanden: {}, eigene: [] };
+}
+
 function loadList() {
   try {
     const list = JSON.parse(localStorage.getItem("einkaufsliste"));
-    if (list?.rezepte && list.erledigt) return { vorhanden: {}, ...list };
+    if (list?.rezepte && list.erledigt) return { vorhanden: {}, eigene: [], ...list };
   } catch { /* storage blocked or unreadable */ }
-  return { rezepte: {}, erledigt: {}, vorhanden: {} };
+  return emptyList();
 }
 
 function saveList(list) {
@@ -381,9 +385,10 @@ function startPage() {
   announce();
 
   onListChange(() => {
-    const count = Object.keys(loadList().rezepte).length;
+    const { rezepte, eigene } = loadList();
+    const count = Object.keys(rezepte).length;
     const button = $("zur-liste").firstElementChild;
-    button.classList.toggle("leise", !count);
+    button.classList.toggle("leise", !count && !eigene.length);
     button.textContent = count ? `Einkaufsliste (${count === 1 ? "1 Rezept" : `${count} Rezepte`})` : "Einkaufsliste";
   });
 }
@@ -970,6 +975,17 @@ function shoppingPage() {
     return element("li", {}, element("label", {}, box, text));
   }
 
+  function ownRow(item) {
+    const box = element("input", { type: "checkbox", checked: item.erledigt });
+    box.addEventListener("change", () => { item.erledigt = box.checked; saveList(list); });
+    const remove = element("button", { type: "button", className: "weg", textContent: "×" });
+    remove.setAttribute("aria-label", `${item.name} entfernen`);
+    remove.addEventListener("click", () => change(`${item.name} entfernt.`, () => {
+      list.eigene = list.eigene.filter((other) => other !== item);
+    }));
+    return element("li", { className: "eigen" }, element("label", {}, box, element("span", { textContent: item.name })), remove);
+  }
+
   function recipeRow(slug) {
     const recipe = data.rezepte[slug];
     const portions = list.rezepte[slug];
@@ -1001,12 +1017,14 @@ function shoppingPage() {
     const slugs = Object.keys(list.rezepte);
     const buy = items.filter((item) => !item.vorrat);
     const stock = items.filter((item) => item.vorrat);
-    $("kaufen").replaceChildren(...buy.map(itemRow));
+    $("kaufen").replaceChildren(...list.eigene.map(ownRow), ...buy.map(itemRow));
     $("vorrat").replaceChildren(...stock.map(itemRow));
     $("rezepte").replaceChildren(...slugs.map(recipeRow));
     $("vorrat-teil").hidden = !stock.length;
-    $("inhalt").hidden = $("teilen-leiste").hidden = !slugs.length;
-    $("leer").hidden = slugs.length > 0;
+    $("rezepte-teil").hidden = !slugs.length;
+    const empty = !slugs.length && !list.eigene.length;
+    $("inhalt").hidden = $("teilen-leiste").hidden = empty;
+    $("leer").hidden = !empty;
   }
 
   function load() {
@@ -1027,13 +1045,25 @@ function shoppingPage() {
     change.timer = setTimeout(() => { $("meldung").hidden = true; }, 8000);
   }
 
+  $("dazu").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = $("eintrag").value.trim().replace(/\s+/g, " ");
+    $("eintrag").value = "";
+    $("eintrag").focus(); // ready for the next one
+    if (!name) return;
+    // Typed in again: it is missing again. The newest entry is on top, right below the field.
+    list.eigene = [{ name, erledigt: false }, ...list.eigene.filter((item) => item.name.toLowerCase() !== name.toLowerCase())];
+    saveList(list);
+    $("meldung").hidden = true; // undoing something older would take the new entry away
+    show();
+  });
   $("rueckgaengig").addEventListener("click", () => {
     list = before;
     saveList(list);
     $("meldung").hidden = true;
     show();
   });
-  $("leeren").addEventListener("click", () => change("Liste geleert.", () => { list = { rezepte: {}, erledigt: {}, vorhanden: {} }; }));
+  $("leeren").addEventListener("click", () => change("Liste geleert.", () => { list = emptyList(); }));
 
   const label = navigator.share ? "Liste teilen" : "Liste kopieren";
   $("teilen").textContent = label;
@@ -1041,7 +1071,8 @@ function shoppingPage() {
     const lines = (stock) => items.filter((item) => item.vorrat === stock && !done(item))
       .map((item) => `- ${item.menge} ${item.name}`.replace("  ", " ") + (item.hinweis ? ` (${item.hinweis})` : ""));
     const stock = lines(true);
-    const text = ["Einkaufsliste", ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : [])].join("\n");
+    const own = list.eigene.filter((item) => !item.erledigt).map((item) => `- ${item.name}`);
+    const text = ["Einkaufsliste", ...own, ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : [])].join("\n");
     let result = "Kopiert";
     try {
       if (navigator.share) return await navigator.share({ text });

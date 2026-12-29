@@ -16,8 +16,12 @@
 <body class="rezept einkaufsliste">
 <main>
   <header><h1>Einkaufsliste</h1></header>
+  <form id="dazu">
+    <input id="eintrag" type="text" placeholder="Was fehlt noch?" aria-label="Was fehlt noch?" maxlength="80" autocomplete="off" enterkeyhint="done">
+    <button>Hinzufügen</button>
+  </form>
   <div id="leer" hidden>
-    <p>Noch nichts auf der Liste. So geht es:</p>
+    <p>Noch nichts auf der Liste. Oben eintragen, was fehlt, zum Beispiel Klopapier, oder Zutaten aus Rezepten übernehmen:</p>
     <ol class="schritte">
       <li><p>Ein Rezept öffnen und die Portionen einstellen.</p></li>
       <li><p>Abhaken, was schon da ist, und auf „Fehlendes auf die Einkaufsliste“ tippen.</p></li>
@@ -34,8 +38,10 @@
       </div>
     </section>
     <section>
-      <h2>Rezepte</h2>
-      <ul id="rezepte"></ul>
+      <div id="rezepte-teil">
+        <h2>Rezepte</h2>
+        <ul id="rezepte"></ul>
+      </div>
       <button type="button" id="leeren">Liste leeren</button>
     </section>
   </div>

@@ -202,6 +202,17 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 
 /* Shopping list */
 #einkaufen { width: 100%; }
+#dazu { display: flex; gap: .5rem; margin-top: 1.25rem; }
+#dazu input {
+  flex: 1; min-width: 0; height: 3rem; padding: 0 1rem; border: 0; border-radius: .8rem;
+  background: var(--feld); color: var(--schrift); font: inherit; -webkit-appearance: none; appearance: none;
+}
+#dazu input::placeholder { color: var(--leise); opacity: 1; }
+#dazu button { background: var(--blass); color: var(--marke); }
+.eigen { display: flex; align-items: center; }
+.eigen label { flex: 1; min-width: 0; }
+.eigen span { min-width: 0; overflow-wrap: anywhere; }
+.weg { flex: none; width: 2.75rem; margin-right: -.75rem; padding: 0; background: none; color: var(--leise); font-size: 1.4rem; font-weight: 400; }
 .einkaufsliste #leer { padding-top: 1.25rem; }
 #leer .schritte { margin: .5rem 0 1.5rem; }
 #leer .knopf { max-width: 20rem; }
@@ -262,4 +273,4 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }
+@media print { .leiste, #dazu, .weg, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }

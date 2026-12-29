@@ -160,7 +160,7 @@ suche:
   Pilze: [Champignons]
   Plätzchen: [Kekse]
 
-# Für "Was habe ich da?": Wer das Linke hat, kann damit auch Rezepte kochen, in denen das Rechte steht.
+# Für "Kochen, was da ist": Wer das Linke hat, kann damit auch Rezepte kochen, in denen das Rechte steht.
 # Ganze Wörter findet die Seite selbst, zum Beispiel "grüne Bohnen" bei Bohnen.
 passt_auch:
   Ei: [Eigelb, Eiweiß]

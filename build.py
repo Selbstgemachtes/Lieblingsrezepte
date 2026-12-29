@@ -382,7 +382,7 @@ def shopping_data(recipes, site):
 
 
 def home_data(shopping, recipes, site):
-    """What the page "Was habe ich da?" needs: the data of the shopping list and more about each recipe."""
+    """What the page "Kochen, was da ist" needs: the data of the shopping list and more about each recipe."""
     more = {
         recipe["slug"]: {
             "zeit": recipe["zeit"], "kategorie": recipe["kategorie"], "farbe": site["kategorien"][recipe["kategorie"]],

@@ -576,7 +576,7 @@ function recipePage() {
   onListChange(followList);
   const keepAmounts = () => keep({ menge: count, form: tin, haken: ticked(), liste: listAmount });
   $("zutaten").addEventListener("change", () => { showListButton(); keepAmounts(); });
-  // Coming from "Was habe ich da?", what was found there is ticked.
+  // Coming from "Kochen, was da ist", what was found there is ticked.
   const url = new URL(location.href);
   const found = (url.searchParams.get("da") || "").split(",").map((index) => (index && lines[index])).filter(Boolean);
   if (url.searchParams.has("da")) {

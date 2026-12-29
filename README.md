@@ -74,7 +74,7 @@ Ein Satz zum Rezept.
   Wird ein Rezept umbenannt oder entfernt, meldet die Liste es als nicht gefunden.
 - Die Kacheln der Startseite nennen zuerst die Zutaten, die ein Rezept ausmachen. Was dafür zu alltäglich ist, steht in
   `seite.yml` unter `alltaeglich`. Unter `suche` stehen andere Wörter für dasselbe, etwa "Porree" für "Lauch".
-- "Was habe ich da?" (`web/zuhause.html`) findet Rezepte zu ein paar Zutaten. Was zusätzlich passt, etwa Gouda bei "Käse",
+- "Kochen, was da ist" (`web/zuhause.html`) findet Rezepte zu ein paar Zutaten. Was zusätzlich passt, etwa Gouda bei "Käse",
   steht in `seite.yml` unter `passt_auch`. Ganze Wörter wie "grüne Bohnen" bei "Bohnen" findet die Seite selbst.
 - Die Zeile "Reste" unter einem Rezept (z. B. "Eiweiß übrig?") entsteht von selbst aus den Zutaten. Sie erscheint nur,
   wenn ein anderes Rezept den Rest braucht. Was als Rest zählt, steht in `seite.yml` unter `reste`.

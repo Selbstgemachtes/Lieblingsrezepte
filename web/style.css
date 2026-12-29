@@ -145,6 +145,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .rezept h1 { color: var(--tief); }
 :is(.einkaufsliste, .zuhause) h1 { padding-top: calc(1.25rem + env(safe-area-inset-top)); }
 .rezept header p { margin-top: .5rem; }
+.zuhause header p { font-size: clamp(.85em, (100vw - 2.3rem) / 20, 1em); text-wrap: balance; } /* on one line on narrow phones, too */
 .daten { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .6rem; font-weight: 600; }
 .rezept .foto { display: block; width: 100%; height: min(60vw, 24rem); object-fit: cover; margin-top: 1rem; border-radius: 1.1rem; }
 .spalten { display: grid; gap: 2.5rem; margin-top: 1.5rem; }

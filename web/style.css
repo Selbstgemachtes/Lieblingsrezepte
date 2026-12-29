@@ -211,6 +211,11 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .start main { padding-bottom: 5rem; }
 
 /* Shopping list */
+#geschickt { margin-top: 1.25rem; padding: 1.1rem; border-radius: 1.1rem; background: var(--blass); }
+#geschickt h2 { margin-bottom: .25rem; font-size: 1.2rem; }
+#geschickt div { display: flex; gap: .5rem; margin-top: .9rem; }
+#uebernehmen { background: var(--knopf); color: #fff; }
+#ablehnen { background: var(--grund); }
 #einkaufen { width: 100%; }
 #dazu { position: relative; display: flex; gap: .5rem; margin-top: 1.25rem; }
 #dazu input {
@@ -304,7 +309,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #dazu, .weg, .entfernen, .meldung, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }
+@media print { .leiste, #dazu, #geschickt, .weg, .entfernen, .meldung, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }
 /* The shopping list on paper or as a PDF: what is still to buy, on one page if possible. */
 @media print {
   .einkaufsliste .spalten { display: block; margin-top: 1rem; }

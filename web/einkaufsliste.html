@@ -17,6 +17,11 @@
 <body class="rezept einkaufsliste">
 <main>
   <header><h1>Einkaufsliste</h1></header>
+  <section id="geschickt" hidden>
+    <h2>Dir wurde eine Einkaufsliste geschickt</h2>
+    <p></p>
+    <div><button type="button" id="uebernehmen">Übernehmen</button><button type="button" id="ablehnen"></button></div>
+  </section>
   <form id="dazu">
     <input id="eintrag" type="text" placeholder="Was fehlt noch?" aria-label="Was fehlt noch?" maxlength="80" autocomplete="off" enterkeyhint="done">
     <ul id="vorschlaege" aria-label="Vorschläge" hidden></ul>

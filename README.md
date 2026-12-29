@@ -67,6 +67,7 @@ Ein Satz zum Rezept.
 - Die Einkaufsliste zählt Zutaten mit gleichem Namen zusammen. Mehrzahl ("Zwiebel", "Zwiebeln") und andere
   Schreibweisen stehen in `seite.yml` unter `einkaufsliste`. Fehlt eine Mehrzahl, meldet das der Build.
   Angaben wie "weich", die beim Einkaufen egal sind, stehen dort unter `unwichtig`.
+  Dieselben Namen erkennen auch, was jemand selbst auf die Liste schreibt ("2 Zwiebeln").
 - Die Kacheln der Startseite nennen zuerst die Zutaten, die ein Rezept ausmachen. Was dafür zu alltäglich ist, steht in
   `seite.yml` unter `alltaeglich`. Unter `suche` stehen andere Wörter für dasselbe, etwa "Porree" für "Lauch".
 - Die Zeile "Reste" unter einem Rezept (z. B. "Eiweiß übrig?") entsteht von selbst aus den Zutaten. Sie erscheint nur,

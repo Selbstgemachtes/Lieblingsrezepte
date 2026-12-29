@@ -44,6 +44,12 @@ UNIT_FORMS = {
 }
 for one, many in UNIT_FORMS.items():
     UNITS[one] = UNITS[many] = (one, 1)
+# What people also type into the shopping list.
+OWN_UNIT_FORMS = {"Flasche": "Flaschen", "Packung": "Packungen", "Tüte": "Tüten", "Kiste": "Kisten", "Rolle": "Rollen", "Netz": "Netze"}
+OWN_UNITS = {
+    **UNITS, "Gramm": ("g", 1), "Kilo": ("g", 1000), "Liter": ("ml", 1000), "Pck": ("Päckchen", 1), "Pkg": ("Packung", 1),
+    **{form: (one, 1) for one, many in OWN_UNIT_FORMS.items() for form in (one, many)},
+}
 UNIT = re.compile(rf"^({'|'.join(sorted(map(re.escape, UNITS), key=len, reverse=True))})\s+")
 
 
@@ -308,6 +314,29 @@ def find_leftovers(recipes, site):
     return result
 
 
+def known_names(data, names, site):
+    """For each spelling of an ingredient, in lower case, its name and plural, to recognise what people type in."""
+    found = {}
+
+    def learn(spelling, name):
+        found.setdefault(spelling.lower(), (name, names["mehrzahl"].get(name, name)))
+
+    for one, many in names["mehrzahl"].items():
+        learn(one, one)
+        learn(many, one)
+    for recipe in data.values():
+        for item in recipe["zutaten"]:
+            learn(item["name"], item["name"])
+            learn(item["text"], item["name"])
+    for spelling, name in names["gleich"].items():
+        learn(spelling, names["einzahl"].get(name, name))
+    for name, others in (site.get("suche") or {}).items():
+        if name.lower() in found:
+            for other in others:
+                learn(other, found[name.lower()][0])
+    return found
+
+
 def shopping_data(recipes, site):
     """Everything the shopping list page needs, as JSON for a script element."""
     names = ingredient_names(site)
@@ -330,7 +359,10 @@ def shopping_data(recipes, site):
             "einheit": str(recipe.get("einheit", "Portionen")), "zutaten": items,
             "form": tin_size(recipe),
         }
-    text = json.dumps({"einheiten": UNIT_FORMS, "formen": TIN_SIZES, "rezepte": data}, ensure_ascii=False)
+    text = json.dumps({
+        "einheiten": UNIT_FORMS | OWN_UNIT_FORMS, "formen": TIN_SIZES, "rezepte": data,
+        "namen": known_names(data, names, site), "eigeneEinheiten": {word.lower(): unit for word, unit in OWN_UNITS.items()},
+    }, ensure_ascii=False)
     return text.replace("<", "\\u003c")
 
 

@@ -890,22 +890,67 @@ function wholeEggs(parts) {
   }];
 }
 
-// Add up the ingredients of all recipes on the list.
-function addUp(list, { einheiten, rezepte }) {
+// Read what somebody typed in, such as "2 Zwiebeln", "500g Mehl" or "Milch 1 l", like a line of a recipe.
+// Whatever is not understood stays a name without an amount.
+function readOwn(line, { eigeneEinheiten, namen }) {
+  const number = "\\d+\\s*/\\s*[1-9]\\d*|\\d+(?:[.,]\\d+)?";
+  const value = (text) => {
+    const [top, bottom = 1] = text.split("/").map((part) => Number(part.trim().replace(/\.(?=\d{3}$)/, "").replace(",", ".")));
+    return top / bottom;
+  };
+  const find = (table, word) => (Object.hasOwn(table, word.toLowerCase()) ? table[word.toLowerCase()] : undefined);
+  const known = (name) => find(namen, name);
+  const unitOf = (word) => find(eigeneEinheiten, word);
+  const part = (name, amount, [unit, factor], front) => {
+    const [one, many] = known(name) ?? [name.toLowerCase(), name];
+    return {
+      name: one, mehrzahl: many, text: name, menge: amount === null ? null : amount * factor, einheit: unit,
+      hinweis: "", wunsch: false, zeile: line, vorn: front,
+    };
+  };
+
+  const front = line.match(new RegExp(`^(?:(?:${number})\\s*[-–]\\s*)?(${number})(\\s*[x×]\\s+|\\s*)(\\p{L}.*)$`, "iu"));
+  if (front && value(front[1])) {
+    const [, amount, space, rest] = front;
+    const [, word, name] = rest.match(/^(\S+)\s+(.+)$/) ?? [];
+    const unit = word && unitOf(word);
+    if (unit) return part(name, value(amount), unit, line.slice(0, -name.length).trim());
+    if (space) return part(rest, value(amount), ["", 1], line.slice(0, -rest.length).trim());
+  }
+  // The amount at the end only for products we know: "Müllbeutel 35 l" and "Mehl 405" are names.
+  const back = line.match(new RegExp(`^(.+?)\\s+(${number})\\s*(\\p{L}+\\.?)?$`, "iu"));
+  if (back && known(back[1]) && value(back[2])) {
+    const unit = back[3] ? unitOf(back[3]) : value(back[2]) < 100 && ["", 1];
+    if (unit) return part(back[1], value(back[2]), unit, "");
+  }
+  return part(line, null, ["", 1], "");
+}
+
+// Add up the ingredients of all recipes on the list and what people typed in.
+function addUp(list, data) {
+  const { einheiten, rezepte } = data;
   const items = new Map();
+  function add(part, amount) {
+    if (!items.has(part.name)) items.set(part.name, { ...part, mengen: new Map(), hinweise: new Set(), wunsch: true, eigene: [] });
+    const item = items.get(part.name);
+    if (amount !== null) item.mengen.set(part.einheit, (item.mengen.get(part.einheit) || 0) + amount);
+    else item.ohneMenge = true;
+    if (part.hinweis) item.hinweise.add(part.hinweis);
+    item.wunsch &&= part.wunsch;
+    return item;
+  }
   for (const [slug, portions] of Object.entries(list.rezepte)) {
     const recipe = rezepte[slug];
     for (const part of wholeEggs(recipe.zutaten.filter((item) => !list.vorhanden[slug]?.includes(item.zeile)))) {
-      if (!items.has(part.name)) items.set(part.name, { ...part, mengen: new Map(), hinweise: new Set(), wunsch: true });
-      const item = items.get(part.name);
-      if (part.menge !== null) {
-        const amount = part.menge * portions / recipe.portionen;
-        item.mengen.set(part.einheit, (item.mengen.get(part.einheit) || 0) + amount);
-      } else item.ohneMenge = true;
-      if (part.hinweis) item.hinweise.add(part.hinweis);
-      item.wunsch &&= part.wunsch;
+      add(part, part.menge === null ? null : part.menge * portions / recipe.portionen).imRezept = true;
     }
   }
+  list.eigene.forEach((line, place) => {
+    const part = readOwn(line, data);
+    const item = add(part, part.menge);
+    item.platz ??= place;
+    item.eigene.push(part);
+  });
 
   function amountText(amount, unit) {
     if (unit === "g" || unit === "ml") {
@@ -920,6 +965,12 @@ function addUp(list, { einheiten, rezepte }) {
   }
 
   return [...items.values()].map((item) => {
+    const own = item.eigene;
+    // A single entry stays as it was typed in.
+    if (own.length === 1 && !item.imRezept) {
+      const [{ zeile, vorn }] = own;
+      return { schluessel: item.name, menge: vorn, name: zeile.slice(vorn.length).trim(), hinweis: "", vorrat: false, platz: item.platz, eigen: "" };
+    }
     // Roughly right for ml and for g, and rather too much than too little.
     for (const unit of ["ml", "g"].filter((name) => item.mengen.has(name))) {
       for (const [spoon, size] of [["EL", 15], ["TL", 5]]) {
@@ -929,7 +980,8 @@ function addUp(list, { einheiten, rezepte }) {
     }
     if (item.mengen.size > 1) item.mengen.delete("Prise");
     // Spoonfuls and pinches usually come from the cupboard.
-    const stock = [...item.mengen.keys()].every((unit) => ["EL", "TL", "Prise"].includes(unit));
+    // What somebody typed in is missing for sure.
+    const stock = !own.length && [...item.mengen.keys()].every((unit) => ["EL", "TL", "Prise"].includes(unit));
     if (stock && item.ohneMenge) item.mengen.clear();
     if (item.mengen.size > 1 && item.mengen.has("")) {
       item.mengen.set("Stück", (item.mengen.get("Stück") || 0) + item.mengen.get(""));
@@ -939,15 +991,18 @@ function addUp(list, { einheiten, rezepte }) {
     const single = units.length === 1 && units[0] === "" && item.mengen.get("") <= 1.01;
     const hints = [...item.hinweise];
     if (item.wunsch) hints.unshift("nach Wunsch");
-    if (!stock && item.ohneMenge) hints.push("etwas mehr einplanen");
+    if (!stock && item.ohneMenge && units.length) hints.push("etwas mehr einplanen");
     return {
       schluessel: item.name,
       menge: units.map((unit) => amountText(item.mengen.get(unit), unit)).join(" + "),
       name: !units.length ? item.text : single ? item.name : item.mehrzahl,
       hinweis: hints.join(", "),
       vorrat: stock,
+      platz: item.platz,
+      eigen: item.imRezept ? own.filter((part) => part.menge !== null).map((part) => part.zeile).join(", ") : "",
     };
-  }).sort((a, b) => a.name.localeCompare(b.name, "de"));
+    // Own entries first, the newest on top, right below the field.
+  }).sort((a, b) => (a.platz ?? Infinity) - (b.platz ?? Infinity) || a.name.localeCompare(b.name, "de"));
 }
 
 function shoppingPage() {
@@ -963,6 +1018,10 @@ function shoppingPage() {
     return node;
   }
 
+  function removeOwn(key) {
+    list.eigene = list.eigene.filter((line) => readOwn(line, data).name !== key);
+  }
+
   function itemRow(item) {
     const box = element("input", { type: "checkbox", checked: done(item) });
     box.addEventListener("change", () => {
@@ -972,18 +1031,16 @@ function shoppingPage() {
     });
     const text = element("span", {}, element("b", { textContent: item.menge }), ` ${item.name}`);
     if (item.hinweis) text.append(element("small", { textContent: item.hinweis }));
-    return element("li", {}, element("label", {}, box, text));
-  }
-
-  function ownRow(item) {
-    const box = element("input", { type: "checkbox", checked: item.erledigt });
-    box.addEventListener("change", () => { item.erledigt = box.checked; saveList(list); });
+    if (item.eigen) text.append(element("small", { textContent: `Selbst eingetragen: ${item.eigen}` }));
+    const row = element("li", {}, element("label", {}, box, text));
+    if (item.platz === undefined) return row;
     const remove = element("button", { type: "button", className: "weg", textContent: "×" });
-    remove.setAttribute("aria-label", `${item.name} entfernen`);
-    remove.addEventListener("click", () => change(`${item.name} entfernt.`, () => {
-      list.eigene = list.eigene.filter((other) => other !== item);
-    }));
-    return element("li", { className: "eigen" }, element("label", {}, box, element("span", { textContent: item.name })), remove);
+    const entry = item.eigen || `${item.menge} ${item.name}`.trim();
+    remove.setAttribute("aria-label", `Eigenen Eintrag entfernen: ${entry}`);
+    remove.addEventListener("click", () => change(`${entry} entfernt.`, () => removeOwn(item.schluessel)));
+    row.className = "eigen";
+    row.append(remove);
+    return row;
   }
 
   function recipeRow(slug) {
@@ -1017,7 +1074,7 @@ function shoppingPage() {
     const slugs = Object.keys(list.rezepte);
     const buy = items.filter((item) => !item.vorrat);
     const stock = items.filter((item) => item.vorrat);
-    $("kaufen").replaceChildren(...list.eigene.map(ownRow), ...buy.map(itemRow));
+    $("kaufen").replaceChildren(...buy.map(itemRow));
     $("vorrat").replaceChildren(...stock.map(itemRow));
     $("rezepte").replaceChildren(...slugs.map(recipeRow));
     $("vorrat-teil").hidden = !stock.length;
@@ -1047,12 +1104,19 @@ function shoppingPage() {
 
   $("dazu").addEventListener("submit", (event) => {
     event.preventDefault();
-    const name = $("eintrag").value.trim().replace(/\s+/g, " ");
+    const line = $("eintrag").value.trim().replace(/\s+/g, " ");
     $("eintrag").value = "";
     $("eintrag").focus(); // ready for the next one
-    if (!name) return;
-    // Typed in again: it is missing again. The newest entry is on top, right below the field.
-    list.eigene = [{ name, erledigt: false }, ...list.eigene.filter((item) => item.name.toLowerCase() !== name.toLowerCase())];
+    if (!line) return;
+    const part = readOwn(line, data);
+    const before = items.find((item) => item.schluessel === part.name);
+    // Bought and typed in again: it is missing again, so the old entry no longer counts.
+    if (before && done(before)) {
+      removeOwn(part.name);
+      delete list.erledigt[part.name];
+    }
+    // Without an amount, twice is no more than once.
+    if (part.menge !== null || !list.eigene.some((other) => other.toLowerCase() === line.toLowerCase())) list.eigene.unshift(line);
     saveList(list);
     $("meldung").hidden = true; // undoing something older would take the new entry away
     show();
@@ -1071,8 +1135,7 @@ function shoppingPage() {
     const lines = (stock) => items.filter((item) => item.vorrat === stock && !done(item))
       .map((item) => `- ${item.menge} ${item.name}`.replace("  ", " ") + (item.hinweis ? ` (${item.hinweis})` : ""));
     const stock = lines(true);
-    const own = list.eigene.filter((item) => !item.erledigt).map((item) => `- ${item.name}`);
-    const text = ["Einkaufsliste", ...own, ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : [])].join("\n");
+    const text = ["Einkaufsliste", ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : [])].join("\n");
     let result = "Kopiert";
     try {
       if (navigator.share) return await navigator.share({ text });

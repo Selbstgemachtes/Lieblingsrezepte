@@ -154,7 +154,9 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .titelzeile h2 { margin: 0; }
 .spalten > section > .titelzeile { min-height: 2.75rem; margin-bottom: .5rem; }
 /* What changes something is green, so that it can't be taken for a row of the list. */
-.zaehler { display: flex; align-items: center; gap: .6rem; }
+.zaehler { display: flex; align-items: center; gap: .6rem; max-width: 100%; }
+.zaehler button { flex: none; }
+.zaehler output { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .zaehler button { width: 2.75rem; padding: 0; border-radius: 50%; font-size: 1.5rem; }
 .zaehler button, #einkaufen, .menge .formen button[aria-pressed="true"] { background: var(--blass); color: var(--marke); }
 .zaehler b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
@@ -195,7 +197,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .knopf, .leiste button, #weiter { min-height: 3.25rem; background: var(--knopf); color: #fff; }
 .start .leiste .knopf { flex: 0 1 13rem; padding: 0 .75rem; }
 .leiste .leise { background: var(--feld); color: var(--schrift); }
-.rezept .leiste > * { flex: 1 1 auto; min-width: 0; max-width: 18rem; padding: 0; }
+.rezept .leiste > * { flex: 1 1 auto; min-width: 0; max-width: 18rem; padding: 0; font-size: min(1rem, 4.5vw); } /* all three fit with large text, too */
 .rezept .leiste .pfeil { flex: none; width: 3.25rem; }
 .pfeil svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .start main { padding-bottom: 5rem; }

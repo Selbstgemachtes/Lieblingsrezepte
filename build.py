@@ -77,11 +77,18 @@ def rounding(text):
     unit = UNIT.match(text)
     if not unit:
         return 0.5
+    if unit.group(1) in ("g", "ml"):
+        return 1
     return 0 if UNITS[unit.group(1)][0] in ("g", "ml") else 0.25
 
 
-def ingredient(text):
-    """Mark leading amounts so the page can rescale them."""
+def both_forms(word, one, many):
+    """The tag's attributes with which the page changes "2 Eier" to "1 Ei", or nothing where both are the same."""
+    return f' data-eins="{html.escape(one)}" data-viele="{html.escape(many)}"' if one != many and word in (one, many) else ""
+
+
+def ingredient(text, names):
+    """Mark leading amounts, and the word they count, so the page can rescale them."""
     match = AMOUNT.match(text)
     if not match:
         return f"<span>{inline(text)}</span>"
@@ -91,8 +98,16 @@ def ingredient(text):
     )
     unit = UNIT.match(rest)
     if unit:
-        amounts += f" <b>{html.escape(unit.group(1))}</b>"
+        word = unit.group(1)
+        one = UNITS[word][0]
+        amounts += f" <b{both_forms(word, one, UNIT_FORMS.get(one, one))}>{html.escape(word)}</b>"
         rest = rest[unit.end():]
+    else:
+        word = re.match(r"[^(,]*", rest).group().strip()
+        one = names["einzahl"].get(word, word)
+        forms = both_forms(word, one, names["mehrzahl"].get(one, one))
+        if forms:
+            return f"<span>{amounts} <span{forms}>{html.escape(word)}</span>{inline(rest[len(word):])}</span>"
     return f"<span>{amounts} {inline(rest)}</span>"
 
 
@@ -539,7 +554,7 @@ def ingredients_html(recipe, names):
             is_open = True
         key = next(keys)
         line = f' data-zeile="{html.escape(key)}"' if key else ""
-        parts.append(f'<li><label><input type="checkbox" autocomplete="off"{line}>{ingredient(text)}</label></li>')
+        parts.append(f'<li><label><input type="checkbox" autocomplete="off"{line}>{ingredient(text, names)}</label></li>')
     return "\n".join(parts) + "</ul>"
 
 

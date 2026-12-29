@@ -362,6 +362,7 @@ def shopping_data(recipes, site):
     text = json.dumps({
         "einheiten": UNIT_FORMS | OWN_UNIT_FORMS, "formen": TIN_SIZES, "rezepte": data,
         "namen": known_names(data, names, site), "eigeneEinheiten": {word.lower(): unit for word, unit in OWN_UNITS.items()},
+        "vorschlaege": site["einkaufsliste"]["vorschlaege"],
     }, ensure_ascii=False)
     return text.replace("<", "\\u003c")
 

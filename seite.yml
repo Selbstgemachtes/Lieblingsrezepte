@@ -30,25 +30,35 @@ einkaufsliste:
   mehrzahl:
     Apfel: Äpfel
     Aprikose: Aprikosen
+    Aubergine: Auberginen
     Aufbackbrötchen: Aufbackbrötchen
+    Avocado: Avocados
+    Banane: Bananen
     Biozitrone: Biozitronen
+    Birne: Birnen
     Blumenkohl: Blumenkohle
+    Brot: Brote
+    Brötchen: Brötchen
     Ei: Eier
     Eigelb: Eigelb
     Eiweiß: Eiweiß
     Entenbrustfilet: Entenbrustfilets
     Frühlingszwiebel: Frühlingszwiebeln
     Gemüsezwiebel: Gemüsezwiebeln
+    Gurke: Gurken
     Kartoffel: Kartoffeln
     Knoblauchzehe: Knoblauchzehen
     Möhre: Möhren
     Oblate: Oblaten
+    Orange: Orangen
     Paprika: Paprika
     Schalotte: Schalotten
     Schokokuss: Schokoküsse
     Thai-Chili: Thai-Chilis
+    Tomate: Tomaten
     Vanilleschote: Vanilleschoten
     Weißkohl: Weißkohle
+    Zitrone: Zitronen
     Zucchini: Zucchini
     Zwiebel: Zwiebeln
   # Andere Schreibweisen, die beim Einkaufen dasselbe sind.
@@ -74,6 +84,12 @@ einkaufsliste:
   # Angaben in Klammern, die beim Kochen zählen, aber nicht beim Einkaufen.
   unwichtig: [weich, kalt, lauwarm, heiß, geschält, gehäuft, abgetropft, aufgetaut, abgerieben, Schale abgerieben,
     fein gerieben, frisch gerieben, frisch gemahlen, vor dem Pressen gewogen, zum Einreiben]
+  # Was die Liste beim Eintippen außer den Zutaten der Rezepte noch vorschlägt.
+  vorschlaege: [Alufolie, Backpapier, Batterien, Bier, Chips, Cola, Deo, Duschgel, Essig, Fisch, Frischhaltefolie,
+    Geschirrtücher, Glühbirnen, Haferflocken, Hähnchenbrust, Hundefutter, Joghurt, Kaffee, Kaffeefilter, Käse, Katzenfutter,
+    Katzenstreu, Kekse, Kerzen, Ketchup, Klopapier, Knoblauch, Küchenrolle, Marmelade, Mayonnaise, Müllbeutel, Müsli, Nudeln,
+    Pflaster, Reis, Saft, Salat, Seife, Senf, Servietten, Shampoo, Spaghetti, Spülmaschinensalz, Spülmaschinentabs, Spülmittel,
+    Schwämme, Taschentücher, Tee, Tiefkühlpizza, Toast, Waschmittel, Wein, Windeln, Wurst, Zahnbürste, Zahnpasta]
 
 # Andere Wörter, mit denen jemand sucht. Links steht, was im Rezept vorkommt; Groß- und Kleinschreibung zählt.
 suche:

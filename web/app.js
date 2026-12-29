@@ -926,6 +926,45 @@ function readOwn(line, { eigeneEinheiten, namen }) {
   return part(line, null, ["", 1], "");
 }
 
+// Returns a function that completes what is being typed: "2 zwi" becomes "2 Zwiebeln".
+function suggestions(data) {
+  const plain = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  const products = new Map();
+  const learn = (one, many, text, spelling) => {
+    if (!products.has(one)) products.set(one, { one, many, text, names: [one, many, text].map(plain), others: [], uses: 0 });
+    if (!spelling.includes(" ")) products.get(one).others.push(plain(spelling)); // Karotten, but not "kleine Möhren"
+  };
+  for (const name of data.vorschlaege) {
+    const [one, many] = data.namen[name.toLowerCase()] ?? [name, name];
+    learn(one, many, name, name);
+  }
+  for (const [spelling, [one, many]] of Object.entries(data.namen)) {
+    learn(one, many, many === `${one}e` ? one : many, spelling); // of these, one is usually enough: Brot, Blumenkohl
+  }
+  for (const recipe of Object.values(data.rezepte)) for (const item of recipe.zutaten) products.get(item.name).uses += 1;
+
+  return (line) => {
+    const { text, menge, einheit, vorn } = readOwn(line, data);
+    const start = plain(text);
+    if (start.length < 2 || (menge !== null && !vorn)) return [];
+    const complete = [...products.values()].some(({ names }) => names.includes(start));
+    // Short names and those the recipes often use come first.
+    const weight = ({ text: name, uses }) => name.length - uses;
+    const rank = ({ one, many, names, others }) => {
+      if ([one, many].some((name) => name.toLowerCase().startsWith(text.toLowerCase()))) return 0;
+      if (names.some((name) => name.startsWith(start))) return 0.5; // "kase" for Käse
+      if (names.some((name) => name.includes(` ${start}`))) return 1;
+      if (others.some((name) => name.startsWith(start))) return 2;
+      return start.length > 2 && !complete && names.some((name) => name.includes(start)) ? 3 : 4;
+    };
+    const counted = ({ one, many }) => (menge > 1 ? many : one);
+    return [...products.values()].map((product) => [rank(product), product]).filter(([place]) => place < 4)
+      .sort(([a, one], [b, other]) => a - b || weight(one) - weight(other) || one.text.localeCompare(other.text, "de"))
+      .slice(0, 4).map(([, product]) => `${vorn} ${menge !== null && !einheit ? counted(product) : product.text}`.trim())
+      .filter((suggestion) => suggestion !== line);
+  };
+}
+
 // Add up the ingredients of all recipes on the list and what people typed in.
 function addUp(list, data) {
   const { einheiten, rezepte } = data;
@@ -1102,11 +1141,40 @@ function shoppingPage() {
     change.timer = setTimeout(() => { $("meldung").hidden = true; }, 8000);
   }
 
+  const typed = () => $("eintrag").value.trim().replace(/\s+/g, " ");
+  const suggest = suggestions(data);
+  function showSuggestions(lines) {
+    $("vorschlaege").replaceChildren(...lines.map((line) => {
+      const button = element("button", { type: "button" }, line);
+      button.addEventListener("click", () => addOwn(line));
+      return element("li", {}, button);
+    }));
+    $("vorschlaege").hidden = !lines.length;
+  }
+  $("eintrag").addEventListener("input", () => showSuggestions(suggest(typed())));
+  $("eintrag").addEventListener("focus", () => showSuggestions(suggest(typed())));
+  $("vorschlaege").addEventListener("mousedown", (event) => event.preventDefault()); // keeps the keyboard open
+  $("dazu").addEventListener("focusout", (event) => { if (!$("dazu").contains(event.relatedTarget)) showSuggestions([]); });
+  $("dazu").addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      $("eintrag").focus();
+      showSuggestions([]);
+    }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (!step || $("vorschlaege").hidden) return;
+    event.preventDefault();
+    const stops = [$("eintrag"), ...$("vorschlaege").querySelectorAll("button")];
+    stops[(Math.max(stops.indexOf(document.activeElement), 0) + step + stops.length) % stops.length].focus();
+  });
+
   $("dazu").addEventListener("submit", (event) => {
     event.preventDefault();
-    const line = $("eintrag").value.trim().replace(/\s+/g, " ");
+    addOwn(typed());
+  });
+  function addOwn(line) {
     $("eintrag").value = "";
     $("eintrag").focus(); // ready for the next one
+    showSuggestions([]);
     if (!line) return;
     const part = readOwn(line, data);
     const before = items.find((item) => item.schluessel === part.name);
@@ -1120,7 +1188,7 @@ function shoppingPage() {
     saveList(list);
     $("meldung").hidden = true; // undoing something older would take the new entry away
     show();
-  });
+  }
   $("rueckgaengig").addEventListener("click", () => {
     list = before;
     saveList(list);

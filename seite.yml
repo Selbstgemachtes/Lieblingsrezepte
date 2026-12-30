@@ -27,6 +27,7 @@ tags: [vegan, vegetarisch, Grillen, Weihnachten]
 # Damit die Einkaufsliste gleiche Zutaten zusammenzählt.
 einkaufsliste:
   # Zutaten, die man stückweise zählt: Einzahl und Mehrzahl.
+  # Was im Alltag keine Mehrzahl hat, steht auf beiden Seiten gleich: "2 Weißkohl", nicht "Weißkohle".
   mehrzahl:
     Ananas: Ananas
     Apfel: Äpfel
@@ -38,7 +39,7 @@ einkaufsliste:
     Banane: Bananen
     Biozitrone: Biozitronen
     Birne: Birnen
-    Blumenkohl: Blumenkohle
+    Blumenkohl: Blumenkohl
     Brot: Brote
     Brötchen: Brötchen
     Chilischote: Chilischoten
@@ -81,7 +82,7 @@ einkaufsliste:
     Tomate: Tomaten
     Vanilleschote: Vanilleschoten
     Wassermelone: Wassermelonen
-    Weißkohl: Weißkohle
+    Weißkohl: Weißkohl
     Zitrone: Zitronen
     Zucchini: Zucchini
     Zwiebel: Zwiebeln

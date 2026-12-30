@@ -261,7 +261,7 @@ function onSwipe(action) {
   document.addEventListener("touchstart", (event) => {
     const { clientX: x, clientY: y } = event.touches[0];
     const free = event.touches.length === 1 && x > edge && x < innerWidth - edge
-      && !event.target.closest(".suche, select") && (visualViewport?.scale ?? 1) < 1.05;
+      && !event.target.closest(".suche, select, dialog") && (visualViewport?.scale ?? 1) < 1.05;
     start = free ? { x, y, time: event.timeStamp } : null;
   }, { passive: true });
   document.addEventListener("touchcancel", () => { start = null; });
@@ -294,7 +294,99 @@ function searchTerms(typed) {
   return words.replace(/\bohne eiern?\b/g, "ohne ei").match(/\bohne \S+|\S+/g) ?? [];
 }
 
+// How to install the site as an app in this browser, or null where there is no point: on computers and in the app itself.
+// Checked in December 2026 with the browsers' help pages. The words in quotes are those in the menus.
+function installSteps() {
+  const { userAgent: agent, maxTouchPoints: fingers } = navigator;
+  if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) return null;
+  // Tablets often pretend to be a computer: an iPad says "Macintosh", one with Android "Linux".
+  const disguised = fingers > 1 && matchMedia("(pointer: coarse)").matches;
+  const iPad = /iPad/.test(agent) || (/Macintosh/.test(agent) && disguised);
+  const apple = iPad || /iPhone|iPod/.test(agent);
+  if (!apple && !/Android/.test(agent) && !(/Linux/.test(agent) && disguised)) return null;
+
+  // Pages opened inside apps such as Instagram can't be installed.
+  if (/Instagram|FBA[NV]|; wv\)/.test(agent) || (apple && !/Safari\//.test(agent))) {
+    const browser = apple ? "In Safari" : "Im Browser";
+    return { inside: true, steps: ["Das Menü dieser App öffnen, meist drei Punkte oben rechts.", `„${browser} öffnen“ wählen.`, "Dort noch einmal auf „Als App installieren“ tippen."] };
+  }
+  if (apple) {
+    const other = /CriOS|FxiOS|EdgiOS|OPT\/|DuckDuckGo|GSA\//.test(agent);
+    const version = other ? 0 : Number(agent.match(/Version\/(\d+)/)?.[1] ?? 0);
+    let share = "Auf das Teilen-Symbol tippen: ein Quadrat mit einem Pfeil nach oben.";
+    if (!iPad && version >= 27) share = "In der Adressleiste links auf das Menü mit den Strichen tippen, dann auf „Teilen“.";
+    else if (!iPad && version === 26) share = "Neben der Adressleiste auf die drei Punkte tippen, dann auf „Teilen“.";
+    return { apple, steps: [
+      share,
+      "„Zum Home-Bildschirm“ wählen. Fehlt es, erst auf „Mehr anzeigen“ tippen oder nach unten wischen.",
+      version >= 26 ? "„Als Web-App öffnen“ eingeschaltet lassen und auf „Hinzufügen“ tippen." : "Auf „Hinzufügen“ tippen.",
+    ] };
+  }
+  if (/SamsungBrowser/.test(agent)) return { steps: ["Unten rechts auf das Menü mit den drei Strichen tippen.", "„Seite hinzufügen zu“ wählen, dann „Startbildschirm“.", "Mit „Hinzufügen“ bestätigen."] };
+  if (/Firefox/.test(agent)) return { steps: ["Auf das Menü mit den drei Punkten tippen.", "„App zum Startbildschirm hinzufügen“ wählen. Fehlt es, erst auf „Mehr“ tippen.", "Mit „Automatisch hinzufügen“ oder „Hinzufügen“ bestätigen."] };
+  return { steps: ["Auf das Menü mit den drei Punkten tippen.", "„Installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.", "Mit „Installieren“ bestätigen."] };
+}
+
+function installButton() {
+  const how = installSteps();
+  if (!how) return;
+  const button = $("installieren");
+  const guide = $("anleitung");
+  let offer = null; // the browser's own install window, once it allows it. Chrome waits about 30 seconds.
+  let found = false;
+
+  function installed(yes) {
+    try {
+      if (yes === true) localStorage.setItem("installiert", "ja");
+      else if (yes === false) localStorage.removeItem("installiert");
+      return localStorage.getItem("installiert") === "ja";
+    } catch { return yes === true; }
+  }
+  function show(hide = installed()) {
+    button.hidden = found || hide;
+    $("jetzt").hidden = !offer;
+    guide.querySelector("ol").hidden = Boolean(offer);
+  }
+  function done() {
+    offer = null;
+    show(installed(true));
+    guide.close();
+  }
+  async function install() {
+    const current = offer;
+    offer = null; // can be used only once
+    guide.close();
+    current.prompt();
+    const { outcome } = await current.userChoice;
+    if (outcome === "accepted") done();
+    else show();
+  }
+  // Chrome on Android says if the app is there, also after it was removed.
+  async function look() {
+    if (document.visibilityState !== "visible") return;
+    try { found = (await navigator.getInstalledRelatedApps?.() ?? []).length > 0; } catch { /* only in some browsers */ }
+    show();
+  }
+
+  guide.querySelector("ol").append(...how.steps.map((step) => element("li", {}, element("p", { textContent: step }))));
+  $("eigene-liste").hidden = !how.apple;
+  $("erledigt").hidden = Boolean(how.inside);
+  button.addEventListener("click", () => { if (offer) install(); else guide.showModal(); });
+  $("jetzt").addEventListener("click", install);
+  $("spaeter").addEventListener("click", () => guide.close());
+  $("erledigt").addEventListener("click", done);
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault(); // no banner of the browser, this button is enough
+    offer = event;
+    show(installed(false)); // browsers only offer it while the app is not there
+  });
+  window.addEventListener("appinstalled", done);
+  document.addEventListener("visibilitychange", look);
+  look();
+}
+
 function startPage() {
+  installButton();
   const checkResults = uploadResults();
   kitchenTimers();
   $("modus").addEventListener("click", modus.change);

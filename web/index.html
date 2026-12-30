@@ -12,7 +12,7 @@
 <link rel="icon" href="logo-rund.png?v=$version" sizes="512x512">
 <link rel="icon" href="logo.svg?v=$version" type="image/svg+xml">
 <link rel="apple-touch-icon iphone" href="logo.png?v=$version">
-<link rel="manifest" href="start.webmanifest?v=$version">
+<link rel="manifest" href="start.webmanifest">
 <script src="app.js?v=$version" defer></script>
 </head>
 <body class="start">
@@ -28,6 +28,7 @@
   <h1><img src="logo.svg?v=$version" alt="" width="28" height="28"><span>$ueberschrift</span></h1>
   <div class="oben"><a href="$einsenden" aria-label="Rezept einsenden">Einsenden</a><button type="button" id="modus"></button></div>
   <p>$untertitel</p>
+  <button type="button" id="installieren" hidden>Als App installieren</button>
 </header>
 <section id="neu" aria-label="Neue Rezepte" hidden></section>
 <div class="suche" role="search">
@@ -58,5 +59,13 @@ $karten
 </main>
 <div class="leiste"><a class="knopf leise" href="zuhause.html">Kochen, was da ist</a><a id="zur-liste" class="knopf" href="einkaufsliste.html">Einkaufsliste</a></div>
 <div id="timer-seite"><ul id="timer" class="timer" aria-label="Timer" hidden></ul></div>
+<dialog id="anleitung" aria-labelledby="anleitung-titel">
+  <h2 id="anleitung-titel" tabindex="-1" autofocus>Als App installieren</h2>
+  <p id="wozu">Dann liegen die Rezepte mit eigenem Symbol neben den anderen Apps.</p>
+  <ol class="schritte"></ol>
+  <p id="eigene-liste" hidden>Die App hat eine eigene Einkaufsliste. Was hier im Browser darauf steht, kommt nicht mit.</p>
+  <button type="button" id="jetzt" class="knopf" hidden>Jetzt installieren</button>
+  <div><button type="button" id="spaeter">Schließen</button><button type="button" id="erledigt">Ist installiert</button></div>
+</dialog>
 </body>
 </html>

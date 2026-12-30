@@ -82,6 +82,19 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .oben a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .5rem; color: var(--leise); font-weight: 500; }
 #modus { display: grid; place-items: center; width: 2.75rem; padding: 0; background: none; }
 #modus::before { content: ""; width: 1.2rem; height: 1.2rem; border: 2px solid var(--leise); border-radius: 50%; background: linear-gradient(90deg, var(--leise) 50%, transparent 50%); }
+#installieren { margin: .35rem 0 .25rem; background: var(--blass); color: var(--marke); }
+#anleitung {
+  width: 100%; max-width: 32rem; max-height: 100dvh; margin: auto auto 0; padding: 1.25rem 1.1rem calc(1rem + env(safe-area-inset-bottom)); overflow-y: auto;
+  border: 0; border-radius: 1.1rem 1.1rem 0 0; background: var(--grund); color: var(--schrift);
+}
+#anleitung::backdrop { background: rgb(0 0 0 / .5); }
+#anleitung h2 { margin-bottom: .4rem; outline: 0; }
+#anleitung :is(ol, #eigene-liste, .knopf) { margin-top: 1rem; }
+#eigene-liste { color: var(--leise); }
+#jetzt { width: 100%; }
+#anleitung div { display: flex; gap: .5rem; margin-top: 1rem; }
+#anleitung div button { flex: 1; padding: 0 .5rem; }
+#erledigt { background: var(--blass); color: var(--marke); }
 /* New since the last visit (web/app.js): quieter than an answer to somebody's own recipe */
 #neu { margin: .5rem max(1rem, calc((100vw - 68rem) / 2)) .25rem; padding: .5rem 1.1rem; border-radius: .8rem; background: var(--blass); }
 #neu a { padding: .45rem 0; color: var(--marke); font-weight: 700; }
@@ -314,7 +327,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #dazu, #geschickt, #zuletzt, .weg, .entfernen, .meldung, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu { display: none; } }
+@media print { .leiste, #dazu, #geschickt, #zuletzt, .weg, .entfernen, .meldung, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu, #installieren { display: none; } }
 /* The shopping list on paper or as a PDF: what is still to buy, on one page if possible. */
 @media print {
   .einkaufsliste .spalten { display: block; margin-top: 1rem; }

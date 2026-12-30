@@ -83,6 +83,10 @@ Ein Satz zum Rezept.
   wenn ein anderes Rezept den Rest braucht. Was als Rest zählt, steht in `seite.yml` unter `reste`.
 - Nach dem ersten Besuch funktioniert die Seite auch ohne Internet: `web/sw.js` legt alle Seiten im Browser ab, nur Fotos
   nicht. Mit Verbindung kommt immer der neueste Stand. Bei schwachem Empfang erscheint nach 3 Sekunden die Kopie.
+- "Als App installieren" steht auf der Startseite nur auf Handys und Tablets, nicht in der installierten App. Kann der
+  Browser es selbst, öffnet der Knopf dessen Fenster, sonst zeigt er die Schritte für diesen Browser (`installSteps` in
+  `web/app.js`). Ändert ein Browser seine Menüs, dort anpassen. iPhone und Firefox verraten nicht, ob die App schon da
+  ist: Dort verschwindet der Knopf nach einem Tipp auf "Ist installiert".
 - Die Seite ist öffentlich: Texte und Fotos aus Büchern oder von anderen Seiten nicht übernehmen,
   Zubereitung in eigenen Worten schreiben. Handyfotos vorher ohne Standortdaten exportieren und verkleinern.
 

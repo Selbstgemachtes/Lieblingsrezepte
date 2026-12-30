@@ -28,7 +28,7 @@ Mürbe Orangenplätzchen mit einer Haube aus Walnussbaiser.
 1. Butter würfeln und mit Puderzucker, Orangenschale, Mehl und Salz rasch glatt kneten.
 2. Walnusskerne fein hacken.
 3. Eiweiß und Salz mit dem Mixer zu festem Schnee schlagen. Den Zucker löffelweise dazugeben und 10 bis 15 Minuten weiterschlagen, bis die Masse fest glänzt.
-4. Die gehackten Walnüsse vorsichtig unterziehen.
+4. Die gehackten Walnüsse vorsichtig unterheben.
 5. Backofen auf 150 °C Ober-/Unterhitze oder 120 °C Umluft vorheizen. Mehrere Bleche mit Backpapier belegen.
 6. Aus dem Teig haselnussgroße Kugeln formen, flach drücken und in jede eine kleine Mulde drücken. Alternativ flache Streifen formen. Auf die Bleche legen.
 7. Mit zwei Teelöffeln etwas Baisermasse in jede Mulde geben.
@@ -36,5 +36,5 @@ Mürbe Orangenplätzchen mit einer Haube aus Walnussbaiser.
 9. Bleche nacheinander jeweils etwa 30 Minuten backen.
 
 ## Tipps
-- Haltbarkeit: 3 bis 4 Wochen.
-- Auch zum Ausstechen geeignet: Teig zwischen zwei Lagen Folie ausrollen und vorher 30 Minuten einfrieren.
+- Die Plätzchen halten 3 bis 4 Wochen.
+- Auch zum Ausstechen geeignet: Teig zwischen zwei Lagen Folie ausrollen und vor dem Ausstechen 30 Minuten einfrieren.

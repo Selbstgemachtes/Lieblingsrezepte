@@ -38,4 +38,4 @@ Mürbeteig mit karamelligem Mandelbelag und feinen Schokofäden.
 6. Bei gleicher Temperatur weitere 15 bis 20 Minuten backen, bis die Mandeln goldbraun sind. Abkühlen lassen.
 7. Kuvertüre grob hacken und über einem heißen Wasserbad schmelzen. Mit einem Löffel in dünnen Fäden darüberziehen.
 8. Kirschen klein schneiden und darüberstreuen.
-9. In etwa 6 cm große Quadrate schneiden und jedes schräg halbieren. Am besten geht das mit einem langen, scharfen Messer.
+9. Die Platte in etwa 6 cm große Quadrate schneiden und jedes schräg halbieren. Am besten geht das mit einem langen, scharfen Messer.

@@ -39,5 +39,5 @@ Herzhafter Mürbeteigkuchen mit Speck, Käse und Lauch in einem Guss aus Eiern u
 9. Den Belag auf dem vorgebackenen Boden verteilen und die Quiche 25 Minuten fertig backen.
 
 ## Tipps
-- Mit Umluft bei 180 °C backen, dann ohne Vorheizen.
+- Mit Umluft geht es auch: bei 180 °C backen, dann ohne Vorheizen.
 - Klassisch kommt die Quiche ohne Lauch aus.

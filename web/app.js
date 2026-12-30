@@ -964,6 +964,9 @@ function wholeEggs(parts) {
   }];
 }
 
+// A single word is a noun, so it starts with a capital: "ananassaft".
+const asNoun = (text) => (/^\p{Ll}[^\p{Lu}\s]*$/u.test(text) ? text[0].toUpperCase() + text.slice(1) : text);
+
 // Read what somebody typed in, such as "2 Zwiebeln", "500g Mehl" or "Milch 1 l", like a line of a recipe.
 // Whatever is not understood stays a name without an amount.
 function readOwn(line, { eigeneEinheiten, namen }) {
@@ -978,9 +981,9 @@ function readOwn(line, { eigeneEinheiten, namen }) {
   const known = (name) => find(namen, name) ?? find(namen, name.replace(/[()]/g, "")); // also "Mandeln (gemahlen)"
   const unitOf = (word) => find(eigeneEinheiten, word);
   const part = (name, amount, [unit, factor], front) => {
-    const [one, many] = known(name) ?? [name.toLowerCase(), name];
+    const [one, many] = known(name) ?? [name.toLowerCase(), asNoun(name)];
     return {
-      name: one, mehrzahl: many, text: name, menge: amount === null ? null : amount * factor, einheit: unit,
+      name: one, mehrzahl: many, text: asNoun(name), menge: amount === null ? null : amount * factor, einheit: unit,
       hinweis: "", wunsch: false, zeile: line, vorn: front,
     };
   };
@@ -1047,7 +1050,8 @@ function suggestions(data, useful = () => true) {
 
 // The section of the shop where a product is, as its place in data.abteilungen. Of a name we don't know, the end tells most:
 // "Kirschsaft" is a juice, "rote Zwiebeln" are onions. What is left comes last.
-function sectionOf(name, { abteilungen, abteilung, namen }) {
+function sectionOf(name, data) {
+  const { abteilungen, abteilung, namen } = data;
   const text = name.toLowerCase().replace(/\s*\(.*$/, "");
   const find = (word) => {
     if (Object.hasOwn(abteilung, word)) return abteilung[word];
@@ -1058,7 +1062,9 @@ function sectionOf(name, { abteilungen, abteilung, namen }) {
   if (/^(tk|tiefkühl|tiefgekühlt)/.test(text)) return find("tiefkühlgemüse");
   const ends = [...Object.keys(abteilung), ...Object.keys(namen)].filter((word) => (
     text.endsWith(word) && (word.length > 3 || text.endsWith(` ${word}`)) && find(word) !== undefined));
-  return ends.length ? find(ends.reduce((a, b) => (b.length > a.length ? b : a))) : abteilungen.length;
+  if (ends.length) return find(ends.reduce((a, b) => (b.length > a.length ? b : a)));
+  // Notes often follow the name: "Zitronensaft viel", "Rum 2 Flaschen".
+  return text.includes(" ") ? sectionOf(text.replace(/\s+\S*$/, ""), data) : abteilungen.length;
 }
 
 // Add up the ingredients of all recipes on the list and what people typed in.
@@ -1111,7 +1117,7 @@ function addUp(list, data) {
     if (own.length === 1 && !item.imRezept) {
       const [{ zeile, vorn }] = own;
       return {
-        ...always, menge: vorn, name: zeile.slice(vorn.length).trim(), hinweis: "", vorrat: false, eigen: "", eintrag: zeile,
+        ...always, menge: vorn, name: asNoun(zeile.slice(vorn.length).trim()), hinweis: "", vorrat: false, eigen: "", eintrag: zeile,
       };
     }
     // Roughly right for ml and for g, and rather too much than too little.
@@ -1388,7 +1394,7 @@ function shoppingPage() {
     $("meldung").hidden = true; // undoing something older would take the new entry away
     show();
     const { abteilung } = items.find((item) => item.schluessel === part.name);
-    $("zuletzt").textContent = `Eingetragen unter „${data.abteilungen[abteilung] ?? "Sonstiges"}“: ${line}`;
+    $("zuletzt").textContent = `Eingetragen unter „${data.abteilungen[abteilung] ?? "Sonstiges"}“: ${`${part.vorn} ${asNoun(line.slice(part.vorn.length).trim())}`.trim()}`;
   }
   $("rueckgaengig").addEventListener("click", () => {
     undo(removed);

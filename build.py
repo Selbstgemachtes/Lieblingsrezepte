@@ -344,7 +344,9 @@ def known_names(data, names, site):
             learn(item["name"], item["name"])
             learn(item["text"], item["name"])
     for spelling, name in names["gleich"].items():
-        learn(spelling, names["einzahl"].get(name, name))
+        one = names["einzahl"].get(name, name)
+        learn(spelling, one)
+        learn(one, one)
     for name, others in (site.get("suche") or {}).items():
         if name.lower() in found:
             for other in others:

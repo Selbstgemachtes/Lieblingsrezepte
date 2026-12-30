@@ -129,6 +129,8 @@ einkaufsliste:
     Fetakäse: Feta
     Fischsoße: Fischsauce
     Gehacktes: Hackfleisch
+    Gingerbeer: Ginger Beer
+    Ingwerbier: Ginger Beer
     gekochter Schinken: Kochschinken
     geräucherter Lachs: Räucherlachs
     gemischtes Hack: gemischtes Hackfleisch
@@ -142,6 +144,8 @@ einkaufsliste:
     Schoko: Schokolade
     Schweinehack: Schweinehackfleisch
     Sprudel: Mineralwasser
+    Sprudelwasser: Mineralwasser
+    Vodka: Wodka
     Stärke: Speisestärke
     Walnuss: Walnüsse
     Weizenmehl: Mehl
@@ -152,27 +156,27 @@ einkaufsliste:
   unwichtig: [weich, kalt, lauwarm, heiß, geschält, gehäuft, abgetropft, aufgetaut, abgerieben, Schale abgerieben,
     fein gerieben, frisch gerieben, frisch gemahlen, vor dem Pressen gewogen, zum Einreiben]
   # Was die Liste beim Eintippen außer den Zutaten der Rezepte noch vorschlägt.
-  vorschlaege: [Ahornsirup, Allzweckreiniger, Alufolie, Apfelsaft, Aufschnitt, Babybrei, Backpapier, Badreiniger,
+  vorschlaege: [Ahornsirup, Allzweckreiniger, Alufolie, Ananassaft, Apfelsaft, Aufschnitt, Babybrei, Backpapier, Badreiniger,
     Balsamico, Batterien, Bier, Binden, Biomüllbeutel, Blaubeeren, Blumen, Blumenerde, Bodylotion, Bohnen, Bonbons,
     Bratwurst, brauner Zucker, Brokkoli, Bulgur, Buttermilch, Camembert, Cashewkerne, Chiasamen, Chips, Cola,
     Cornflakes, Couscous, Datteln, Deo, Duschgel, Eis, Eisbergsalat, Eistee, Entkalker, Erbsen, Erdbeeren,
     Erdnussbutter, Erdnüsse, Espresso, Essig, Feigen, Feldsalat, Fenchel, Feuchttücher, Feuerzeug, Fisch,
     Fischstäbchen, Fleckentferner, Frischhaltefolie, Garnelen, Gefrierbeutel, gehackte Haselnüsse, gehackte Mandeln, gehackte Tomaten, Gelatine,
-    Geschenkpapier, Geschirrtücher, Gewürzgurken, Glasreiniger, Glühbirnen, Gnocchi, Grillkohle, Gummibärchen,
+    Geschenkpapier, Geschirrtücher, Gewürzgurken, Gin, Ginger Ale, Ginger Beer, Glasreiniger, Glühbirnen, Gnocchi, Grillkohle, Gummibärchen,
     Haarspray, Hackfleisch, Haferflocken, Hafermilch, Hähnchen, Hähnchenbrust, Handcreme, Handseife, Himbeeren,
     Hundefutter, Hustenbonbons, Hüttenkäse, Joghurt, Kaffee, Kaffeefilter, Kapern, Käse, Katzenfutter, Katzenstreu,
     Kaugummi, Kefir, Kekse, Kerzen, Ketchup, Kichererbsen, Kidneybohnen, Kirschen, Kirschtomaten, Klarspüler,
     Klebeband, Klopapier, Klöße, Knäckebrot, Knoblauch, Knödel, Kopfschmerztabletten, Kroketten, Kuchen,
-    Küchenrolle, Lachs, Lasagneplatten, Leberwurst, Leinsamen, Limonade, Linsen, Mais, Mandeln, Mandelmilch, Mandelstifte, Marmelade,
+    Küchenrolle, Lachs, Lasagneplatten, Leberwurst, Leinsamen, Likör, Limonade, Linsen, Mais, Mandeln, Mandelmilch, Mandelstifte, Marmelade,
     Mascarpone, Maultaschen, Mayonnaise, Minze, Müllbeutel, Mundspülung, Müsli, Natron, Nudeln, Nüsse, Nutella,
     Oliven, Orangensaft, Parmesan, passierte Tomaten, Pesto, Pflaster, Pizza, Pommes, Pudding, Putenbrust,
     Putzlappen, Quinoa, Radieschen, Rapsöl, Rasierklingen, Rasierschaum, Reibekäse, Reis, Remoulade, Rosenkohl,
-    Rosinen, Röstzwiebeln, Rote Bete, Rotkohl, Rotwein, Rucola, Saft, Salat, Salzstangen, Sauerkraut, Schinken,
+    Rosinen, Röstzwiebeln, Rote Bete, Rotkohl, Rotwein, Rucola, Rum, Saft, Salat, Salzstangen, Sauerkraut, Schinken,
     Schnittlauch, Schwämme, Seife, Sekt, Sellerie, Senf, Servietten, Sesam, Shampoo, Skyr, Slipeinlagen, Sojamilch,
     Sonnenblumenkerne, Sonnenblumenöl, Sonnencreme, Spaghetti, Spargel, Spinat, Spülmaschinensalz,
     Spülmaschinentabs, Spülmittel, Spülung, Staubsaugerbeutel, Streichhölzer, Suppengrün, Tampons, Taschentücher,
-    Tee, Teelichter, Thunfisch, Tiefkühlgemüse, Tiefkühlpizza, Toast, Tomatensoße, Tortellini, Tortillas, Trauben,
-    Walnüsse, Waschmittel, Wattepads, Wattestäbchen, WC-Reiniger, Weichspüler, Wein, Weißwein, Windeln, Wraps,
+    Tee, Teelichter, Thunfisch, Tiefkühlgemüse, Tiefkühlpizza, Toast, Tomatensoße, Tonic Water, Tortellini, Tortillas, Trauben,
+    Walnüsse, Waschmittel, Wattepads, Wattestäbchen, WC-Reiniger, Weichspüler, Wein, Weißwein, Windeln, Wodka, Wraps,
     Wurst, Würstchen, Zahnbürste, Zahnpasta, Zahnseide, Zwieback]
   # Wo etwas im Laden steht, in der Reihenfolge eines Einkaufs. Was hier fehlt, findet die Seite oft über das Ende
   # des Namens (Kirschsaft über Saft), sonst steht es unter "Sonstiges".
@@ -194,7 +198,7 @@ einkaufsliste:
       frische Hefe, Frischkäse, Gouda, Hüttenkäse, Joghurt, Kartoffelsalat, Käse, Kefir, Kräuter-Crème-fraîche,
       Margarine, Mascarpone, Milch, Mozzarella, Nudelsalat, Parmesan, Pudding, Quark, Reibekäse, Sauerrahm,
       Schlagsahne, Schmand, Skyr, Tofu, vegane Butter, veganer Joghurt, veganer Parmesan]
-    Vorräte und Gewürze: [Ahornsirup, Aprikosenmarmelade, Balsamico, Basilikumpesto, Bohnen, Bulgur, Butterschmalz,
+    Vorräte und Gewürze: [Agavendicksaft, Ahornsirup, Aprikosenmarmelade, Balsamico, Basilikumpesto, Bohnen, Bulgur, Butterschmalz,
       Cashewkerne, Chiasamen, Chiliflocken, Cornflakes, Couscous, Cranberrysauce, Currypulver, Erbsen, Erdnussbutter,
       Essig, Fett, Fischsauce, gegrillte Paprika, gehackte Tomaten, Gemüsebrühe, geräuchertes Paprikapulver,
       getrocknete Tomaten, getrocknetes Basilikum, Gewürz, Gewürzgurken, Gewürzmischung, Glasnudeln, Gnocchi,
@@ -205,7 +209,8 @@ einkaufsliste:
       Punschgewürz, Quinoa, Rapsöl, Reis, Reisessig, Reispapier, Remoulade, Röstzwiebeln, rote Grütze, rote Linsen,
       Rotkohl, Saaten, Salz, Sauce, Sauerkraut, schwarze Linsen, Semmelbrösel, Senf, Sesam, Sesamöl, Sojasauce, Sonnenblumenkerne,
       Sonnenblumenöl, Soße, Spaghetti, Stachelbeeren, stückige Tomaten, Suppe, Thunfisch, Thymian, Tomatenmark,
-      Tomatensoße, Tortellini, vegane Mayonnaise, Zimt, Zitronensaft]
+      Tomatensoße, Tortellini, vegane Mayonnaise, Zimt, Zitronensaft,
+      Zuckerrübensirup]
     Backen: [Backpulver, brauner Zucker, Dattelsüße, Datteln, Dinkelvollkornmehl, gehackte Haselnüsse, gehackte
       Mandeln, Gehackte Nüsse, Gelatine, gemahlene Haselnüsse, gemahlene Mandeln, Haselnüsse, Kakao, Kandierte rote
       Kirschen, Kokosraspeln, Lebkuchengewürz, Mandelblättchen, Mandeln, Mandelstifte, Mehl, Mohn, Natron, Nüsse,
@@ -214,8 +219,13 @@ einkaufsliste:
       Zartbitterschokolade, Zitronat, Zucker]
     Süßes und Knabbereien: [Bonbons, Chips, Erdnüsse, Gummibärchen, Hustenbonbons, Kaugummi, Kekse, Salzstangen,
       Schokokuss, Schokolade]
-    Getränke: [Apfelsaft, Bier, Cola, Eistee, Espresso, Hafermilch, Kaffee, Kaffeebohnen, Korn, Limonade, Mandelmilch, Maracujasaft,
-      Mineralwasser, Orangensaft, Rotwein, Saft, Sekt, Sojamilch, Tee, Wasser, Wein, Weißwein]
+    Getränke: [Amaretto, Ananassaft, Apfelsaft, Aperol, Baileys, Bier, Bitter Lemon, Brandy, Campari, Cappuccino,
+      Champagner, Cider, Club Mate, Cognac, Cola, Drink, Eistee, Energydrink, Espresso, Fanta, Früchtetee, Getränke, Gin,
+      Ginger Ale, Ginger Beer, Grüntee, Hafermilch, Hefeweizen, Ingwertee, Kaffee, Kaffeebohnen, Kaffeekapseln,
+      Kaffeepads, Kaffeepulver, Kamillentee, Korn, Kräutertee, Likör, Limo, Limonade, Mandelmilch, Maracujasaft,
+      Mineralwasser, Nektar, Orangensaft, Ouzo, Pfefferminztee, Pils, Prosecco, Punsch, Radler, Red Bull, Rotwein, Rum,
+      Saft, Schnaps, Schorle, Schwarztee, Sekt, Sirup, Smoothie, Sojamilch, Spezi, Sprite, Tee, Teebeutel, Tequila,
+      Tonic, Tonic Water, Wasser, Wein, Weinbrand, Weißwein, Wermut, Whiskey, Whisky, Wodka]
     Tiefkühl: [Eis, Fischstäbchen, Kroketten, Pizza, Pommes, Speiseeis, Tiefkühlgemüse, Tiefkühlpizza]
     Drogerie und Haushalt: [Allzweckreiniger, Alufolie, Babybrei, Backpapier, Badreiniger, Batterie, Batterien, Binden,
       Biomüllbeutel, Blumen, Blumenerde, Bodylotion, Deo, Duschgel, Entkalker, Feuchttücher, Feuerzeug,

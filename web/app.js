@@ -1122,7 +1122,7 @@ function addUp(list, data) {
   return [...items.values()].map((item) => {
     const own = item.eigene;
     // For the tick, before anything is converted for display.
-    const always = { abteilung: sectionOf(item.name, data), schluessel: item.name, bedarf: Object.fromEntries(item.mengen), quellen: [...item.quellen], platz: item.platz };
+    const always = { abteilung: sectionOf(item.name, data), schluessel: item.name, kennungen: [...new Set([item.name, ...own.map((part) => part.text.toLowerCase())])], bedarf: Object.fromEntries(item.mengen), quellen: [...item.quellen], platz: item.platz };
     // A single entry stays as it was typed in.
     if (own.length === 1 && !item.imRezept) {
       const [{ zeile, vorn }] = own;
@@ -1255,10 +1255,19 @@ function shoppingPage() {
   let list, items, removed;
   // A tick counts up to the amount it was set for: whoever needs more has to buy again, whoever needs less does not.
   // "Some more" without an amount changes nothing. Ticks from before 2026-12-29 hold the amount as text.
+  // Own entries are also ticked by the word that was typed in: the product it stands for can change with seite.yml, and a
+  // tab that is still open from before such a change knows only the word.
   function done(item) {
-    const bought = list.erledigt[item.schluessel];
+    const bought = list.erledigt[item.kennungen.find((name) => name in list.erledigt)];
     if (typeof bought !== "object") return bought === item.menge;
     return Object.entries(item.bedarf).every(([unit, amount]) => amount <= bought[unit] * 1.000001);
+  }
+
+  function setTick(item, bought) {
+    for (const name of item.kennungen) {
+      if (bought) list.erledigt[name] = bought;
+      else delete list.erledigt[name];
+    }
   }
 
   function removeOwn(key) {
@@ -1268,8 +1277,7 @@ function shoppingPage() {
   function itemRow(item) {
     const box = element("input", { type: "checkbox", checked: done(item) });
     box.addEventListener("change", () => {
-      if (box.checked) list.erledigt[item.schluessel] = item.bedarf;
-      else delete list.erledigt[item.schluessel];
+      setTick(item, box.checked && item.bedarf);
       tidyTicks();
       saveList(list);
     });
@@ -1331,16 +1339,17 @@ function shoppingPage() {
   function tidyTicks() {
     if (!Object.keys(list.rezepte).every((slug) => data.rezepte[slug])) return false; // their products are unknown here
     const before = JSON.stringify([list.erledigt, list.quellen]);
-    const ticked = items.filter((item) => item.schluessel in list.erledigt);
-    list.erledigt = Object.fromEntries(ticked.map(({ schluessel }) => [schluessel, list.erledigt[schluessel]]));
+    const ticked = items.filter(({ kennungen }) => kennungen.some((name) => name in list.erledigt));
+    list.erledigt = Object.fromEntries(ticked.flatMap(({ kennungen }) => kennungen.filter((name) => name in list.erledigt)
+      .map((name) => [name, list.erledigt[name]])));
     list.quellen = Object.fromEntries(ticked.map(({ schluessel, quellen }) => [schluessel, quellen]));
     return JSON.stringify([list.erledigt, list.quellen]) !== before;
   }
 
-  function show() {
+  function show(maySave = true) {
     items = addUp(list, data);
     const slugs = Object.keys(list.rezepte);
-    if (tidyTicks()) saveList(list);
+    if (tidyTicks() && maySave) saveList(list);
     const buy = items.filter((item) => !item.vorrat);
     const stock = items.filter((item) => item.vorrat);
     $("kaufen").replaceChildren(...[...data.abteilungen, "Sonstiges"].flatMap((section, place) => {
@@ -1357,9 +1366,9 @@ function shoppingPage() {
     $("leer").hidden = !empty;
   }
 
-  function load() {
+  function load(maySave) {
     list = loadList();
-    show();
+    show(maySave);
   }
 
   function change(message, action) {
@@ -1396,7 +1405,7 @@ function shoppingPage() {
     // Bought and typed in again: it is missing again, so the old entry no longer counts.
     if (before && done(before)) {
       removeOwn(part.name);
-      delete list.erledigt[part.name];
+      setTick(before, null);
     }
     // Without an amount, twice is no more than once.
     if (part.menge !== null || !list.eigene.some((other) => other.toLowerCase() === line.toLowerCase())) list.eigene.unshift(line);
@@ -1442,7 +1451,7 @@ function shoppingPage() {
     Object.assign(list.vorhanden, sent.vorhanden);
     const known = list.eigene.map((line) => line.toLowerCase());
     list.eigene.push(...sent.eigene.filter((line) => !known.includes(line.toLowerCase())));
-    for (const { schluessel, bedarf } of bought) list.erledigt[schluessel] ??= bedarf;
+    for (const { kennungen, bedarf } of bought) for (const name of kennungen) list.erledigt[name] ??= bedarf;
   }
   function showSent() {
     const sent = sentList();
@@ -1472,7 +1481,8 @@ function shoppingPage() {
 
   load();
   showSent();
-  onListChange(() => { load(); showSent(); });
+  // Two tabs that both save what they see of each other would never stop.
+  onListChange((event) => { load(event.type !== "storage"); showSent(); });
 }
 
 // What somebody has at home, as typed in. Stays until it is removed.

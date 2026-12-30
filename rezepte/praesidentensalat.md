@@ -30,7 +30,7 @@ Weißkohl, Möhren und Rote Bete mit gebratenen Kartoffelstiften, Hähnchen und 
 6. Die Hälfte des Öls in einer großen Pfanne erhitzen. Die Kartoffelstifte darin 12 bis 15 Minuten goldbraun braten, dabei öfter wenden. Salzen und herausnehmen. {Öl, Salz}
 7. Hähnchenbrust in Streifen schneiden. Im restlichen Öl 5 bis 6 Minuten braten, bis sie innen nicht mehr rosa ist. Mit Salz und Pfeffer würzen. {Hähnchenbrust, Salz, Pfeffer}
 8. Das Hähnchen in die Mitte einer großen Schale geben. Weißkohl, Möhren, Rote Bete, Kartoffeln und Zwiebelringe in Häufchen rundherum anrichten.
-9. Mit der Mayonnaise servieren. Erst am Tisch mischen, damit die Kartoffelstifte knusprig bleiben.
+9. Mit der Mayonnaise servieren. Erst am Tisch mischen, damit die Kartoffelstifte knusprig bleiben. {Mayonnaise}
 
 ## Tipps
 - Alle Hauptzutaten kommen in gleicher Menge in die Schale. So lässt sich der Salat leicht vergrößern.

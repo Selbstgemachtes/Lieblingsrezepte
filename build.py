@@ -22,6 +22,8 @@ OUT = ROOT / "_site"
 #   pages have the one without, because Chrome would show that name instead of the recipe's on the home screen.
 # - On those pages Firefox would prefer the apple-touch-icon, but only if "rel" says nothing else. The word "iphone" there
 #   hides it, so that Firefox takes the round logo-rund.png.
+# - Only the start page can be installed as an app. Its start.webmanifest keeps one address without a version: Chrome on
+#   Android recognises the installed app by exactly this address, see installButton() in web/app.js.
 ASSETS = (
     "style.css", "app.js", "modus.js", "logo.svg", "logo-rund.png", "logo-voll.png", "logo.png",
     "start.webmanifest", "symbol.webmanifest",
@@ -762,7 +764,7 @@ def offline_copy(assets_version):
     addresses = []
     for path in sorted(OUT.rglob("*")):
         file = path.relative_to(OUT).as_posix()
-        if path.is_dir() or file.startswith("bilder/") or path.suffix in (".json", ".txt"):
+        if path.is_dir() or file.startswith("bilder/") or path.suffix in (".json", ".txt", ".webmanifest"):
             continue
         version.update(file.encode() + path.read_bytes())
         # The pages ask for these with their version, see main().

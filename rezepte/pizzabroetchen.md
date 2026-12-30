@@ -26,7 +26,7 @@ frage: Waren 15 Minuten im Ofen genug?
 
 ## Zubereitung
 1. Kochschinken und Salami fein würfeln. Knoblauch schälen und fein hacken.
-2. Beide Sorten Crème fraîche mit dem Tomatenmark glatt rühren. Fleisch, Emmentaler, Knoblauch und Kräuter untermischen. {Crème fraîche, Kräuter-Crème-fraîche, Tomatenmark, Emmentaler, Oregano, getrocknetes Basilikum}
+2. Beide Sorten Crème fraîche mit dem Tomatenmark glatt rühren. Schinken, Salami, Emmentaler, Knoblauch und Kräuter untermischen. {Crème fraîche, Kräuter-Crème-fraîche, Tomatenmark, Emmentaler, Oregano, getrocknetes Basilikum}
 3. Mit Pfeffer und wenig Salz abschmecken, denn Schinken, Salami und Käse sind schon salzig.
 4. Die Masse zugedeckt 30 Minuten in den Kühlschrank stellen.
 5. Backofen auf 180 °C Ober-/Unterhitze vorheizen. Zwei Bleche mit Backpapier belegen.

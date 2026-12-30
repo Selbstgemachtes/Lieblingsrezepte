@@ -1012,16 +1012,21 @@ const plain = (text) => text.toLowerCase().replaceAll("ß", "ss").normalize("NFD
 // Where useful is given, only products it accepts are suggested.
 function suggestions(data, useful = () => true) {
   const products = new Map();
-  const learn = (one, many, text, spelling) => {
-    if (!products.has(one)) products.set(one, { one, many, text, names: [one, many, text].map(plain), others: [], uses: 0 });
+  const learn = (one, many, spelling) => {
+    const text = many === `${one}e` ? one : many; // of these, one is usually enough: Brot, Blumenkohl
+    if (!products.has(one)) products.set(one, { one, many, text, names: [one, many].map(plain), said: [], others: [], uses: 0 });
     if (!spelling.includes(" ")) products.get(one).others.push(plain(spelling)); // Karotten, but not "kleine Möhren"
   };
   for (const name of data.vorschlaege) {
     const [one, many] = data.namen[name.toLowerCase()] ?? [name, name];
-    learn(one, many, name, name);
+    learn(one, many, name);
+    if (![one, many].includes(name)) { // Sprudel for Mineralwasser
+      products.get(one).said.push(name);
+      products.get(one).names.push(plain(name));
+    }
   }
   for (const [spelling, [one, many]] of Object.entries(data.namen)) {
-    learn(one, many, many === `${one}e` ? one : many, spelling); // of these, one is usually enough: Brot, Blumenkohl
+    learn(one, many, spelling);
   }
   for (const recipe of Object.values(data.rezepte)) for (const item of recipe.zutaten) products.get(item.name).uses += 1;
   for (const [key, { one, many }] of products) if (!useful({ name: one, mehrzahl: many })) products.delete(key);
@@ -1040,10 +1045,15 @@ function suggestions(data, useful = () => true) {
       if (others.some((name) => name.startsWith(start))) return 2;
       return start.length > 2 && !complete && names.some((name) => name.includes(start)) ? 3 : 4;
     };
-    const counted = ({ one, many }) => (menge > 1 ? many : one);
+    const label = ({ one, many, text: name, said }) => {
+      const word = said.find((other) => plain(other).startsWith(start));
+      const counted = menge !== null && !einheit;
+      if (word && !(counted && plain(one).startsWith(start))) return word; // but "2 knob" becomes "2 Knoblauchzehen"
+      return counted ? (menge > 1 ? many : one) : name;
+    };
     return [...products.values()].map((product) => [rank(product), product]).filter(([place]) => place < 4)
       .sort(([a, one], [b, other]) => a - b || weight(one) - weight(other) || one.text.localeCompare(other.text, "de"))
-      .slice(0, 4).map(([, product]) => `${vorn} ${menge !== null && !einheit ? counted(product) : product.text}`.trim())
+      .slice(0, 4).map(([, product]) => `${vorn} ${label(product)}`.trim())
       .filter((suggestion) => suggestion !== line);
   };
 }

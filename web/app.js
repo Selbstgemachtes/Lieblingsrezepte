@@ -294,11 +294,31 @@ function searchTerms(typed) {
   return words.replace(/\bohne eiern?\b/g, "ohne ei").match(/\bohne \S+|\S+/g) ?? [];
 }
 
+const insideApp = () => Boolean(navigator.standalone) || matchMedia("(display-mode: standalone)").matches;
+
+// What this browser knows about the app: "ja" if somebody said so, or when the app was last opened, because on Android it
+// shares the browser's storage. After 30 days without the app it may be gone. Other sites at this address have their own name.
+const installNote = {
+  name: "lieblingsrezepte-installiert",
+  read() {
+    try {
+      const note = localStorage.getItem(this.name);
+      return note === "ja" || Date.now() - Number(note) < 30 * 24 * 60 * 60 * 1000;
+    } catch { return false; }
+  },
+  write(note) {
+    try {
+      if (!note) localStorage.removeItem(this.name);
+      else if (localStorage.getItem(this.name) !== "ja") localStorage.setItem(this.name, note);
+    } catch { /* storage blocked: only for this page */ }
+  },
+};
+
 // How to install the site as an app in this browser, or null where there is no point: on computers and in the app itself.
 // Checked in December 2026 with the browsers' help pages. The words in quotes are those in the menus.
 function installSteps() {
   const { userAgent: agent, maxTouchPoints: fingers } = navigator;
-  if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) return null;
+  if (insideApp()) return null;
   // Tablets often pretend to be a computer: an iPad says "Macintosh", one with Android "Linux".
   const disguised = fingers > 1 && matchMedia("(pointer: coarse)").matches;
   const iPad = /iPad/.test(agent) || (/Macintosh/.test(agent) && disguised);
@@ -328,6 +348,7 @@ function installSteps() {
 }
 
 function installButton() {
+  if (insideApp()) installNote.write(Date.now());
   const how = installSteps();
   if (!how) return;
   const button = $("installieren");
@@ -335,21 +356,15 @@ function installButton() {
   let offer = null; // the browser's own install window, once it allows it. Chrome waits about 30 seconds.
   let found = false;
 
-  function installed(yes) {
-    try {
-      if (yes === true) localStorage.setItem("installiert", "ja");
-      else if (yes === false) localStorage.removeItem("installiert");
-      return localStorage.getItem("installiert") === "ja";
-    } catch { return yes === true; }
-  }
-  function show(hide = installed()) {
+  function show(hide = installNote.read()) {
     button.hidden = found || hide;
     $("jetzt").hidden = !offer;
     guide.querySelector("ol").hidden = Boolean(offer);
   }
   function done() {
     offer = null;
-    show(installed(true));
+    installNote.write("ja");
+    show(true);
     guide.close();
   }
   async function install() {
@@ -378,9 +393,11 @@ function installButton() {
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault(); // no banner of the browser, this button is enough
     offer = event;
-    show(installed(false)); // browsers only offer it while the app is not there
+    installNote.write(null);
+    show(false); // browsers only offer it while the app is not there
   });
   window.addEventListener("appinstalled", done);
+  window.addEventListener("storage", () => show());
   document.addEventListener("visibilitychange", look);
   look();
 }

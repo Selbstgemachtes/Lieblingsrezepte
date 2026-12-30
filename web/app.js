@@ -1280,6 +1280,9 @@ function shoppingPage() {
       setTick(item, box.checked && item.bedarf);
       tidyTicks();
       saveList(list);
+      // Not at once: while somebody is tapping, no other line should move under the finger.
+      clearTimeout(hideTicked.timer);
+      hideTicked.timer = setTimeout(hideTicked, 1000);
     });
     const text = element("span", {}, element("b", { textContent: item.menge }), ` ${item.name}`);
     if (item.hinweis) text.append(element("small", { textContent: item.hinweis }));
@@ -1335,6 +1338,15 @@ function shoppingPage() {
           ` ${unitName(tin ? tinName(recipe.einheit, tin.size) : recipe.einheit, count)}`), more));
   }
 
+  // With the switch on, only what is still missing is shown. Nothing is removed from the list.
+  function hideTicked() {
+    clearTimeout(hideTicked.timer);
+    const hide = $("nur-fehlendes").checked;
+    for (const row of document.querySelectorAll("#kaufen li, #vorrat li")) row.hidden = hide && row.querySelector("input").checked;
+    for (const part of [...$("kaufen").children, $("vorrat-teil")]) part.hidden = !part.querySelector("li:not([hidden])");
+    $("alles-da").hidden = !hide || !items.length || !items.every(done);
+  }
+
   // What has left the list is no longer in the basket when it returns another day. Returns whether anything changed.
   function tidyTicks() {
     if (!Object.keys(list.rezepte).every((slug) => data.rezepte[slug])) return false; // their products are unknown here
@@ -1358,7 +1370,7 @@ function shoppingPage() {
     }));
     $("vorrat").replaceChildren(...stock.map(itemRow));
     $("rezepte").replaceChildren(...slugs.map(recipeRow));
-    $("vorrat-teil").hidden = !stock.length;
+    hideTicked();
     $("rezepte-teil").hidden = !slugs.length;
     const empty = !slugs.length && !list.eigene.length;
     $("inhalt").hidden = $("kopieren").hidden = empty; // the way back stays
@@ -1397,6 +1409,12 @@ function shoppingPage() {
       else left.splice(index, 1);
     });
   }
+
+  try { $("nur-fehlendes").checked = localStorage.getItem("nur-fehlendes") === "ja"; } catch { /* storage blocked */ }
+  $("nur-fehlendes").addEventListener("change", ({ target }) => {
+    try { localStorage.setItem("nur-fehlendes", target.checked ? "ja" : "nein"); } catch { /* storage blocked */ }
+    hideTicked();
+  });
 
   entryField(data, addOwn);
   function addOwn(line) {

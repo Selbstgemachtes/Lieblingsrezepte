@@ -253,6 +253,9 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #kaufen section:first-child h3 { margin-top: 0; }
 #zuletzt:not(:empty) { margin-top: .5rem; color: var(--leise); overflow-wrap: anywhere; }
 #vorrat-teil { margin-top: 2rem; }
+.einkaufsliste .schalter { margin-bottom: .5rem; }
+.einkaufsliste .zutaten li:nth-child(n) { background: none; }
+.einkaufsliste .zutaten li:nth-child(odd of :not([hidden])) { background: color-mix(in srgb, var(--ton) 60%, var(--grund)); }
 #rezepte li { padding: .75rem 0 1rem; }
 .zeile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .25rem; }
 .zeile a { min-width: 0; padding: .5rem 0; font-weight: 600; overflow-wrap: break-word; hyphens: auto; }

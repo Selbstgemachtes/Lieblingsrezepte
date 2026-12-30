@@ -1,5 +1,5 @@
 ---
-titel: Rohkostsalat mit Hähnchen und Kartoffelstiften
+titel: Präsidentensalat
 kategorie: Salate
 zeit: 50
 aufwand: mittel

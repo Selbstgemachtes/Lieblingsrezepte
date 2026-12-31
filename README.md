@@ -73,11 +73,11 @@ Ein Satz zum Rezept.
   vorgeschlagen. Weitere Vorschläge wie Klopapier stehen unter `vorschlaege`.
   Ein Haken gilt bis zu der Menge, bei der er gesetzt wurde: Wird es mehr, ist er weg, wird es weniger, bleibt er.
   Wird ein Rezept umbenannt oder entfernt, meldet die Liste es als nicht gefunden.
-- "Gemeinsame Liste" hält eine Einkaufsliste auf mehreren Handys gleich. Sie braucht eine Firebase Realtime Database, deren
+- "Einkaufslisten verbinden" macht aus den Listen auf mehreren Handys eine. Eine zweite Liste gibt es nicht. Das braucht eine Firebase Realtime Database, deren
   Adresse in `seite.yml` unter `gemeinsam` steht. Fehlt die Zeile, schickt "Teilen" wie bisher nur eine Kopie.
   Die Regeln der Datenbank stehen in `regeln.json`. Sie werden in der Firebase-Konsole unter Realtime Database → Regeln
   eingefügt und nach jeder Änderung an der Datei dort erneuert. Zugriff auf eine Liste hat, wer ihren Link kennt; alle
-  Listen auflisten kann niemand. Die andere Person muss zusagen, bevor ihr Handy etwas sendet. "Nicht mehr teilen"
+  Listen auflisten kann niemand. Die andere Person muss zusagen, bevor ihr Handy etwas sendet. "Verbindung beenden"
   löscht die Liste auf dem Server für alle. Listen, die niemand beendet, bleiben dort liegen; `start` sagt, seit wann.
 - Die Kacheln der Startseite nennen zuerst die Zutaten, die ein Rezept ausmachen. Was dafür zu alltäglich ist, steht in
   `seite.yml` unter `alltaeglich`. Unter `suche` stehen andere Wörter für dasselbe, etwa "Porree" für "Lauch".

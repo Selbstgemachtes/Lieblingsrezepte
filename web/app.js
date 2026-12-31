@@ -1940,18 +1940,18 @@ function shoppingPage() {
     const together = Boolean(shared?.id);
     $("gemeinsam-stand").hidden = !shared;
     $("gemeinsam-ok").hidden = !shared?.beendet;
-    $("gemeinsam-text").textContent = shared?.beendet ? "Die Liste wird nicht mehr geteilt. Deine bleibt, wie sie ist."
-      : live.late ? "Gemeinsame Liste, gerade ohne Verbindung. Deine Änderungen kommen später an."
-        : shared?.zugesagt ? "Gemeinsame Liste" : "Gemeinsame Liste. Es hat noch niemand zugesagt.";
-    $("leeren-text").textContent = together ? "Wirklich alles löschen? Die Liste wird für alle leer, die sie teilen." : "Wirklich alles von der Liste löschen?";
+    $("gemeinsam-text").textContent = shared?.beendet ? "Die Verbindung wurde beendet. Deine Liste bleibt, wie sie ist."
+      : live.late ? "Verbunden, aber gerade ohne Internet. Deine Änderungen kommen später an."
+        : shared?.zugesagt ? "Verbunden: Ihr habt dieselbe Liste." : "Einladung offen: Es hat noch niemand zugesagt.";
+    $("leeren-text").textContent = together ? "Wirklich alles löschen? Die Liste wird für alle leer, die verbunden sind." : "Wirklich alles von der Liste löschen?";
     $("teilen-wahl").hidden = together;
     $("teilen-laeuft").hidden = !together || ask;
     $("teilen-ende").hidden = !together || !ask;
     $("teilen-zu").hidden = ask;
     $("teilen-hinweis").textContent = "";
-    $("einladen").textContent = "Link schicken";
-    $("einladen-text").textContent = shared?.zugesagt ? "Ihr habt dieselbe Liste. Mit dem Link können noch mehr Leute mitmachen."
-      : "Schick den Link an die andere Person. Sobald sie zusagt, habt ihr dieselbe Liste.";
+    $("einladen").textContent = "Einladung schicken";
+    $("einladen-text").textContent = shared?.zugesagt ? "Eure Listen sind verbunden. Mit derselben Einladung können noch mehr Leute dazukommen."
+      : "Schick der anderen Person eine Einladung. Sobald sie zusagt, sind eure Listen verbunden.";
   }
   // While the server is asked, the button waits. Without a connection nothing changes.
   async function online(button, action, note) {
@@ -1971,7 +1971,7 @@ function shoppingPage() {
   });
   $("einladen").addEventListener("click", () => {
     const link = `${location.origin}${location.pathname}#gemeinsam=${loadShared().id}`;
-    const text = `Machst du bei meiner Einkaufsliste mit? Dann haben wir beide dieselbe:\n${link}`;
+    const text = `Wollen wir unsere Einkaufslisten verbinden? Dann haben wir beide dieselbe:\n${link}`;
     send(text, async () => {
       let result = "Link kopiert";
       try { await navigator.clipboard.writeText(text); } catch { result = "Geht gerade nicht"; }
@@ -2003,8 +2003,8 @@ function shoppingPage() {
     if (!id) return;
     const full = Object.keys(list.rezepte).length + list.eigene.length > 0;
     $("einladung-text").textContent = shared?.id
-      ? "Du teilst schon eine Liste. Beende das zuerst unter „Teilen“ und öffne den Link dann noch einmal."
-      : `Wenn du mitmachst, habt ihr dieselbe Liste: Was du einträgst oder abhakst, sehen auch die anderen, und umgekehrt.${full ? " Was schon auf deiner Liste steht, kommt dazu." : ""}`;
+      ? "Deine Liste ist schon verbunden. Beende diese Verbindung zuerst unter „Teilen“ und öffne die Einladung dann noch einmal."
+      : `Dann habt ihr nur noch eine Liste: Was du einträgst oder abhakst, sehen auch die anderen, und umgekehrt.${full ? " Was schon auf deiner steht, bleibt darauf." : ""}`;
     $("mitmachen").hidden = $("einladung-ort").hidden = Boolean(shared?.id);
     $("nicht-mitmachen").textContent = shared?.id ? "OK" : "Nein danke";
     $("einladung-hinweis").textContent = "";
@@ -2040,7 +2040,7 @@ function shoppingPage() {
       closeInvitation();
       return showSharing();
     }
-    $("einladung-text").textContent = "Diese Einladung gilt nicht mehr. Lass dir bitte einen neuen Link schicken.";
+    $("einladung-text").textContent = "Diese Einladung gilt nicht mehr. Lass dir bitte eine neue schicken.";
     $("mitmachen").hidden = $("einladung-ort").hidden = true;
     $("nicht-mitmachen").textContent = "OK";
   });

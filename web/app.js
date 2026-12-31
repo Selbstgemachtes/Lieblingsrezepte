@@ -1940,18 +1940,16 @@ function shoppingPage() {
     const together = Boolean(shared?.id);
     $("gemeinsam-stand").hidden = !shared;
     $("gemeinsam-ok").hidden = !shared?.beendet;
-    $("gemeinsam-text").textContent = shared?.beendet ? "Die Verbindung wurde beendet. Deine Liste bleibt, wie sie ist."
-      : live.late ? "Verbunden, aber gerade ohne Internet. Deine Änderungen kommen später an."
-        : shared?.zugesagt ? "Verbunden: Ihr habt dieselbe Liste." : "Einladung offen: Es hat noch niemand zugesagt.";
-    $("leeren-text").textContent = together ? "Wirklich alles löschen? Die Liste wird für alle leer, die verbunden sind." : "Wirklich alles von der Liste löschen?";
+    $("gemeinsam-text").textContent = shared?.beendet ? "Die Liste wird nicht mehr geteilt."
+      : live.late ? "Geteilte Liste, gerade offline"
+        : shared?.zugesagt ? "Geteilte Liste" : "Geteilte Liste, Einladung noch offen";
+    $("leeren-text").textContent = together ? "Wirklich alles löschen, für alle?" : "Wirklich alles von der Liste löschen?";
     $("teilen-wahl").hidden = together;
     $("teilen-laeuft").hidden = !together || ask;
     $("teilen-ende").hidden = !together || !ask;
     $("teilen-zu").hidden = ask;
     $("teilen-hinweis").textContent = "";
     $("einladen").textContent = "Einladung schicken";
-    $("einladen-text").textContent = shared?.zugesagt ? "Eure Listen sind verbunden. Mit derselben Einladung können noch mehr Leute dazukommen."
-      : "Schick der anderen Person eine Einladung. Sobald sie zusagt, sind eure Listen verbunden.";
   }
   // While the server is asked, the button waits. Without a connection nothing changes.
   async function online(button, action, note) {
@@ -1971,7 +1969,7 @@ function shoppingPage() {
   });
   $("einladen").addEventListener("click", () => {
     const link = `${location.origin}${location.pathname}#gemeinsam=${loadShared().id}`;
-    const text = `Wollen wir unsere Einkaufslisten verbinden? Dann haben wir beide dieselbe:\n${link}`;
+    const text = `Wollen wir uns eine Einkaufsliste teilen?\n${link}`;
     send(text, async () => {
       let result = "Link kopiert";
       try { await navigator.clipboard.writeText(text); } catch { result = "Geht gerade nicht"; }
@@ -2003,9 +2001,9 @@ function shoppingPage() {
     if (!id) return;
     const full = Object.keys(list.rezepte).length + list.eigene.length > 0;
     $("einladung-text").textContent = shared?.id
-      ? "Deine Liste ist schon verbunden. Beende diese Verbindung zuerst unter „Teilen“ und öffne die Einladung dann noch einmal."
-      : `Dann habt ihr nur noch eine Liste: Was du einträgst oder abhakst, sehen auch die anderen, und umgekehrt.${full ? " Was schon auf deiner steht, bleibt darauf." : ""}`;
-    $("mitmachen").hidden = $("einladung-ort").hidden = Boolean(shared?.id);
+      ? "Du teilst schon eine Liste. Beende das zuerst unter „Teilen“."
+      : full ? "Aus euren Listen wird eine." : "Ihr seht und ändert dieselbe Liste.";
+    $("mitmachen").hidden = Boolean(shared?.id);
     $("nicht-mitmachen").textContent = shared?.id ? "OK" : "Nein danke";
     $("einladung-hinweis").textContent = "";
   }
@@ -2040,8 +2038,8 @@ function shoppingPage() {
       closeInvitation();
       return showSharing();
     }
-    $("einladung-text").textContent = "Diese Einladung gilt nicht mehr. Lass dir bitte eine neue schicken.";
-    $("mitmachen").hidden = $("einladung-ort").hidden = true;
+    $("einladung-text").textContent = "Diese Einladung gilt nicht mehr.";
+    $("mitmachen").hidden = true;
     $("nicht-mitmachen").textContent = "OK";
   });
   $("nicht-mitmachen").addEventListener("click", closeInvitation);

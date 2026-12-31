@@ -834,7 +834,7 @@ def main():
         karten="\n".join(card(recipe, categories[recipe["kategorie"]], site, place, position) for place, _, position, recipe in cards),
     ), encoding="utf-8")
     shopping = shopping_data(recipes, site)
-    for name, data in (("einkaufsliste.html", shopping), ("zuhause.html", home_data(shopping, recipes, site))):
+    for name, data in (("einkaufsliste.html", shopping), ("zuhause.html", home_data(shopping, recipes, site)), ("datenschutz.html", None)):
         template = Template((ROOT / "web" / name).read_text(encoding="utf-8"))
         (OUT / name).write_text(template.substitute(
             version=version, seite=html.escape(site["titel"]), reiter=tabs, daten=script_json(data),

@@ -162,7 +162,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .rezept main { padding-bottom: 7rem; }
 .rezept header { padding-bottom: 1.25rem; border-image: conic-gradient(var(--ton) 0 0) fill 0 / 0 / 50vh 100vw 0 100vw; }
 .rezept h1 { color: var(--tief); }
-:is(.einkaufsliste, .zuhause) h1 { padding-top: calc(1.25rem + env(safe-area-inset-top)); }
+:is(.einkaufsliste, .zuhause, .datenschutz) h1 { padding-top: calc(1.25rem + env(safe-area-inset-top)); }
 .rezept header p { margin-top: .5rem; }
 .zuhause header p { font-size: clamp(.85em, (100vw - 2.3rem) / 20, 1em); text-wrap: balance; } /* on one line on narrow phones, too */
 .daten { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .6rem; font-weight: 600; }
@@ -222,6 +222,10 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .einkaufsliste .pfeil:has(+ [hidden]) { margin-right: auto; } /* alone below an empty list */
 .pfeil svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .start main { padding-bottom: 5rem; }
+.klein { display: block; width: fit-content; margin: 2rem auto 0; padding: .6rem 1rem; color: var(--leise); font-size: .85rem; } /* Datenschutz */
+.datenschutz h2 { margin: 1.5rem 0 .25rem; font-size: 1.2rem; }
+.datenschutz a { text-decoration: underline; }
+.leiste .pfeil:only-child { margin-right: auto; }
 
 /* Shopping list */
 #geschickt, #einladung { margin-top: 1.25rem; padding: 1.1rem; border-radius: 1.1rem; background: var(--blass); }
@@ -237,9 +241,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 }
 #teilen-fenster::backdrop { background: rgb(0 0 0 / .5); }
 #teilen-fenster button { width: 100%; }
-#teilen-wahl p { margin: .4rem 0 1.25rem; }
-#einladung-ort { margin-top: .5rem; }
-:is(#teilen-wahl .klein, #einladung-ort) { color: var(--leise); font-size: .95rem; }
+#teilen-wahl p { margin: .4rem 0 1.25rem; color: var(--leise); }
 :is(#teilen-laeuft, #teilen-ende) button { margin-top: .75rem; }
 :is(#gemeinsam-start, #einladen, #wirklich-beenden) { background: var(--knopf); color: #fff; }
 #teilen-zu { margin-top: .75rem; background: none; }
@@ -350,7 +352,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #dazu, #geschickt, #einladung, #gemeinsam-stand, #zuletzt, .weg, .entfernen, .meldung, #leeren, #leeren-frage, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu, #installieren { display: none; } }
+@media print { .leiste, .klein, #dazu, #geschickt, #einladung, #gemeinsam-stand, #zuletzt, .weg, .entfernen, .meldung, #leeren, #leeren-frage, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu, #installieren { display: none; } }
 /* The shopping list on paper or as a PDF: what is still to buy, on one page if possible. */
 @media print {
   .einkaufsliste .spalten { display: block; margin-top: 1rem; }

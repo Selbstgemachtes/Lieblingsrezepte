@@ -374,7 +374,9 @@ function takeParts(id, parts, all) {
     if (there[key] === undefined) delete shared.stand[key];
     else shared.stand[key] = there[key];
   }
-  try { localStorage.setItem("einkaufsliste", JSON.stringify(list)); } catch { return; }
+  // Only if something is new here: another tab may be saving at this very moment.
+  const text = JSON.stringify(list);
+  try { if (text !== localStorage.getItem("einkaufsliste")) localStorage.setItem("einkaufsliste", text); } catch { return; }
   saveShared(shared);
 }
 

@@ -22,6 +22,14 @@
     <p></p>
     <div><button type="button" id="uebernehmen">Übernehmen</button><button type="button" id="ablehnen"></button></div>
   </section>
+  <section id="einladung" hidden>
+    <h2>Einladung zur gemeinsamen Einkaufsliste</h2>
+    <p id="einladung-text"></p>
+    <p id="einladung-ort">Solange ihr teilt, liegt die Liste bei Google auf einem Server in Belgien.</p>
+    <p id="einladung-hinweis" role="status"></p>
+    <div><button type="button" id="mitmachen">Mitmachen</button><button type="button" id="nicht-mitmachen"></button></div>
+  </section>
+  <div id="gemeinsam-stand" hidden><p id="gemeinsam-text" role="status"></p><button type="button" id="gemeinsam-ok">OK</button></div>
   <form id="dazu">
     <input id="eintrag" type="text" placeholder="Was fehlt noch?" aria-label="Was fehlt noch?" maxlength="80" autocomplete="off" enterkeyhint="done">
     <ul id="vorschlaege" aria-label="Vorschläge" hidden></ul>
@@ -60,6 +68,28 @@
   </div>
 </main>
 <nav class="leiste"><a class="knopf leise pfeil" href="index.html" aria-label="Alle Rezepte" title="Alle Rezepte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><button type="button" id="kopieren" hidden>Kopieren</button><button type="button" id="teilen" hidden>Teilen</button></nav>
+<dialog id="teilen-fenster" aria-labelledby="teilen-titel">
+  <h2 id="teilen-titel">Liste teilen</h2>
+  <div id="teilen-wahl">
+    <button type="button" id="gemeinsam-start">Gemeinsame Liste</button>
+    <p>Ihr habt dieselbe Liste. Was du einträgst oder abhakst, sieht auch die andere Person, und umgekehrt.</p>
+    <button type="button" id="kopie">Kopie schicken</button>
+    <p id="kopie-text">Die Liste, wie sie jetzt ist. Spätere Änderungen sieht die andere Person nicht.</p>
+    <p class="klein">Eine gemeinsame Liste liegt bei Google auf einem Server in Belgien, bis ihr das Teilen beendet. Wer den Link hat, kann sie sehen und ändern.</p>
+  </div>
+  <div id="teilen-laeuft">
+    <p id="einladen-text"></p>
+    <button type="button" id="einladen">Link schicken</button>
+    <button type="button" id="beenden">Nicht mehr teilen</button>
+  </div>
+  <div id="teilen-ende">
+    <p>Nicht mehr teilen? Alle behalten ihre Liste, wie sie jetzt ist, und der Link gilt nicht mehr.</p>
+    <button type="button" id="wirklich-beenden">Nicht mehr teilen</button>
+    <button type="button" id="doch-nicht">Abbrechen</button>
+  </div>
+  <p id="teilen-hinweis" role="status"></p>
+  <button type="button" id="teilen-zu">Schließen</button>
+</dialog>
 <div id="timer-seite"><ul id="timer" class="timer" aria-label="Timer" hidden></ul></div>
 <div id="meldung" class="meldung" role="status" hidden><span></span><button type="button" id="rueckgaengig">Rückgängig</button></div>
 <script type="application/json" id="daten">$daten</script>

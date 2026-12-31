@@ -230,10 +230,285 @@ function loadList() {
 function saveList(list) {
   try {
     localStorage.setItem("einkaufsliste", JSON.stringify(list));
+    sendChanges();
     return true;
   } catch {
     return false;
   }
+}
+
+// A shared list is the same list on several phones. Each phone keeps its own copy and works without a connection.
+// "gemeinsam" holds where the list is on the server (server, id), this phone's own mark there (geraet), whether somebody
+// else has joined (zugesagt), and what the server had last (stand). Whatever differs from that was changed here and still
+// has to be sent. So only single entries are sent, and changes made on two phones at once are both kept.
+// After somebody ended it, it holds only beendet, until that was read.
+function loadShared() {
+  try {
+    const shared = JSON.parse(localStorage.getItem("gemeinsam"));
+    if (shared?.beendet || (shared?.id && shared.server && shared.stand)) return shared;
+  } catch { /* storage blocked or unreadable */ }
+  return null;
+}
+
+function saveShared(shared) {
+  try {
+    if (shared) localStorage.setItem("gemeinsam", JSON.stringify(shared));
+    else localStorage.removeItem("gemeinsam");
+    return true;
+  } catch { return false; }
+}
+
+// One entry of a shared list as text, or undefined if it is not one: anyone with the link can write to the list.
+function sharedPart(key, text) {
+  const name = key.slice(2);
+  const short = name.trim() && name.length <= 200; // longer names are too long for the server
+  const lines = (value) => Array.isArray(value) && value.every((line) => typeof line === "string");
+  const valid = {
+    r: (value) => /^[a-z\d-]{1,100}$/.test(name) && value > 0 && value <= 1000 && typeof value === "number",
+    v: (value) => /^[a-z\d-]{1,100}$/.test(name) && lines(value),
+    e: (value) => short && Number.isInteger(value) && value > 0 && value <= 20,
+    h: (value) => short && name !== "__proto__" && (typeof value === "string" || (value && typeof value === "object" && Object.values(value).every(Number.isFinite))),
+    q: (value) => short && name !== "__proto__" && lines(value),
+  }[key.slice(0, 2).replace(/:$/, "")];
+  try {
+    if (typeof text === "string" && text.length <= 10_000 && valid?.(JSON.parse(text))) return JSON.stringify(JSON.parse(text));
+  } catch { /* no JSON */ }
+  return undefined;
+}
+
+// The list as single entries: portions (r), what is there (v), own entries and how often (e), ticks (h) and their recipes (q).
+function toParts(list) {
+  const parts = {};
+  const add = (kind, name, value) => {
+    const text = sharedPart(`${kind}:${name}`, JSON.stringify(value));
+    if (text !== undefined) parts[`${kind}:${name}`] = text;
+  };
+  for (const [slug, portions] of Object.entries(list.rezepte)) add("r", slug, portions);
+  for (const [slug, lines] of Object.entries(list.vorhanden)) add("v", slug, lines);
+  for (const line of new Set(list.eigene)) add("e", line, Math.min(list.eigene.filter((other) => other === line).length, 20));
+  for (const [name, bought] of Object.entries(list.erledigt)) add("h", name, bought);
+  for (const [name, recipes] of Object.entries(list.quellen)) add("q", name, [...recipes].sort());
+  return parts;
+}
+
+function setPart(list, key, text) {
+  const name = key.slice(2);
+  const value = text === undefined ? undefined : JSON.parse(text);
+  if (key[0] === "e") {
+    const there = list.eigene.filter((line) => line === name).length;
+    for (let count = there; count > (value || 0); count -= 1) list.eigene.splice(list.eigene.indexOf(name), 1);
+    for (let count = there; count < (value || 0); count += 1) list.eigene.unshift(name);
+    return;
+  }
+  const part = list[{ r: "rezepte", v: "vorhanden", h: "erledigt", q: "quellen" }[key[0]]];
+  if (value === undefined) delete part[name];
+  else part[name] = value;
+}
+
+// The server does not allow . $ # [ ] / in names.
+const toServer = (key) => key.replace(/[.$#[\]/~\u0000-\u001f\u007f]/g, (sign) => `~${sign.charCodeAt(0).toString(16).padStart(2, "0")}`);
+const fromServer = (key) => key.replace(/~([\da-f]{2})/g, (_, code) => String.fromCharCode(parseInt(code, 16)));
+
+const listAddress = ({ server, id }, part = "") => `${server}/listen/${id}${part}.json`;
+
+// Asks the server and returns its answer. Throws without a connection; error.status is set if the server refused.
+async function askServer(address, method = "GET", content = undefined) {
+  const body = content === undefined ? undefined : JSON.stringify(content);
+  const answer = await fetch(address, { method, body, keepalive: Boolean(body) && body.length < 15_000, signal: AbortSignal.timeout(15_000) });
+  if (!answer.ok) throw Object.assign(new Error("refused"), { status: answer.status });
+  return answer.json();
+}
+
+// The list was ended on another phone. The one here stays as it is.
+function sharingEnded(id) {
+  if (loadShared()?.id === id && endSharing.id !== id) saveShared({ beendet: true });
+}
+
+// On the page of the list, live follows the changes of the others (see followShared). Elsewhere changes are only sent.
+let live = null;
+
+// Sends what was changed here. What cannot be sent now is sent the next time, because it still differs from "stand".
+async function sendChanges() {
+  if (sendChanges.busy) { sendChanges.again = true; return; }
+  if (live && !live.ready) return;
+  const shared = loadShared();
+  if (!shared?.id) return;
+  const here = toParts(loadList());
+  const changed = [...new Set([...Object.keys(here), ...Object.keys(shared.stand)])].filter((key) => here[key] !== shared.stand[key]);
+  if (!changed.length) return;
+  sendChanges.busy = true;
+  sendChanges.again = false;
+  let sent = false;
+  try {
+    await askServer(listAddress(shared, "/e"), "PATCH", Object.fromEntries(changed.map((key) => [toServer(key), here[key] ?? null])));
+    const now = loadShared();
+    if (now?.id === shared.id) {
+      // Unless the server has already told us something newer.
+      for (const key of changed.filter((name) => now.stand[name] === shared.stand[name])) {
+        if (here[key] === undefined) delete now.stand[key];
+        else now.stand[key] = here[key];
+      }
+      saveShared(now);
+      sent = true;
+    }
+  } catch (error) {
+    if (error.status) {
+      try { if (await askServer(listAddress(shared)) === null) sharingEnded(shared.id); } catch { /* later */ }
+      live?.changed();
+    }
+  }
+  sendChanges.busy = false;
+  if (sent || sendChanges.again) return sendChanges();
+}
+
+// Takes over what changed on the server, except where the same entry was changed here and not sent yet.
+// With all, parts is everything the server has.
+function takeParts(id, parts, all) {
+  const shared = loadShared();
+  if (shared?.id !== id) return;
+  const list = loadList();
+  const here = toParts(list);
+  const there = Object.fromEntries(Object.entries(parts ?? {}).map(([name, text]) => [fromServer(name), sharedPart(fromServer(name), text)]));
+  for (const key of new Set([...Object.keys(there), ...(all ? Object.keys(shared.stand) : [])])) {
+    if (here[key] === shared.stand[key]) setPart(list, key, there[key]);
+    if (there[key] === undefined) delete shared.stand[key];
+    else shared.stand[key] = there[key];
+  }
+  try { localStorage.setItem("einkaufsliste", JSON.stringify(list)); } catch { return; }
+  saveShared(shared);
+}
+
+// Stays connected to the shared list while the page is visible. Calls changed after each change and whenever the connection
+// comes or goes.
+function followShared(changed) {
+  let source = null;
+  let id = null;
+  let quiet, retry;
+  live = { ready: false, late: false, changed, connect };
+
+  function disconnect() {
+    source?.close();
+    source = null;
+    live.ready = false;
+    clearTimeout(quiet);
+    clearTimeout(retry);
+  }
+  // The server says something every 30 seconds. If not, the phone has changed networks without noticing.
+  function heard() {
+    clearTimeout(quiet);
+    quiet = setTimeout(connect, 45_000);
+  }
+  function take(type, { path, data }) {
+    const place = path.split("/").filter(Boolean);
+    if (!place.length && data === null) {
+      sharingEnded(id);
+      disconnect();
+      return changed();
+    }
+    const changes = type === "put" ? [[place, data]] : Object.entries(data).map(([key, value]) => [[...place, ...key.split("/")], value]);
+    for (const [[part, name], value] of changes) {
+      const content = part === undefined ? value : { [part]: name === undefined ? value : { [name]: value } };
+      if (part === undefined || part === "e") takeParts(id, content.e, name === undefined);
+      const shared = loadShared();
+      if (Object.keys(content.dabei ?? {}).some((mark) => mark !== shared?.geraet) && shared?.id === id && !shared.zugesagt) saveShared({ ...shared, zugesagt: true });
+    }
+    live.ready = true;
+    live.late = false;
+    clearTimeout(connect.late);
+    changed();
+    sendChanges();
+  }
+  function connect() {
+    disconnect();
+    const shared = loadShared();
+    id = shared?.id;
+    if (!id || document.visibilityState !== "visible") return;
+    clearTimeout(connect.late);
+    connect.late = setTimeout(() => { live.late = !live.ready; changed(); }, 5000);
+    source = new EventSource(listAddress(shared));
+    const own = source;
+    for (const type of ["put", "patch"]) {
+      source.addEventListener(type, (event) => {
+        if (source !== own) return;
+        heard();
+        take(type, JSON.parse(event.data));
+      });
+    }
+    source.addEventListener("keep-alive", heard);
+    source.addEventListener("error", () => {
+      if (source !== own) return;
+      live.ready = false;
+      clearTimeout(connect.late);
+      connect.late = setTimeout(() => { live.late = !live.ready; changed(); }, 5000);
+      if (source.readyState === EventSource.CLOSED) {
+        clearTimeout(retry);
+        retry = setTimeout(connect, 10_000);
+      }
+    });
+    heard();
+  }
+  document.addEventListener("visibilitychange", connect);
+  window.addEventListener("online", connect);
+  window.addEventListener("offline", () => {
+    if (!source) return;
+    disconnect();
+    live.late = true;
+    changed();
+  });
+  window.addEventListener("pageshow", ({ persisted }) => { if (persisted) connect(); });
+  window.addEventListener("pagehide", disconnect);
+  window.addEventListener("storage", () => {
+    if (loadShared()?.id !== id) connect(); // shared or ended in another tab
+    else sendChanges(); // a tab that is still open from before this could be shared saves, but does not send
+  });
+  connect();
+}
+
+function randomName() {
+  const signs = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+  return Array.from(crypto.getRandomValues(new Uint8Array(22)), (number) => signs[number % signs.length]).join("");
+}
+
+const forServer = (parts) => Object.fromEntries(Object.entries(parts).map(([key, text]) => [toServer(key), text]));
+
+// Puts the list on the server. Nobody knows of it until the link is sent.
+async function startSharing(server) {
+  const shared = { server, id: randomName(), geraet: randomName(), zugesagt: false, stand: toParts(loadList()) };
+  await askServer(listAddress(shared), "PUT", { start: { ".sv": "timestamp" }, dabei: { [shared.geraet]: true }, e: forServer(shared.stand) });
+  if (!saveShared(shared)) throw new Error("storage blocked");
+  live.connect();
+}
+
+// Joins the list of somebody else. merge gets the shared list and changes the one here. Returns false if it was ended.
+async function joinSharing(server, id, merge) {
+  const shared = { server, id, geraet: randomName(), zugesagt: true };
+  const found = await askServer(listAddress(shared));
+  if (!found) return false;
+  await askServer(listAddress(shared, `/dabei/${shared.geraet}`), "PUT", true);
+  const theirs = emptyList();
+  for (const [name, text] of Object.entries(found.e ?? {})) {
+    const part = sharedPart(fromServer(name), text);
+    if (part !== undefined) setPart(theirs, fromServer(name), part);
+  }
+  if (!saveShared({ ...shared, stand: toParts(theirs) })) throw new Error("storage blocked");
+  merge(theirs);
+  live.connect();
+  return true;
+}
+
+// Ends it for everyone: the copy on the server is deleted, and the link no longer works.
+async function endSharing() {
+  const shared = loadShared();
+  endSharing.id = shared.id; // the server also tells this phone that the list is gone
+  try {
+    await sendChanges();
+    await askServer(listAddress(shared), "DELETE");
+  } catch (error) {
+    endSharing.id = null;
+    throw error;
+  }
+  if (loadShared()?.id === shared.id) saveShared(null);
+  live.connect();
 }
 
 // "Only vegetarian" is chosen on the start page and stays on until it is switched off there.
@@ -1366,8 +1641,8 @@ function shoppingPage() {
   // "Some more" without an amount changes nothing. Ticks from before 2026-12-29 hold the amount as text.
   // Own entries are also ticked by the word that was typed in: the product it stands for can change with seite.yml, and a
   // tab that is still open from before such a change knows only the word.
-  function done(item) {
-    const bought = list.erledigt[item.kennungen.find((name) => name in list.erledigt)];
+  function done(item, { erledigt } = list) {
+    const bought = erledigt[item.kennungen.find((name) => name in erledigt)];
     if (typeof bought !== "object") return bought === item.menge;
     return Object.entries(item.bedarf).every(([unit, amount]) => amount <= bought[unit] * 1.000001);
   }
@@ -1512,7 +1787,7 @@ function shoppingPage() {
     const hide = $("nur-fehlendes").checked;
     for (const row of document.querySelectorAll("#kaufen li, #vorrat li")) row.hidden = hide && Boolean(row.querySelector(":checked"));
     for (const part of [...$("kaufen").children, $("vorrat-teil")]) part.hidden = !part.querySelector("li:not([hidden])");
-    $("alles-da").hidden = !hide || !items.length || !items.every(done);
+    $("alles-da").hidden = !hide || !items.length || !items.every((item) => done(item));
   }
 
   // What has left the list is no longer in the basket when it returns another day. Returns whether anything changed.
@@ -1544,9 +1819,10 @@ function shoppingPage() {
     $("rezepte-teil").hidden = !slugs.length;
     const empty = !slugs.length && !list.eigene.length;
     $("inhalt").hidden = $("kopieren").hidden = empty; // the way back stays
-    $("teilen").hidden = empty || !navigator.share;
+    $("teilen").hidden = !data.gemeinsam && (empty || !navigator.share);
+    $("kopie").hidden = $("kopie-text").hidden = empty;
     $("leer").hidden = !empty;
-    askToClear(false);
+    if (maySave || empty) askToClear(false);
     if (typing) $("aendern")?.focus();
   }
 
@@ -1635,7 +1911,8 @@ function shoppingPage() {
     const lines = (stock) => items.filter((item) => item.vorrat === stock && !done(item))
       .map((item) => `- ${item.menge} ${item.name}`.replace("  ", " ") + (item.hinweis ? ` (${item.hinweis})` : ""));
     const stock = lines(true);
-    const link = listLink(list, items.filter(done).map((item) => item.schluessel));
+    if (loadShared()?.id) return ["Einkaufsliste", ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : [])].join("\n"); // the others have it
+    const link = listLink(list, items.filter((item) => done(item)).map((item) => item.schluessel));
     return ["Einkaufsliste", ...lines(false), ...(stock.length ? ["", "Vorrat prüfen", ...stock] : []), "", "Zum Abhaken öffnen:", link].join("\n");
   }
   async function copy() {
@@ -1646,10 +1923,142 @@ function shoppingPage() {
     copy.timer = setTimeout(() => { $("kopieren").textContent = "Kopieren"; }, 3000);
   }
   $("kopieren").addEventListener("click", copy);
-  // Which apps are offered is up to the phone.
-  $("teilen").addEventListener("click", async () => {
-    try { await navigator.share({ text: listText() }); } catch (error) { if (error.name !== "AbortError") copy(); }
+  // Which apps are offered is up to the phone. Without any, the text is copied.
+  async function send(text, copyText) {
+    if (!navigator.share) return copyText();
+    try { await navigator.share({ text }); } catch (error) { if (error.name !== "AbortError") await copyText(); }
+  }
+  $("teilen").addEventListener("click", () => {
+    if (!data.gemeinsam) return send(listText(), copy);
+    showSharing();
+    $("teilen-fenster").showModal();
   });
+
+  // The window behind "Teilen", and the line about the shared list at the top.
+  function showSharing(ask = false) {
+    const shared = loadShared();
+    const together = Boolean(shared?.id);
+    $("gemeinsam-stand").hidden = !shared;
+    $("gemeinsam-ok").hidden = !shared?.beendet;
+    $("gemeinsam-text").textContent = shared?.beendet ? "Die Liste wird nicht mehr geteilt. Deine bleibt, wie sie ist."
+      : live.late ? "Gemeinsame Liste, gerade ohne Verbindung. Deine Änderungen kommen später an."
+        : shared?.zugesagt ? "Gemeinsame Liste" : "Gemeinsame Liste. Es hat noch niemand zugesagt.";
+    $("leeren-text").textContent = together ? "Wirklich alles löschen? Die Liste wird für alle leer, die sie teilen." : "Wirklich alles von der Liste löschen?";
+    $("teilen-wahl").hidden = together;
+    $("teilen-laeuft").hidden = !together || ask;
+    $("teilen-ende").hidden = !together || !ask;
+    $("teilen-zu").hidden = ask;
+    $("teilen-hinweis").textContent = "";
+    $("einladen").textContent = "Link schicken";
+    $("einladen-text").textContent = shared?.zugesagt ? "Ihr habt dieselbe Liste. Mit dem Link können noch mehr Leute mitmachen."
+      : "Schick den Link an die andere Person. Sobald sie zusagt, habt ihr dieselbe Liste.";
+  }
+  // While the server is asked, the button waits. Without a connection nothing changes.
+  async function online(button, action, note) {
+    button.disabled = true;
+    note.textContent = "";
+    let done = true;
+    try { await action(); } catch { done = false; }
+    button.disabled = false;
+    if (!done) note.textContent = "Das hat nicht geklappt. Bitte mit Internetverbindung noch einmal versuchen.";
+    return done;
+  }
+  $("gemeinsam-start").addEventListener("click", async ({ currentTarget }) => {
+    if (await online(currentTarget, () => startSharing(data.gemeinsam), $("teilen-hinweis"))) {
+      showSharing();
+      $("einladen").focus();
+    }
+  });
+  $("einladen").addEventListener("click", () => {
+    const link = `${location.origin}${location.pathname}#gemeinsam=${loadShared().id}`;
+    const text = `Machst du bei meiner Einkaufsliste mit? Dann haben wir beide dieselbe:\n${link}`;
+    send(text, async () => {
+      let result = "Link kopiert";
+      try { await navigator.clipboard.writeText(text); } catch { result = "Geht gerade nicht"; }
+      $("einladen").textContent = result;
+    });
+  });
+  $("kopie").addEventListener("click", () => send(listText(), async () => { $("teilen-fenster").close(); await copy(); }));
+  $("beenden").addEventListener("click", () => { showSharing(true); $("doch-nicht").focus(); });
+  $("doch-nicht").addEventListener("click", () => showSharing());
+  $("wirklich-beenden").addEventListener("click", async ({ currentTarget }) => {
+    if (!await online(currentTarget, endSharing, $("teilen-hinweis"))) return;
+    $("teilen-fenster").close();
+    showSharing();
+  });
+  $("teilen-zu").addEventListener("click", () => $("teilen-fenster").close());
+  $("teilen-fenster").addEventListener("click", ({ target }) => { if (target === $("teilen-fenster")) target.close(); }); // beside it
+  $("gemeinsam-ok").addEventListener("click", () => { saveShared(null); showSharing(); });
+
+  // Somebody was invited to a shared list. Nothing is asked of the server before they agree.
+  const invitation = () => (data.gemeinsam && location.hash.match(/^#gemeinsam=(\w{22})$/)?.[1]) || null;
+  function showInvitation() {
+    let id = invitation();
+    const shared = loadShared();
+    if (id && shared?.id === id) { // already joined, or one's own link
+      history.replaceState(history.state, "", location.pathname);
+      id = null;
+    }
+    $("einladung").hidden = !id;
+    if (!id) return;
+    const full = Object.keys(list.rezepte).length + list.eigene.length > 0;
+    $("einladung-text").textContent = shared?.id
+      ? "Du teilst schon eine Liste. Beende das zuerst unter „Teilen“ und öffne den Link dann noch einmal."
+      : `Wenn du mitmachst, habt ihr dieselbe Liste: Was du einträgst oder abhakst, sehen auch die anderen, und umgekehrt.${full ? " Was schon auf deiner Liste steht, kommt dazu." : ""}`;
+    $("mitmachen").hidden = $("einladung-ort").hidden = Boolean(shared?.id);
+    $("nicht-mitmachen").textContent = shared?.id ? "OK" : "Nein danke";
+    $("einladung-hinweis").textContent = "";
+  }
+  function closeInvitation() {
+    history.replaceState(history.state, "", location.pathname);
+    showInvitation();
+  }
+  // Both lists become one. Whatever is still missing on one of them is missing, even if the other has it in the basket.
+  function merge(theirs) {
+    const mine = structuredClone(list);
+    const before = [[mine, addUp(mine, data)], [theirs, addUp(theirs, data)]];
+    const count = (line, { eigene }) => eigene.filter((other) => other.toLowerCase() === line.toLowerCase()).length;
+    list = structuredClone(theirs);
+    for (const [slug, portions] of Object.entries(mine.rezepte)) {
+      if (!(slug in theirs.rezepte) && mine.vorhanden[slug]) list.vorhanden[slug] = mine.vorhanden[slug];
+      list.rezepte[slug] = Math.max(portions, theirs.rezepte[slug] || 0);
+    }
+    list.eigene.push(...mine.eigene.filter((line) => !count(line, theirs)));
+    list.erledigt = { ...mine.erledigt, ...theirs.erledigt };
+    for (const item of addUp(list, data)) {
+      const missing = before.some(([one, all]) => all.some((other) => other.schluessel === item.schluessel && !done(other, one)));
+      if (missing) setTick(item, null);
+    }
+    saveList(list);
+    $("meldung").hidden = true; // undoing something older would mix with the new list
+    show();
+  }
+  $("mitmachen").addEventListener("click", async ({ currentTarget }) => {
+    let found;
+    if (!await online(currentTarget, async () => { found = await joinSharing(data.gemeinsam, invitation(), merge); }, $("einladung-hinweis"))) return;
+    if (found) {
+      closeInvitation();
+      return showSharing();
+    }
+    $("einladung-text").textContent = "Diese Einladung gilt nicht mehr. Lass dir bitte einen neuen Link schicken.";
+    $("mitmachen").hidden = $("einladung-ort").hidden = true;
+    $("nicht-mitmachen").textContent = "OK";
+  });
+  $("nicht-mitmachen").addEventListener("click", closeInvitation);
+  window.addEventListener("hashchange", showInvitation);
+
+  // Something was changed on another phone or in another tab. While somebody is typing or has a finger on the screen,
+  // no row is replaced, but the list is already the new one, so that saving does not take anything back.
+  let touching = false;
+  for (const type of ["pointerdown", "pointerup", "pointercancel"]) window.addEventListener(type, () => { touching = type === "pointerdown"; }, true);
+  function follow() {
+    clearTimeout(follow.timer);
+    if (touching || document.activeElement?.id === "aendern") {
+      list = loadList();
+      items = addUp(list, data);
+      follow.timer = setTimeout(follow, 300);
+    } else load(false);
+  }
 
   // A list from somebody else is added to the one here, but only when asked to. Doing it twice changes nothing.
   function addSent({ list: sent, done: ticked }) {
@@ -1689,8 +2098,21 @@ function shoppingPage() {
 
   load();
   showSent();
+  followShared(() => {
+    follow();
+    if ($("teilen-ende").hidden) showSharing();
+    else if (!loadShared()?.id) { $("teilen-fenster").close(); showSharing(); }
+  });
+  showSharing();
+  showInvitation();
   // Two tabs that both save what they see of each other would never stop.
-  onListChange((event) => { load(event.type !== "storage"); showSent(); });
+  onListChange((event) => {
+    if (event.type === "storage") follow();
+    else load();
+    showSent();
+    showSharing();
+    showInvitation();
+  });
 }
 
 // What somebody has at home, as typed in. Stays until it is removed.
@@ -1873,3 +2295,6 @@ if (document.body.classList.contains("start")) startPage();
 else if (document.body.classList.contains("einkaufsliste")) shoppingPage();
 else if (document.body.classList.contains("zuhause")) homePage();
 else recipePage();
+// What could not be sent before, for example a recipe that was added without a connection.
+sendChanges();
+window.addEventListener("online", sendChanges);

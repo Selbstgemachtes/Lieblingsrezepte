@@ -886,7 +886,7 @@ function keepScreenOn() {
   let pending = false;
 
   function show() {
-    $("wach").hidden = !lock;
+    if ($("wach")) $("wach").hidden = !lock; // only on recipe pages
   }
 
   async function update() {
@@ -1360,6 +1360,7 @@ function entryField(data, add, useful) {
 
 function shoppingPage() {
   kitchenTimers();
+  keepScreenOn();
   const data = JSON.parse($("daten").textContent);
   let list, items, removed;
   // A tick counts up to the amount it was set for: whoever needs more has to buy again, whoever needs less does not.

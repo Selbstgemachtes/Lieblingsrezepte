@@ -8,6 +8,9 @@ einsenden: "https://tally.so/r/Z9JqD0"
 # Adresse des Formulars hinter "Nachgekocht?". Der Name des Rezepts wird angehängt.
 rueckmeldung: "https://tally.so/r/rDEzg5"
 
+# Adresse der Datenbank für die geteilte Einkaufsliste, ohne Schrägstrich am Ende. Ihre Regeln stehen in regeln.json.
+gemeinsam: "https://lieblingsrezepte-64edd-default-rtdb.europe-west1.firebasedatabase.app"
+
 # Reihenfolge = Reihenfolge der Reiter auf der Startseite, das Alltägliche zuerst.
 # Farben dunkel genug wählen: darauf steht weiße Schrift.
 kategorien:

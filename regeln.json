@@ -1,0 +1,15 @@
+{
+  "rules": {
+    "listen": {
+      "$id": {
+        ".read": "$id.matches(/^[A-Za-z0-9]{22}$/)",
+        ".write": "$id.matches(/^[A-Za-z0-9]{22}$/) && (data.exists() || newData.hasChild('start'))",
+        ".validate": "newData.hasChild('start')",
+        "start": { ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)" },
+        "dabei": { "$geraet": { ".validate": "$geraet.matches(/^[A-Za-z0-9]{22}$/) && newData.val() === true" } },
+        "e": { "$eintrag": { ".validate": "$eintrag.matches(/^[rvehq]:/) && newData.isString() && newData.val().length <= 10000" } },
+        "$anderes": { ".validate": false }
+      }
+    }
+  }
+}

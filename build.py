@@ -400,7 +400,7 @@ def shopping_data(recipes, site):
         "abteilungen": list(site["einkaufsliste"]["abteilungen"]), "abteilung": sections,
         "einheiten": UNIT_FORMS | OWN_UNIT_FORMS, "formen": TIN_SIZES, "rezepte": data,
         "namen": known_names(data, names, site), "eigeneEinheiten": {word.lower(): unit for word, unit in OWN_UNITS.items()},
-        "vorschlaege": site["einkaufsliste"]["vorschlaege"],
+        "vorschlaege": site["einkaufsliste"]["vorschlaege"], "gemeinsam": site.get("gemeinsam") or "",
     }
 
 
@@ -834,7 +834,7 @@ def main():
         karten="\n".join(card(recipe, categories[recipe["kategorie"]], site, place, position) for place, _, position, recipe in cards),
     ), encoding="utf-8")
     shopping = shopping_data(recipes, site)
-    for name, data in (("einkaufsliste.html", shopping), ("zuhause.html", home_data(shopping, recipes, site))):
+    for name, data in (("einkaufsliste.html", shopping), ("zuhause.html", home_data(shopping, recipes, site)), ("datenschutz.html", None)):
         template = Template((ROOT / "web" / name).read_text(encoding="utf-8"))
         (OUT / name).write_text(template.substitute(
             version=version, seite=html.escape(site["titel"]), reiter=tabs, daten=script_json(data),

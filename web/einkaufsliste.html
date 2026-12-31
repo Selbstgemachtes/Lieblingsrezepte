@@ -22,6 +22,13 @@
     <p></p>
     <div><button type="button" id="uebernehmen">Übernehmen</button><button type="button" id="ablehnen"></button></div>
   </section>
+  <section id="einladung" hidden>
+    <h2>Einkaufsliste teilen?</h2>
+    <p id="einladung-text"></p>
+    <p id="einladung-hinweis" role="status"></p>
+    <div><button type="button" id="mitmachen">Annehmen</button><button type="button" id="nicht-mitmachen"></button></div>
+  </section>
+  <div id="gemeinsam-stand" hidden><p id="gemeinsam-text" role="status"></p><button type="button" id="gemeinsam-ok">OK</button></div>
   <form id="dazu">
     <input id="eintrag" type="text" placeholder="Was fehlt noch?" aria-label="Was fehlt noch?" maxlength="80" autocomplete="off" enterkeyhint="done">
     <ul id="vorschlaege" aria-label="Vorschläge" hidden></ul>
@@ -61,8 +68,29 @@
       </div>
     </section>
   </div>
+  <a class="klein" href="datenschutz.html">Datenschutz</a>
 </main>
 <nav class="leiste"><a class="knopf leise pfeil" href="index.html" aria-label="Alle Rezepte" title="Alle Rezepte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><button type="button" id="kopieren" hidden>Kopieren</button><button type="button" id="teilen" hidden>Teilen</button></nav>
+<dialog id="teilen-fenster" aria-labelledby="teilen-titel">
+  <h2 id="teilen-titel">Liste teilen</h2>
+  <div id="teilen-wahl">
+    <button type="button" id="gemeinsam-start">Geteilte Liste</button>
+    <p>Ihr seht und ändert dieselbe Liste.</p>
+    <button type="button" id="kopie">Kopie schicken</button>
+    <p id="kopie-text">Nur der Stand von jetzt.</p>
+  </div>
+  <div id="teilen-laeuft">
+    <button type="button" id="einladen">Einladung schicken</button>
+    <button type="button" id="beenden">Nicht mehr teilen</button>
+  </div>
+  <div id="teilen-ende">
+    <p>Alle behalten ihre Liste.</p>
+    <button type="button" id="wirklich-beenden">Nicht mehr teilen</button>
+    <button type="button" id="doch-nicht">Abbrechen</button>
+  </div>
+  <p id="teilen-hinweis" role="status"></p>
+  <button type="button" id="teilen-zu">Schließen</button>
+</dialog>
 <div id="timer-seite"><ul id="timer" class="timer" aria-label="Timer" hidden></ul></div>
 <div id="meldung" class="meldung" role="status" hidden><span></span><button type="button" id="rueckgaengig">Rückgängig</button></div>
 <script type="application/json" id="daten">$daten</script>

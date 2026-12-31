@@ -45,7 +45,10 @@
   </div>
   <div id="inhalt" class="spalten" hidden>
     <section>
-      <label class="schalter"><input id="nur-fehlendes" type="checkbox" role="switch" autocomplete="off">Nur Fehlendes zeigen</label>
+      <div class="schalterreihe">
+        <label class="schalter"><input id="nur-fehlendes" type="checkbox" role="switch" autocomplete="off">Nur Fehlendes</label>
+        <label class="schalter" hidden><input id="anlassen" type="checkbox" role="switch" autocomplete="off">Bildschirm an</label>
+      </div>
       <p id="alles-da" role="status" hidden>Alles abgehakt.</p>
       <div id="kaufen"></div>
       <div id="vorrat-teil">

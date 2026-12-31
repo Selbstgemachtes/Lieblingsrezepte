@@ -53,6 +53,10 @@ The person gives you a link, a photo, a handwritten card or plain text.
 The repository is public. A complete new recipe from the site's owner may go to `main` right away, with the spellings
 it needs in `seite.yml`. Do not push anything else to `main` or merge without an explicit yes.
 
+Leave no old branches behind. A branch goes as soon as its work is in `main`; one with unmerged work stays, and the owner
+is told about it. Merge a pushed branch through its pull request, because GitHub then deletes it and cloud sessions
+cannot. Do not push a branch for work that goes to `main` directly.
+
 ## Writing recipes
 
 - Write every recipe fully in your own words, in German. Never copy or closely follow the text of a website or book, and

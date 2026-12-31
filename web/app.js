@@ -1546,6 +1546,7 @@ function shoppingPage() {
     $("inhalt").hidden = $("kopieren").hidden = empty; // the way back stays
     $("teilen").hidden = empty || !navigator.share;
     $("leer").hidden = !empty;
+    askToClear(false);
     if (typing) $("aendern")?.focus();
   }
 
@@ -1610,7 +1611,25 @@ function shoppingPage() {
     $("meldung").hidden = true;
     show();
   });
-  $("leeren").addEventListener("click", () => change("Liste geleert.", () => { list = emptyList(); }));
+  function askToClear(ask) {
+    $("leeren").hidden = ask;
+    $("leeren-frage").hidden = !ask;
+  }
+  $("leeren").addEventListener("click", () => {
+    askToClear(true);
+    askToClear.since = Date.now();
+    $("leeren-frage").scrollIntoView({ block: "center" });
+    $("behalten").focus({ preventScroll: true });
+  });
+  $("behalten").addEventListener("click", () => {
+    askToClear(false);
+    $("leeren").focus({ preventScroll: true });
+  });
+  $("wirklich-leeren").addEventListener("click", () => {
+    if (Date.now() - askToClear.since < 500) return; // a double tap is no answer
+    askToClear(false);
+    change("Liste geleert.", () => { list = emptyList(); });
+  });
 
   function listText() {
     const lines = (stock) => items.filter((item) => item.vorrat === stock && !done(item))

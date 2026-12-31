@@ -280,6 +280,10 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .zeile + p { margin-bottom: .5rem; color: var(--leise); }
 .zeile .entfernen { flex: none; padding: 0; background: none; color: var(--leise); font-weight: 500; }
 #leeren { width: 100%; margin-top: 1rem; }
+#leeren-frage { margin-top: 1rem; padding: 1.1rem; border-radius: 1.1rem; background: var(--ton); }
+#leeren-frage div { display: flex; gap: .5rem; margin-top: .9rem; }
+#leeren-frage button { flex: 1; padding: 0 .5rem; }
+#wirklich-leeren { background: var(--knopf); color: #fff; }
 .meldung {
   position: fixed; inset: auto .75rem calc(5rem + env(safe-area-inset-bottom)); z-index: 2; display: flex; align-items: center;
   justify-content: space-between; gap: .75rem; max-width: 26rem; margin-inline: auto; padding: .4rem .4rem .4rem 1.1rem;
@@ -332,7 +336,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   .kopf h1 { font-size: 2rem; }
   .spalten { grid-template-columns: 2fr 3fr; gap: 3.5rem; margin-top: 2rem; }
 }
-@media print { .leiste, #dazu, #geschickt, #zuletzt, .weg, .entfernen, .meldung, #leeren, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu, #installieren { display: none; } }
+@media print { .leiste, #dazu, #geschickt, #zuletzt, .weg, .entfernen, .meldung, #leeren, #leeren-frage, #einkaufen, .zaehler, .formen, .schalter, .tags, .timer, .rueckmeldung, .danke, #neu, #installieren { display: none; } }
 /* The shopping list on paper or as a PDF: what is still to buy, on one page if possible. */
 @media print {
   .einkaufsliste .spalten { display: block; margin-top: 1rem; }

@@ -231,7 +231,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #ablehnen { background: var(--grund); }
 #einkaufen { width: 100%; }
 #dazu { position: relative; display: flex; gap: .5rem; margin-top: 1.25rem; }
-#dazu input {
+:is(#dazu, .eigen form) input {
   flex: 1; min-width: 0; height: 3rem; padding: 0 1rem; border: 0; border-radius: .8rem;
   background: var(--feld); color: var(--schrift); font: inherit; -webkit-appearance: none; appearance: none;
 }
@@ -259,6 +259,11 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .eigen label { flex: 1; min-width: 0; }
 .eigen span { min-width: 0; overflow-wrap: anywhere; }
 .weg { flex: none; width: 2.75rem; margin-right: -.75rem; padding: 0; background: none; color: var(--leise); font-size: 1.4rem; font-weight: 400; }
+.aendern { margin-right: -.5rem; }
+.aendern svg { display: block; width: 1.15rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.eigen form { display: flex; flex: 1; gap: .5rem; min-width: 0; padding: .4rem 0; }
+.eigen form input { width: auto; margin: 0; background: var(--grund); }
+.eigen form button { min-width: 3rem; padding: 0 .75rem; }
 .einkaufsliste #leer { padding-top: 1.25rem; }
 #leer .schritte { margin: .5rem 0 1.5rem; }
 #leer .knopf { max-width: 22rem; }

@@ -1182,8 +1182,8 @@ function sectionOf(name, data) {
   const ends = [...Object.keys(abteilung), ...Object.keys(namen)].filter((word) => (
     text.endsWith(word) && (word.length > 3 || text.endsWith(` ${word}`)) && find(word) !== undefined));
   if (ends.length) return find(ends.reduce((a, b) => (b.length > a.length ? b : a)));
-  // Notes often follow the name: "Zitronensaft viel", "Rum 2 Flaschen".
-  return text.includes(" ") ? sectionOf(text.replace(/\s+\S*$/, ""), data) : abteilungen.length;
+  // Notes often follow the name: "Zitronensaft viel", "Milch, fettarm".
+  return text.includes(" ") ? sectionOf(text.replace(/[\s,]+\S*$/, ""), data) : abteilungen.length;
 }
 
 // Add up the ingredients of all recipes on the list and what people typed in.
@@ -1383,7 +1383,61 @@ function shoppingPage() {
     list.eigene = list.eigene.filter((line) => readOwn(line, data).name !== key);
   }
 
+  // An own entry is changed in its row: edit holds the product (key), its entries (lines) and what is typed so far (value).
+  let edit = null;
+  function startEdit(key) {
+    finishEdit();
+    const lines = list.eigene.filter((line) => readOwn(line, data).name === key);
+    if (!lines.length) return;
+    edit = { key, lines, value: lines.join(", ") };
+    show();
+    $("aendern").focus();
+  }
+  function finishEdit() {
+    if (!edit) return;
+    const { key, lines, value } = edit;
+    edit = null;
+    const typed = (lines.length > 1 ? value.split(/,\s+/) : [value]).map((line) => line.trim().replace(/\s+/g, " ")).filter(Boolean);
+    if (!typed.length) return change(`${lines.join(", ")} entfernt.`, () => removeOwn(key));
+    if (typed.join("\n") !== lines.join("\n")) {
+      const place = list.eigene.findIndex((line) => readOwn(line, data).name === key);
+      removeOwn(key);
+      // As when adding: without an amount, twice is no more than once.
+      const others = list.eigene.map((line) => line.toLowerCase());
+      list.eigene.splice(Math.max(place, 0), 0, ...typed.filter((line) => readOwn(line, data).menge !== null || !others.includes(line.toLowerCase())));
+      saveList(list);
+      $("meldung").hidden = true; // undoing something older would mix with the change
+      $("zuletzt").textContent = "";
+    }
+    show();
+    const changed = document.querySelector(`.aendern[data-produkt="${CSS.escape(readOwn(typed[0], data).name)}"]`);
+    changed?.scrollIntoView({ block: "nearest" }); // it can be in another section now
+    return changed;
+  }
+  function editRow() {
+    const field = element("input", { id: "aendern", type: "text", value: edit.value, maxLength: 80 * edit.lines.length, autocomplete: "off", enterKeyHint: "done" });
+    field.setAttribute("aria-label", "Eintrag ändern");
+    field.addEventListener("input", () => { edit.value = field.value; });
+    const form = element("form", {}, field, element("button", {}, "OK"));
+    const own = edit;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      finishEdit()?.focus({ preventScroll: true });
+    });
+    form.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      edit = null;
+      show();
+    });
+    // A tap elsewhere keeps the change. A little later, so that the tap still finds its target.
+    form.addEventListener("focusout", ({ relatedTarget }) => {
+      if (!form.contains(relatedTarget)) setTimeout(() => { if (edit === own && !$("aendern")?.form.contains(document.activeElement)) finishEdit(); }, 250);
+    });
+    return element("li", { className: "eigen" }, form);
+  }
+
   function itemRow(item) {
+    if (edit?.key === item.schluessel) return editRow();
     const box = element("input", { type: "checkbox", checked: done(item) });
     box.addEventListener("change", () => {
       setTick(item, box.checked && item.bedarf);
@@ -1401,8 +1455,13 @@ function shoppingPage() {
     const remove = element("button", { type: "button", className: "weg", textContent: "×" });
     remove.setAttribute("aria-label", `Eigenen Eintrag entfernen: ${item.eintrag}`);
     remove.addEventListener("click", () => change(`${item.eintrag} entfernt.`, () => removeOwn(item.schluessel)));
+    const modify = element("button", { type: "button", className: "weg aendern" });
+    modify.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/></svg>';
+    modify.dataset.produkt = item.schluessel;
+    modify.setAttribute("aria-label", `Eigenen Eintrag ändern: ${item.eintrag}`);
+    modify.addEventListener("click", () => startEdit(item.schluessel));
     row.className = "eigen";
-    row.append(remove);
+    row.append(modify, remove);
     return row;
   }
 
@@ -1451,7 +1510,7 @@ function shoppingPage() {
   function hideTicked() {
     clearTimeout(hideTicked.timer);
     const hide = $("nur-fehlendes").checked;
-    for (const row of document.querySelectorAll("#kaufen li, #vorrat li")) row.hidden = hide && row.querySelector("input").checked;
+    for (const row of document.querySelectorAll("#kaufen li, #vorrat li")) row.hidden = hide && Boolean(row.querySelector(":checked"));
     for (const part of [...$("kaufen").children, $("vorrat-teil")]) part.hidden = !part.querySelector("li:not([hidden])");
     $("alles-da").hidden = !hide || !items.length || !items.every(done);
   }
@@ -1469,6 +1528,8 @@ function shoppingPage() {
 
   function show(maySave = true) {
     items = addUp(list, data);
+    if (edit && !items.some((item) => item.schluessel === edit.key && item.platz !== undefined)) edit = null; // removed in another tab
+    const typing = document.activeElement?.id === "aendern";
     const slugs = Object.keys(list.rezepte);
     if (tidyTicks() && maySave) saveList(list);
     const buy = items.filter((item) => !item.vorrat);
@@ -1485,6 +1546,7 @@ function shoppingPage() {
     $("inhalt").hidden = $("kopieren").hidden = empty; // the way back stays
     $("teilen").hidden = empty || !navigator.share;
     $("leer").hidden = !empty;
+    if (typing) $("aendern")?.focus();
   }
 
   function load(maySave) {

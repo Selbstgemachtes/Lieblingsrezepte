@@ -15,7 +15,7 @@
 :root, .karte, .rezept, .reiter button {
   --ton: color-mix(in srgb, var(--k) 13%, #fff);
   --tief: color-mix(in srgb, var(--k) 80%, #1d1f1c);
-  --band: color-mix(in srgb, var(--k) 36%, #fff); /* sticky tape */
+  --band: color-mix(in srgb, var(--k) 36%, #fff); /* coloured edges and the highlighter */
 }
 /* web/modus.js sets data-modus. Warm like the paper in light mode, the sheets clearly lighter than the page. Paper stays white. */
 @media screen {
@@ -145,20 +145,18 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .schalter input:checked::before { background: #fff; transform: translateX(1.15rem); }
 /* On a phone there is no room for the number of recipes; screen readers still announce it. */
 #anzahl { margin-left: auto; color: var(--leise); }
-@media (max-width: 30rem) { #anzahl { order: 1; flex-basis: 100%; margin: -.35rem 0 -.75rem; font-size: .95rem; } }  /* no room between switch and menu, but beside the first strip of tape */
-.karten { display: grid; gap: 1.4rem 1.25rem; padding-top: .9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding-bottom: 2rem; }
-.karte { position: relative; }
-/* A strip of tape in the category's colour. Only the sheet is at an angle, the text stays straight and sharp. */
-.karte::before, .spalten > section::before, .rueckmeldung.neu::before {
-  content: ""; position: absolute; z-index: 1; top: -.7rem; left: 38%; width: 5.5rem; height: 1.4rem;
-  background: var(--band); opacity: .85; transform: rotate(-3deg); pointer-events: none;
+@media (max-width: 30rem) { #anzahl { order: 1; flex-basis: 100%; margin: -.35rem 0 -.5rem; font-size: .95rem; } }  /* no room between switch and menu */
+.karten { display: grid; gap: 1rem 1.25rem; padding-top: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding-bottom: 2rem; }
+.karte { position: relative; --kante: inset .3rem 0 var(--band); }
+/* A thin edge in the category's colour: at the left of the cards, at the top of the larger sheets. */
+.spalten > section::before, .rueckmeldung.neu::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: .3rem; border-radius: .25rem .25rem 0 0; background: var(--band); pointer-events: none;
 }
-.karte:nth-child(even)::before { left: 12%; transform: rotate(3deg); }
-.karte:nth-child(3n)::before { left: 58%; transform: rotate(-2deg); }
-.karte > a:first-child::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); transform: rotate(-.6deg); }
+/* Only the sheet is at an angle, the text stays straight and sharp. */
+.karte > a:first-child::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: .25rem; background: var(--blatt); box-shadow: var(--kante), var(--schatten); transform: rotate(-.6deg); }
 .karte:nth-child(even) > a:first-child::before { transform: rotate(.7deg); }
 .karte > a:first-child {
-  display: grid; grid-template-columns: 1fr auto; align-content: start; height: 100%; padding: 1.05rem 1rem .85rem;
+  display: grid; grid-template-columns: 1fr auto; align-content: start; height: 100%; padding: 1rem 1rem .85rem 1.2rem;
   position: relative; isolation: isolate;
 }
 .karte strong { grid-column: 1 / -1; margin-bottom: .15rem; color: var(--tief); font: var(--hand); font-size: 1.35rem; overflow-wrap: break-word; hyphens: auto; }
@@ -168,7 +166,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 @media (hover: hover) {
   /* A soft glow in the category's colour */
   .karte > a:first-child::before { transition: box-shadow .2s; }
-  .karte > a:first-child:hover::before { box-shadow: var(--schatten), 0 0 1.75rem color-mix(in srgb, var(--k) 32%, transparent); }
+  .karte > a:first-child:hover::before { box-shadow: var(--kante), var(--schatten), 0 0 1.75rem color-mix(in srgb, var(--k) 32%, transparent); }
   .reiter button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
   .oben a:hover { color: var(--schrift); }
   .tags a:hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
@@ -177,9 +175,9 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .leer { padding: 2rem 0; text-align: center; }
 .leer button { margin-top: 1rem; }
 
-/* Recipe page and shopping list: the category on a strip of tape, the text on sheets */
+/* Recipe page and shopping list: the text lies on sheets */
 .rezept { padding-inline: max(.8rem, calc((100vw - 58rem) / 2)); }
-.register { width: fit-content; margin: calc(1.1rem + env(safe-area-inset-top)) 0 .6rem; padding: .1rem .8rem; background: var(--ton); box-shadow: inset 0 0 0 10rem color-mix(in srgb, var(--band) 45%, transparent); color: var(--tief); font-weight: 700; transform: rotate(-1.5deg); }
+.register { margin: calc(1.1rem + env(safe-area-inset-top)) 0 .1rem; color: var(--tief); font-weight: 700; }
 .rezept main { padding-bottom: 7rem; }
 .rezept header { padding-bottom: .25rem; }
 .rezept h1 { color: var(--tief); }
@@ -192,7 +190,6 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .spalten { display: grid; align-items: start; gap: 1.75rem; margin-top: 1.4rem; }
 .spalten > * { min-width: 0; }
 .spalten > section, .datenschutz main { position: relative; padding: 1.15rem .95rem 1rem; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); }
-.spalten > section + section::before { left: 15%; transform: rotate(2deg); }
 .menge { display: grid; gap: .75rem; margin-bottom: .75rem; }
 .titelzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
 .titelzeile h2 { margin: 0; padding-top: .2em; } /* the handwriting sits high in its line */

@@ -18,7 +18,7 @@ Weißkohl, Möhren und Rote Bete mit gebratenen Kartoffelstiften, Hähnchen und 
 - 300 g Kartoffeln
 - 300 g Hähnchenbrust
 - 4 EL Öl
-- Mayonnaise (oder Remoulade)
+- 400 ml Mayonnaise (oder Remoulade)
 - Salz
 - Pfeffer
 
@@ -30,10 +30,10 @@ Weißkohl, Möhren und Rote Bete mit gebratenen Kartoffelstiften, Hähnchen und 
 5. Kartoffeln schälen und in dünne Stifte schneiden. Mit einem Tuch trocken tupfen.
 6. Die Hälfte des Öls in einer großen Pfanne erhitzen. Die Kartoffelstifte darin 12 bis 15 Minuten goldbraun braten, dabei öfter wenden. Salzen und herausnehmen. {Öl, Salz}
 7. Hähnchenbrust in Streifen schneiden. Im restlichen Öl 5 bis 6 Minuten braten, bis sie innen nicht mehr rosa ist. Mit Salz und Pfeffer würzen. {Hähnchenbrust, Salz, Pfeffer}
-8. Von jeder vorbereiteten Zutat das gleiche Volumen abmessen, zum Beispiel immer dieselbe Schüssel voll.
+8. Von jeder vorbereiteten Zutat und von der Mayonnaise das gleiche Volumen abmessen, zum Beispiel immer dieselbe Schüssel voll.
 9. Das Hähnchen in die Mitte einer großen Schale geben. Weißkohl, Möhren, Rote Bete, Kartoffeln und Zwiebelringe in Häufchen rundherum anrichten.
 10. Mit der Mayonnaise servieren. Erst am Tisch mischen, damit die Kartoffelstifte knusprig bleiben. {Mayonnaise}
 
 ## Tipps
-- Wichtig ist das gleiche Volumen, nicht das gleiche Gewicht. Die Grammangaben sind Richtwerte für den Einkauf.
+- Wichtig ist das gleiche Volumen, nicht das gleiche Gewicht. Die Mengenangaben sind Richtwerte für den Einkauf.
 - Rote Bete färbt stark. Beim Schälen und Raspeln am besten Handschuhe tragen.

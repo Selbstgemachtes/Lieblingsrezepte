@@ -30,7 +30,7 @@ Weißkohl, Möhren und Rote Bete mit gebratenen Kartoffelstiften, Hähnchen und 
 5. Kartoffeln schälen und in dünne Stifte schneiden. Mit einem Tuch trocken tupfen.
 6. Die Hälfte des Öls in einer großen Pfanne erhitzen. Die Kartoffelstifte darin 12 bis 15 Minuten goldbraun braten, dabei öfter wenden. Salzen und herausnehmen. {Öl, Salz}
 7. Hähnchenbrust in Streifen schneiden. Im restlichen Öl 5 bis 6 Minuten braten, bis sie innen nicht mehr rosa ist. Mit Salz und Pfeffer würzen. {Hähnchenbrust, Salz, Pfeffer}
-8. Von jeder vorbereiteten Zutat und von der Mayonnaise das gleiche Volumen abmessen, zum Beispiel immer dieselbe Schüssel voll.
+8. Von jeder vorbereiteten Zutat und von der Mayonnaise das gleiche Volumen abmessen. Am einfachsten geht das mit gleich großen Gefäßen, zum Beispiel einer kleinen Schüssel je Zutat.
 9. Das Hähnchen in die Mitte einer großen Schale geben. Weißkohl, Möhren, Rote Bete, Kartoffeln und Zwiebelringe in Häufchen rundherum anrichten.
 10. Mit der Mayonnaise servieren. Erst am Tisch mischen, damit die Kartoffelstifte knusprig bleiben. {Mayonnaise}
 

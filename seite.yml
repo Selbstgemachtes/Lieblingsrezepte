@@ -208,7 +208,7 @@ einkaufsliste:
       getrocknete Tomaten, getrocknetes Basilikum, Gewürz, Gewürzgurken, Gewürzmischung, Glasnudeln, Gnocchi,
       Haferflocken, Honig, Kalbsfond, Kapern, Kardamom, Ketchup, Kichererbsen, Kidneybohnen, Klöße, Knoblauchpulver,
       Knödel, Kokosmilch, Kreuzkümmel, Kürbiskerne, Kürbiskernöl, Lasagneplatten, Leinsamen, Limettensaft, Linsen,
-      Mais, Mandarinen, Marmelade, Maultaschen, Mayonnaise, Muskatnuss, Müsli, Nudeln, Nutella, Obstessig, Öl, Oliven,
+      Mais, Mandarinen, Mangopüree, Marmelade, Maultaschen, Mayonnaise, Muskatnuss, Müsli, Nudeln, Nutella, Obstessig, Öl, Oliven,
       Olivenöl, Oregano, Paprikapulver, passierte Tomaten, Pesto, Pfeffer, Pfefferkörner, Pinienkerne, Pulver,
       Punschgewürz, Quinoa, Rapsöl, Reis, Reisessig, Reispapier, Remoulade, Röstzwiebeln, rote Grütze, rote Linsen,
       Rotkohl, Saaten, Salz, Sauce, Sauerkraut, schwarze Linsen, Semmelbrösel, Senf, Sesam, Sesamöl, Sojasauce, Sonnenblumenkerne,
@@ -224,13 +224,14 @@ einkaufsliste:
     Süßes und Knabbereien: [Bonbons, Chips, Erdnüsse, Gummibärchen, Hustenbonbons, Kaugummi, Kekse, Salzstangen,
       Schokokuss, Schokolade]
     Getränke: [Amaretto, Ananassaft, Apfelsaft, Aperol, Baileys, Bier, Bitter Lemon, Brandy, Campari, Cappuccino,
-      Champagner, Cider, Club Mate, Cognac, Cola, Drink, Eistee, Energydrink, Espresso, Fanta, Früchtetee, Getränke, Gin,
-      Ginger Ale, Ginger Beer, Grüntee, Hafermilch, Hefeweizen, Ingwertee, Kaffee, Kaffeebohnen, Kaffeekapseln,
+      Champagner, Cider, Club Mate, Cognac, Cola, Drink, Earl Grey, Earl-Grey-Sirup, Eistee, Energydrink, Espresso, Fanta, Früchtetee, Getränke, Gin,
+      Ginger Ale, Ginger Beer, Grüntee, Hafermilch, Hefeweizen, Himbeersirup, Ingwertee, Kaffee, Kaffeebohnen, Kaffeekapseln,
       Kaffeepads, Kaffeepulver, Kamillentee, Korn, Kräutertee, Likör, Limo, Limonade, Mandelmilch, Maracujasaft,
-      Mineralwasser, Nektar, Orangensaft, Ouzo, Pfefferminztee, Pils, Prosecco, Punsch, Radler, Red Bull, Rotwein, Rum,
+      Mineralwasser, Nektar, Orangenlikör, Orangensaft, Ouzo, Pfefferminztee, Pils, Prosecco, Punsch, Radler, Red Bull, Rotwein, Rum,
       Saft, Schnaps, Schorle, Schwarztee, Sekt, Sirup, Smoothie, Sojamilch, Spezi, Sprite, Tee, Teebeutel, Tequila,
-      Tonic, Tonic Water, Wasser, Wein, Weinbrand, Weißwein, Wermut, Whiskey, Whisky, Wodka]
-    Tiefkühl: [Eis, Fischstäbchen, Kroketten, Pizza, Pommes, Speiseeis, Tiefkühlgemüse, Tiefkühlpizza]
+      Tonic, Tonic Water, Wasser, Wein, Weinbrand, Weißwein, Wermut, Whiskey, Whisky, Wodka,
+      Zuckersirup]
+    Tiefkühl: [Eis, Eiswürfel, Fischstäbchen, Kroketten, Pizza, Pommes, Speiseeis, Tiefkühlgemüse, Tiefkühlpizza]
     Drogerie und Haushalt: [Allzweckreiniger, Alufolie, Babybrei, Backpapier, Badreiniger, Batterie, Batterien, Binden,
       Biomüllbeutel, Blumen, Blumenerde, Bodylotion, Deo, Duschgel, Entkalker, Feuchttücher, Feuerzeug,
       Fleckentferner, Folie, Frischhaltefolie, Gefrierbeutel, Geschenkpapier, Geschirrtücher, Glasreiniger,
@@ -270,6 +271,7 @@ passt_auch:
   Camembert: [Brie]
   Chili: [Chiliflocken, Thai-Chili]
   Chilischote: [Chiliflocken, Thai-Chili]
+  Cointreau: [Orangenlikör]
   Crème fraîche: [Sauerrahm, Schmand]
   Dinkelmehl: [Mehl]
   Dosentomaten: [stückige Tomaten]
@@ -302,12 +304,14 @@ passt_auch:
   Lauchzwiebel: [Frühlingszwiebel]
   Leinsamen: [Saaten]
   Limette: [Limettensaft]
+  Mango: [Mangopüree]
   Magerquark: [Quark]
   Mandeln: [Mandelblättchen]
   Marmelade: [Aprikosenmarmelade]
   Naturjoghurt: [veganer Joghurt]
   Nüsse: [gemahlene Haselnüsse, Haselnüsse, Walnusskerne]
   Orange: [Orangensaft, Orangenschale]
+  Passionsfrucht: [Maracujasaft]
   passierte Tomaten: [stückige Tomaten]
   Pesto: [Basilikumpesto]
   Preiselbeeren: [Cranberrysauce]
@@ -327,6 +331,7 @@ passt_auch:
   Speckwürfel: [Speck]
   Speisequark: [Quark]
   Spitzkohl: [Weißkohl]
+  Triple Sec: [Orangenlikör]
   Vanille: [Vanilleschote]
   Vollkornmehl: [Dinkelvollkornmehl]
   Vollmilch: [Milch]

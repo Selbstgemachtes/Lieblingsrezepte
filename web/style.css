@@ -8,6 +8,7 @@
   --knopf: #1c6b48; /* buttons and ticks, on every page */
   --blass: color-mix(in srgb, #1c6b48 13%, #fff); /* small buttons, with text in --marke */
   --marke: #1c6b48; /* the green part of the site's title */
+  --ecke: .3rem; /* cut paper: the same corner for sheets, buttons and fields */
   --hand: 700 1em/1.15 Kalam, Figtree, system-ui, sans-serif;
   --k: #1c6b48; /* the category's colour, from seite.yml; this green where there is none */
 }
@@ -21,7 +22,7 @@
 @media screen {
   [data-modus="dunkel"] {
     color-scheme: dark;
-    --grund: #1b1916; --feld: #3d3831; --schrift: #f3efe6; --leise: #bcb5a8; --linie: #453f37; --blatt: #312d27; --schatten: 0 2px 9px rgb(0 0 0 / .45); --fokus: #a9c8ff; --marke: #8fd4b2; --blass: #26443a; --marker: 50%; --reihe: 40%;
+    --grund: #1b1916; --feld: #3d3831; --schrift: #f3efe6; --leise: #bcb5a8; --linie: #453f37; --blatt: #312d27; --schatten: 0 2px 9px rgb(0 0 0 / .45); --fokus: #a9c8ff; --marke: #8fd4b2; --blass: #26443a; --marker: 50%; --reihe: 65%; --deckt: 78%;
   }
   [data-modus="dunkel"], [data-modus="dunkel"] :is(.karte, .rezept, .reiter button) {
     --ton: color-mix(in srgb, var(--k) 27%, #1c1f1c);
@@ -57,7 +58,7 @@ ul, ol { list-style: none; padding: 0; }
 a { color: inherit; text-decoration: none; }
 b { font-weight: 700; }
 button, .knopf {
-  min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: .8rem;
+  min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: var(--ecke);
   background: var(--feld); color: var(--schrift); font: 600 1rem/1.2 Figtree, system-ui, sans-serif;
   cursor: pointer; touch-action: manipulation; white-space: nowrap;
 }
@@ -68,11 +69,11 @@ button:disabled { opacity: .4; cursor: default; }
 /* A form was sent (web/app.js) */
 .danke {
   position: relative; z-index: 1; max-width: 42rem; margin: calc(.75rem + env(safe-area-inset-top)) auto 0; padding: .8rem 1.1rem;
-  border-radius: .8rem; background: var(--knopf); color: #fff;
+  border-radius: var(--ecke); background: var(--knopf); color: #fff;
 }
 .start .danke { width: calc(100% - 2rem); }
 .danke b { display: block; }
-.danke a { display: flex; align-items: center; min-height: 2.75rem; margin: .5rem 0; padding: .3rem 1rem; border-radius: .8rem; background: #fff; color: var(--knopf); font-weight: 700; }
+.danke a { display: flex; align-items: center; min-height: 2.75rem; margin: .5rem 0; padding: .3rem 1rem; border-radius: var(--ecke); background: #fff; color: var(--knopf); font-weight: 700; }
 .danke .antworten { display: inline-flex; margin-bottom: 0; }
 .danke button:not(#nachsehen) { display: block; margin: .25rem -.6rem -.4rem auto; background: none; color: #fff; }
 
@@ -95,7 +96,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #installieren { margin: .35rem 0 .25rem; background: var(--blass); color: var(--marke); }
 #anleitung {
   width: 100%; max-width: 32rem; max-height: 100dvh; margin: auto auto 0; padding: 1.25rem 1.1rem calc(1rem + env(safe-area-inset-bottom)); overflow-y: auto;
-  border: 0; border-radius: 1.1rem 1.1rem 0 0; background: var(--grund); color: var(--schrift);
+  border: 0; border-radius: var(--ecke) var(--ecke) 0 0; background: var(--grund); color: var(--schrift);
 }
 #anleitung::backdrop { background: rgb(0 0 0 / .5); }
 #anleitung h2 { margin-bottom: .4rem; outline: 0; }
@@ -106,7 +107,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #anleitung div button { flex: 1; padding: 0 .5rem; }
 #erledigt { background: var(--blass); color: var(--marke); }
 /* New since the last visit (web/app.js): quieter than an answer to somebody's own recipe */
-#neu { margin: .5rem max(1rem, calc((100vw - 68rem) / 2)) .25rem; padding: .5rem 1.1rem; border-radius: .8rem; background: var(--blass); }
+#neu { margin: .5rem max(1rem, calc((100vw - 68rem) / 2)) .25rem; padding: .5rem 1.1rem; border-radius: var(--ecke); background: var(--blass); }
 #neu a { padding: .45rem 0; color: var(--marke); font-weight: 700; }
 #neu li a { display: block; width: fit-content; }
 #neu ul { padding-left: 1.1rem; list-style: disc; }
@@ -116,29 +117,30 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #neu button { padding: 0; background: none; color: var(--marke); }
 .suche { position: sticky; top: 0; z-index: 2; padding-block: .5rem .25rem; }
 .suche input {
-  width: 100%; height: 3rem; padding: 0 1rem; border: 0; border-radius: .8rem;
-  background: var(--feld); color: var(--schrift); font: inherit; -webkit-appearance: none; appearance: none;
+  width: 100%; height: 3rem; padding: 0 1rem; border: 0; border-radius: var(--ecke);
+  background: var(--blatt); box-shadow: var(--schatten); color: var(--schrift); font: inherit; -webkit-appearance: none; appearance: none;
 }
 .suche input::placeholder { color: var(--leise); opacity: 1; }
-.reiter { display: flex; gap: .5rem; margin-inline: -1rem; padding: .6rem 1rem .25rem; overflow-x: auto; scrollbar-width: none; }
+/* Handwritten words; the highlighter marks the chosen one. */
+.reiter { display: flex; gap: .15rem; margin-inline: -1rem; padding: .35rem .5rem 0; overflow-x: auto; scrollbar-width: none; }
 .reiter::-webkit-scrollbar { display: none; }
-.reiter button { flex: none; border-radius: 2rem; background: var(--ton); color: var(--tief); }
-.reiter button:first-child { background: var(--feld); color: var(--schrift); }
-.reiter button[aria-pressed="true"] { background: var(--schrift); color: var(--grund); }
+.reiter button { flex: none; padding: .2rem .5rem 0; background: none; color: var(--tief); font: var(--hand); font-size: 1.25rem; }
+.reiter button:first-child { --band: color-mix(in srgb, var(--leise) 38%, var(--grund)); color: var(--schrift); }
+.reiter button[aria-pressed="true"] { --stift: color-mix(in srgb, var(--band) var(--deckt, 100%), var(--grund)); background: linear-gradient(var(--stift), var(--stift)) center 62% / calc(100% - .3rem) 1.3rem no-repeat; color: var(--schrift); }
 .uebersicht { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .75rem; padding-bottom: .5rem; }
 /* Browsers draw menus in their own way, Firefox with its own spacing and arrow: here it is plain text like "Vegetarisch" beside it. */
 .uebersicht select {
-  height: 2.75rem; margin: 0; padding: 0 1.3rem 0 0; border: 0; border-radius: .4rem; color: inherit; font: inherit; font-weight: 600; text-align: right; text-align-last: right;
+  height: 2.75rem; margin: 0; padding: 0 1.3rem 0 0; border: 0; border-radius: var(--ecke); color: inherit; font: inherit; font-weight: 600; text-align: right; text-align-last: right;
   -webkit-appearance: none; appearance: none; cursor: pointer;
   background: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0) right center / .75rem .375rem no-repeat; /* the arrow */
 }
 .uebersicht option { background: var(--grund); color: var(--schrift); }
 .schalter { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-weight: 600; cursor: pointer; }
 .schalter input {
-  flex: none; width: 2.75rem; height: 1.6rem; margin: 0; padding: .2rem; border-radius: 1rem; background: var(--leise);
+  flex: none; width: 2.75rem; height: 1.6rem; margin: 0; padding: .2rem; border-radius: var(--ecke); background: var(--leise);
   -webkit-appearance: none; appearance: none; cursor: pointer; transition: background .15s;
 }
-.schalter input::before { content: ""; display: block; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--grund); transition: transform .15s; }
+.schalter input::before { content: ""; display: block; width: 1.2rem; height: 1.2rem; border-radius: .15rem; background: var(--grund); transition: transform .15s; }
 [data-modus="dunkel"] .schalter input { background: #6b645a; } /* quieter: off must not stand out more than on */
 [data-modus="dunkel"] .schalter input::before { background: #f3efe6; }
 .schalter input:checked, [data-modus="dunkel"] .schalter input:checked { background: var(--knopf); }
@@ -149,31 +151,31 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .karten { display: grid; gap: 1rem 1.25rem; padding-top: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding-bottom: 2rem; }
 .karte { position: relative; }
 /* Only the sheet is at an angle, the text stays straight and sharp. */
-.karte > a:first-child::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); transform: rotate(-.6deg); }
+.karte > a:first-child::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--ecke); background: var(--blatt); box-shadow: var(--schatten); transform: rotate(-.6deg); }
 .karte:nth-child(even) > a:first-child::before { transform: rotate(.7deg); }
 .karte > a:first-child {
   display: grid; grid-template-columns: 1fr auto; align-content: start; height: 100%; padding: 1rem 1rem .85rem;
   position: relative; isolation: isolate;
 }
 .karte strong { grid-column: 1 / -1; margin-bottom: .15rem; color: var(--tief); font: var(--hand); font-size: 1.35rem; overflow-wrap: break-word; hyphens: auto; }
-.karte .foto { grid-column: 2; grid-row: 2; width: 4.5rem; height: 4.5rem; margin-left: .75rem; object-fit: cover; border-radius: .6rem; }
+.karte .foto { grid-column: 2; grid-row: 2; width: 4.5rem; height: 4.5rem; margin-left: .75rem; object-fit: cover; border-radius: var(--ecke); }
 .karte .text { grid-column: 1; min-width: 0; font-size: 1rem; line-height: 1.45; }
 .karte .text > span { display: block; }
 @media (hover: hover) {
   /* A soft glow in the category's colour */
   .karte > a:first-child::before { transition: box-shadow .2s; }
   .karte > a:first-child:hover::before { box-shadow: var(--schatten), 0 0 1.75rem color-mix(in srgb, var(--k) 32%, transparent); }
-  .reiter button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
+  .reiter button:not([aria-pressed="true"]):hover { background: linear-gradient(var(--ton), var(--ton)) center 62% / calc(100% - .3rem) 1.3rem no-repeat; }
   .oben a:hover { color: var(--schrift); }
-  .tags a:hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
-  .tipps a:hover, .zeile a:hover { border-radius: .4rem; background: color-mix(in srgb, var(--k) 14%, var(--ton)); box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--k) 14%, var(--ton)); }
+  .tags a:hover { background: color-mix(in srgb, var(--schrift) 8%, var(--feld)); }
+  .tipps a:hover, .zeile a:hover { border-radius: var(--ecke); background: color-mix(in srgb, var(--k) 14%, var(--ton)); box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--k) 14%, var(--ton)); }
 }
 .leer { padding: 2rem 0; text-align: center; }
 .leer button { margin-top: 1rem; }
 
 /* Recipe page and shopping list: the text lies on sheets */
 .rezept { padding-inline: max(.8rem, calc((100vw - 58rem) / 2)); }
-.register { margin: calc(1.1rem + env(safe-area-inset-top)) 0 .1rem; color: var(--tief); font-weight: 700; }
+.register { margin: calc(1.1rem + env(safe-area-inset-top)) 0 .1rem; color: var(--tief); font: var(--hand); font-size: 1.15rem; }
 .rezept main { padding-bottom: 7rem; }
 .rezept header { padding-bottom: .25rem; }
 .rezept h1 { color: var(--tief); }
@@ -182,10 +184,10 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .zuhause header p { font-size: clamp(.85em, (100vw - 2.3rem) / 20, 1em); text-wrap: balance; } /* on one line on narrow phones, too */
 .daten { display: flex; flex-wrap: wrap; gap: 0 .35rem; margin-top: .4rem; font-weight: 600; }
 .daten li:last-child::before { content: "· "; }
-.rezept .foto { display: block; width: 100%; height: min(60vw, 24rem); object-fit: cover; margin-top: 1rem; border-radius: 1.1rem; }
+.rezept .foto { display: block; width: 100%; height: min(60vw, 24rem); object-fit: cover; margin-top: 1rem; border-radius: var(--ecke); }
 .spalten { display: grid; align-items: start; gap: 1.75rem; margin-top: 1.4rem; }
 .spalten > * { min-width: 0; }
-.spalten > section, .datenschutz main { position: relative; padding: 1.15rem .95rem 1rem; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); }
+.spalten > section, .datenschutz main { position: relative; padding: 1.15rem .95rem 1rem; border-radius: var(--ecke); background: var(--blatt); box-shadow: var(--schatten); }
 .menge { display: grid; gap: .75rem; margin-bottom: .75rem; }
 .titelzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
 .titelzeile h2 { margin: 0; padding-top: .2em; } /* the handwriting sits high in its line */
@@ -194,16 +196,16 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .zaehler { display: flex; align-items: center; gap: .6rem; max-width: 100%; margin-left: auto; } /* + is in the same place on every page */
 .zaehler button { flex: none; }
 .zaehler output { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
-.zaehler button { width: 2.75rem; padding: 0; border-radius: 50%; font-size: 1.5rem; }
+.zaehler button { width: 2.75rem; padding: 0; font-size: 1.5rem; }
 .zaehler button, #einkaufen, .menge .formen button[aria-pressed="true"] { background: var(--blass); color: var(--marke); }
 .zaehler b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .formen { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .25rem; }
 .formen button { padding: 0; background: none; color: var(--leise); }
 #backzeit { color: var(--leise); }
 /* Amounts are marked as with a highlighter. On the long shopping list every other row is tinted instead. */
-.zutaten b { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--band) var(--marker, 65%), transparent) 0); }
-.zutaten b + b { margin-left: -.25em; padding-left: .25em; } /* no gap between number and unit */
-.einkaufsliste .zutaten li { padding-inline: .75rem; border-radius: .6rem; }
+.zutaten b, .dazu b { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--band) var(--marker, 65%), transparent) 0); }
+.zutaten b + b, .dazu b + b { margin-left: -.25em; padding-left: .25em; } /* no gap between number and unit */
+.einkaufsliste .zutaten li { padding-inline: .75rem; border-radius: var(--ecke); }
 .einkaufsliste .zutaten b { background: none; }
 .menge ~ #zutaten { margin-top: 1rem; }
 #rezepte li { border-bottom: 1px solid var(--linie); }
@@ -220,12 +222,12 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .rueckmeldung { margin-top: 2rem; }
 .rueckmeldung .knopf { max-width: 22rem; }
 .rueckmeldung .leise { background: var(--feld); color: var(--schrift); }
-.rueckmeldung.neu { position: relative; padding: 1.15rem .95rem 1rem; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); }
+.rueckmeldung.neu { position: relative; padding: 1.15rem .95rem 1rem; border-radius: var(--ecke); background: var(--blatt); box-shadow: var(--schatten); }
 .rueckmeldung.neu h2 { margin-bottom: .25rem; color: var(--tief); font-size: 1.2rem; }
 .rueckmeldung.neu .frage { margin-top: .4rem; font-weight: 600; }
 .rueckmeldung.neu .knopf { margin-top: .9rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
-.tags a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 2rem; background: var(--ton); color: var(--tief); font-weight: 600; }
+.tags a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .9rem; border-radius: var(--ecke); background: var(--feld); color: var(--schrift); font-weight: 600; }
 /* The buttons float; the page fades out behind them. */
 .leiste {
   position: fixed; inset: auto 0 0; z-index: 1; display: flex; justify-content: center; gap: .5rem;
@@ -249,7 +251,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .leiste .pfeil:only-child { margin-right: auto; }
 
 /* Shopping list */
-#geschickt, #einladung { margin-top: 1.25rem; padding: 1.1rem; border-radius: 1.1rem; background: var(--blass); }
+#geschickt, #einladung { margin-top: 1.25rem; padding: 1.1rem; border-radius: var(--ecke); background: var(--blass); }
 :is(#geschickt, #einladung) h2 { margin-bottom: .25rem; font-size: 1.2rem; }
 :is(#geschickt, #einladung) div { display: flex; gap: .5rem; margin-top: .9rem; }
 #uebernehmen, #mitmachen { background: var(--knopf); color: #fff; }
@@ -257,7 +259,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 :is(#einladung-hinweis, #teilen-hinweis):not(:empty) { margin-top: .75rem; font-weight: 600; }
 #gemeinsam-stand { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .5rem; color: var(--marke); font-weight: 600; }
 #teilen-fenster {
-  width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 1.25rem; border: 0; border-radius: 1.1rem;
+  width: min(28rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 1.25rem; border: 0; border-radius: var(--ecke);
   background: var(--grund); color: var(--schrift);
 }
 #teilen-fenster::backdrop { background: rgb(0 0 0 / .5); }
@@ -269,13 +271,13 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #einkaufen { width: 100%; }
 #dazu { position: relative; display: flex; gap: .5rem; margin-top: .5rem; }
 :is(#dazu, .eigen form) input {
-  flex: 1; min-width: 0; height: 3rem; padding: 0 1rem; border: 0; border-radius: .8rem;
-  background: var(--feld); color: var(--schrift); font: inherit; -webkit-appearance: none; appearance: none;
+  flex: 1; min-width: 0; height: 3rem; padding: 0 1rem; border: 0; border-radius: var(--ecke);
+  background: var(--blatt); box-shadow: var(--schatten); color: var(--schrift); font: inherit; -webkit-appearance: none; appearance: none;
 }
 #dazu input::placeholder { color: var(--leise); opacity: 1; }
 #vorschlaege {
   position: absolute; inset: calc(100% + .4rem) 0 auto; z-index: 1; margin: 0; padding: .3rem; list-style: none;
-  border-radius: .8rem; background: var(--grund); box-shadow: 0 0 0 1px var(--feld), 0 .5rem 1.5rem rgb(0 0 0 / .25);
+  border-radius: var(--ecke); background: var(--grund); box-shadow: 0 0 0 1px var(--feld), 0 .5rem 1.5rem rgb(0 0 0 / .25);
 }
 #vorschlaege button { width: 100%; padding: .3rem .7rem; overflow-wrap: anywhere; background: none; color: var(--schrift); font-weight: 400; text-align: left; }
 #vorschlaege button:is(:hover, :focus-visible) { background: var(--blass); }
@@ -283,9 +285,9 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .vorhanden { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
 #da { display: contents; }
 #da li { max-width: 100%; }
-#da button { display: flex; align-items: center; gap: .5rem; max-width: 100%; border-radius: 2rem; background: var(--blass); color: var(--marke); overflow-wrap: anywhere; white-space: normal; text-align: left; }
+#da button { display: flex; align-items: center; gap: .5rem; max-width: 100%; border-radius: var(--ecke); background: var(--blass); color: var(--marke); overflow-wrap: anywhere; white-space: normal; text-align: left; }
 #da span { font-size: 1.3rem; font-weight: 400; }
-.zuhause #leeren { width: auto; margin: 0; border-radius: 2rem; background: none; box-shadow: inset 0 0 0 1px var(--leise); color: var(--schrift); }
+.zuhause #leeren { width: auto; margin: 0; border-radius: var(--ecke); background: none; box-shadow: inset 0 0 0 1px var(--leise); color: var(--schrift); }
 #ohne { overflow-wrap: anywhere; }
 #ohne:not(:empty) { margin-bottom: .75rem; color: var(--leise); }
 .zuhause .reiter { margin-top: .5rem; }
@@ -299,7 +301,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .aendern { margin-right: -.5rem; }
 .aendern svg { display: block; width: 1.15rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .eigen form { display: flex; flex: 1; gap: .5rem; min-width: 0; padding: .4rem 0; }
-.eigen form input { width: auto; margin: 0; background: var(--grund); }
+.eigen form input { width: auto; margin: 0; background: var(--grund); box-shadow: none; }
 .eigen form button { min-width: 3rem; padding: 0 .75rem; }
 .einkaufsliste #leer { padding-top: 1.25rem; }
 #leer .schritte { margin: .5rem 0 1.5rem; }
@@ -310,21 +312,21 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #vorrat-teil { margin-top: 2rem; }
 .schalterreihe { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; margin-bottom: .5rem; font-size: clamp(.9rem, 4.1vw, 1.0625rem); }
 .schalterreihe .schalter { gap: .45rem; }
-.einkaufsliste .zutaten li:nth-child(odd of :not([hidden])) { background: color-mix(in srgb, var(--ton) var(--reihe, 60%), var(--blatt)); }
+.einkaufsliste .zutaten li:nth-child(odd of :not([hidden])) { background: color-mix(in srgb, var(--feld) var(--reihe, 38%), var(--blatt)); }
 #rezepte li { padding: .25rem 0 1rem; }
 .zeile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .25rem; }
 .zeile a { min-width: 0; padding: .5rem 0; font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
 .zeile + p { margin-bottom: .5rem; color: var(--leise); }
 .zeile .entfernen { flex: none; padding: 0; background: none; color: var(--leise); font-weight: 500; }
 #leeren { width: 100%; margin-top: 1rem; }
-#leeren-frage { margin-top: 1rem; padding: 1.1rem; border-radius: 1.1rem; background: var(--ton); }
+#leeren-frage { margin-top: 1rem; padding: 1.1rem; border-radius: var(--ecke); background: var(--blass); }
 #leeren-frage div { display: flex; gap: .5rem; margin-top: .9rem; }
 #leeren-frage button { flex: 1; padding: 0 .5rem; }
 #wirklich-leeren { background: var(--knopf); color: #fff; }
 .meldung {
   position: fixed; inset: auto .75rem calc(5rem + env(safe-area-inset-bottom)); z-index: 2; display: flex; align-items: center;
   justify-content: space-between; gap: .75rem; max-width: 26rem; margin-inline: auto; padding: .4rem .4rem .4rem 1.1rem;
-  border-radius: .8rem; background: var(--schrift); color: var(--grund);
+  border-radius: var(--ecke); background: var(--schrift); color: var(--grund);
 }
 .meldung button { flex: none; background: none; color: inherit; font-weight: 700; }
 /* Above running timers */
@@ -339,12 +341,12 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #kochmodus[open] { display: flex; flex-direction: column; gap: .75rem; }
 .kopfzeile { display: flex; align-items: center; justify-content: space-between; color: var(--tief); font-weight: 700; }
 .kopfzeile, #schritt, #timer-kochmodus, .knoepfe { width: 100%; max-width: 44rem; margin-inline: auto; }
-#schritt { flex: 1; overflow-y: auto; display: flex; flex-direction: column; outline: 0; }
+#schritt { flex: 1; align-self: center; margin-inline: -.5rem; width: calc(100% + 1rem); max-width: 45rem; padding-inline: .5rem; /* room for the sheet's shadow */ overflow-y: auto; display: flex; flex-direction: column; outline: 0; }
 #schritt > * { flex: none; }
 #schritt > .seite { margin-block: auto; }
 #schritt .gross { font-size: clamp(1.6rem, 7vw, 2.6rem); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; hyphens: auto; overflow-wrap: break-word; }
 #schritt .zutaten { font-size: 1.2rem; }
-.dazu { margin-top: 1.25rem; padding: .8rem 1.1rem; border-radius: 1.1rem; background: var(--ton); font-size: 1.2rem; }
+.dazu { margin-top: 1.25rem; padding: .8rem 1.1rem; border-radius: var(--ecke); background: var(--blatt); box-shadow: var(--schatten); font-size: 1.2rem; }
 .dazu li { padding: .15rem 0; }
 .zeiten { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .seite h2 { font-size: clamp(1.6rem, 7vw, 2.6rem); }
@@ -357,7 +359,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .knoepfe button { min-height: 3.75rem; padding: 0; }
 
 /* Running timers: at the top of cooking mode, otherwise above the buttons at the bottom of the page */
-.timer li { display: flex; align-items: center; gap: .5rem; padding: .25rem .25rem .25rem 1.1rem; border-radius: .8rem; background: var(--feld); }
+.timer li { display: flex; align-items: center; gap: .5rem; padding: .25rem .25rem .25rem 1.1rem; border-radius: var(--ecke); background: var(--feld); }
 .timer li + li { margin-top: .4rem; }
 .timer span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .timer b { flex: 1 0 auto; font-size: 1.25rem; font-variant-numeric: tabular-nums; }

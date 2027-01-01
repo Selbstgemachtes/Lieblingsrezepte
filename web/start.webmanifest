@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#fffdf5",
+  "theme_color": "#fffdf5",
   "related_applications": [{ "platform": "webapp", "url": "start.webmanifest" }],
   "icons": [
     { "src": "logo-voll.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },

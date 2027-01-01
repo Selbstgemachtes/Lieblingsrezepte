@@ -13,6 +13,7 @@ titel: Mein Rezept
 kategorie: Backen          # eine der Kategorien aus seite.yml
 zeit: 45                   # Minuten
 aufwand: mittel            # einfach, mittel oder aufwendig
+hauptzutaten: [Äpfel, Zimt]  # 1 bis 4, stehen auf der Kachel, geschrieben wie unter "Zutaten"
 portionen: 40
 einheit: Stück             # optional, sonst "Portionen"
 wartezeit: 1 Std. kühlen   # optional
@@ -80,8 +81,8 @@ Ein Satz zum Rezept.
   Listen auflisten kann niemand. Die andere Person muss zusagen, bevor ihr Handy etwas sendet. "Nicht mehr teilen"
   löscht die Liste auf dem Server für alle. Listen, die niemand beendet, bleiben dort liegen; `start` sagt, seit wann.
 - `web/datenschutz.html` sagt, was wo gespeichert wird. Kommt ein Dienst dazu oder fällt einer weg, dort anpassen.
-- Die Kacheln der Startseite nennen zuerst die Zutaten, die ein Rezept ausmachen. Was dafür zu alltäglich ist, steht in
-  `seite.yml` unter `alltaeglich`. Unter `suche` stehen andere Wörter für dasselbe, etwa "Porree" für "Lauch".
+- Die Kacheln der Startseite nennen die `hauptzutaten`: was das Gericht ausmacht, das Wichtigste zuerst. Der Build prüft,
+  dass jede auch unter "Zutaten" steht. In `seite.yml` stehen unter `suche` andere Wörter für dasselbe, etwa "Porree" für "Lauch".
 - "Kochen, was da ist" (`web/zuhause.html`) findet Rezepte zu ein paar Zutaten. Was zusätzlich passt, etwa Gouda bei "Käse",
   steht in `seite.yml` unter `passt_auch`. Ganze Wörter wie "grüne Bohnen" bei "Bohnen" findet die Seite selbst.
   Wörter, die sie überlesen soll ("Rest Sahne"), stehen unter `nebensache`. Mehrere Zutaten auf einmal gehen auch,

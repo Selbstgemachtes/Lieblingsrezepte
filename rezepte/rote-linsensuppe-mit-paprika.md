@@ -3,6 +3,7 @@ titel: Rote Linsensuppe mit Paprika
 kategorie: Suppen
 zeit: 35
 aufwand: einfach
+hauptzutaten: [rote Linsen, gegrillte Paprika, Sauerrahm, Feta]
 portionen: 4
 einheit: Vorspeisenportionen
 tags: [vegetarisch]

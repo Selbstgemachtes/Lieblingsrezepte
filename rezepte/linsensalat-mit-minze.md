@@ -4,6 +4,7 @@ kategorie: Salate
 zeit: 40
 wartezeit: 1 Std. durchziehen
 aufwand: einfach
+hauptzutaten: [schwarze Linsen, Paprika, Gurke, Minze]
 portionen: 4
 tags: [vegan]
 frage: Waren die Linsen nach 17 Minuten gar, aber noch bissfest?

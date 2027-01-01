@@ -3,6 +3,7 @@ titel: Hackfleischpfanne mit Paprika und Bohnen
 kategorie: Hauptgerichte
 zeit: 35
 aufwand: mittel
+hauptzutaten: [Rinderhackfleisch, Paprika, grüne Bohnen, Feta]
 portionen: 2
 frage: Waren die Bohnen nach 12 bis 15 Minuten weich?
 ---

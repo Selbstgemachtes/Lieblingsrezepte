@@ -3,6 +3,7 @@ titel: Dreischichtenkuchen
 kategorie: Backen
 zeit: 95
 aufwand: mittel
+hauptzutaten: [Quark, Kakao, Biozitrone]
 portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 1 Std. abkühlen

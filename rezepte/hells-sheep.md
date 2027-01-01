@@ -3,6 +3,7 @@ titel: Hell's Sheep
 kategorie: Getränke
 zeit: 5
 aufwand: einfach
+hauptzutaten: [Tequila, Orangenlikör, Limettensaft, Earl-Grey-Sirup]
 portionen: 1
 tags: [vegan]
 ---

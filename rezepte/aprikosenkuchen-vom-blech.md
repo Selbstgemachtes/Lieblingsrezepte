@@ -3,6 +3,7 @@ titel: Aprikosenkuchen vom Blech
 kategorie: Backen
 zeit: 70
 aufwand: einfach
+hauptzutaten: [Aprikosen, Vanilleschote]
 portionen: 24
 einheit: Stück
 tags: [vegetarisch]

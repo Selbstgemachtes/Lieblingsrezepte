@@ -3,6 +3,7 @@ titel: Butterplätzchen
 kategorie: Backen
 zeit: 90
 aufwand: mittel
+hauptzutaten: [Butter, Mehl, Zucker]
 portionen: 100
 einheit: Stück
 wartezeit: 1 Std. kühlen

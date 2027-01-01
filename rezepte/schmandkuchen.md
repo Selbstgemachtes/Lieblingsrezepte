@@ -3,6 +3,7 @@ titel: Schmandkuchen
 kategorie: Backen
 zeit: 100
 aufwand: mittel
+hauptzutaten: [Schmand, Mandarinen, Vanillepuddingpulver]
 portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 4 Std. abkühlen

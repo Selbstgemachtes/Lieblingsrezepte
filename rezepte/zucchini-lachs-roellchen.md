@@ -3,6 +3,7 @@ titel: Zucchini-Lachs-Röllchen
 kategorie: Fingerfood
 zeit: 30
 aufwand: mittel
+hauptzutaten: [Zucchini, Räucherlachs, Frischkäse]
 portionen: 6
 frage: War die Creme pfeffrig genug?
 ---

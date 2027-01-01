@@ -3,6 +3,7 @@ titel: The Gentleman Sheep
 kategorie: Getränke
 zeit: 5
 aufwand: einfach
+hauptzutaten: [Gin, Zitronensaft, Earl-Grey-Sirup]
 portionen: 1
 tags: [vegan]
 ---

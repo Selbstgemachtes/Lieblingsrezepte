@@ -3,6 +3,7 @@ titel: Präsidentensalat
 kategorie: Salate
 zeit: 50
 aufwand: mittel
+hauptzutaten: [Hähnchenbrust, Kartoffeln, Weißkohl, Rote Bete]
 portionen: 4
 frage: Waren die Kartoffelstifte nach 12 bis 15 Minuten gar und goldbraun?
 ---

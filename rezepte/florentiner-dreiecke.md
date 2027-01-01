@@ -3,6 +3,7 @@ titel: Florentiner-Dreiecke
 kategorie: Backen
 zeit: 80
 aufwand: aufwendig
+hauptzutaten: [Mandelblättchen, Honig, Vollmilchkuvertüre]
 portionen: 70
 einheit: Stück
 wartezeit: 1 Std. 30 Min. kühlen

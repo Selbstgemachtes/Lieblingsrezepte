@@ -4,6 +4,7 @@ kategorie: Getränke
 zeit: 20
 wartezeit: 8 Std. gefrieren
 aufwand: einfach
+hauptzutaten: [Rum, Mangosaft, Maracujapüree, Ginger Beer]
 portionen: 10
 tags: [vegan]
 frage: War der Cocktail nach 8 Stunden im Gefrierfach halb gefroren?

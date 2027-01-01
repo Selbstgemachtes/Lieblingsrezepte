@@ -130,6 +130,8 @@ cannot. Do not push a branch for work that goes to `main` directly.
 - Category colours carry white text, so they need a contrast of at least 4.5:1 against white.
   They appear only in titles, pale areas and behind amounts, but must be easy to tell apart there. Avoid red tones, which look like
   a warning.
-- Buttons are green on every page. The fonts are in `web/schrift/`: Kalam (handwriting) only for titles, Figtree for everything else.
+- Every corner is the same small one (`--ecke`): sheets, buttons, fields, switches. No pills or round buttons. The categories are
+  handwritten words, and a highlighter marks the chosen one, as it marks the amounts.
+- Buttons are green on every page. The fonts are in `web/schrift/`: Kalam (handwriting) only for titles and category names, Figtree for everything else.
 - The site looks like a notebook: plain warm paper without a pattern, plain white sheets without tape or coloured edges; on cards only the title has the category's colour. Longer text always
   lies on a sheet and is never at an angle.

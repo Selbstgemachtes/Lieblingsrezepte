@@ -3,6 +3,7 @@ titel: Becherkuchen
 kategorie: Backen
 zeit: 50
 aufwand: einfach
+hauptzutaten: [Schlagsahne, Mandelblättchen, Biozitrone]
 portionen: 20
 einheit: Stück
 tags: [vegetarisch]

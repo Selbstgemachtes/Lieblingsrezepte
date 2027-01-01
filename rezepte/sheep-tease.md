@@ -3,6 +3,7 @@ titel: Sheep Tease
 kategorie: Getränke
 zeit: 5
 aufwand: einfach
+hauptzutaten: [Tequila, Orangenlikör, Limettensaft, Himbeersirup]
 portionen: 1
 tags: [vegan]
 ---

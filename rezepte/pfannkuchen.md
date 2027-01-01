@@ -3,6 +3,7 @@ titel: Pfannkuchen
 kategorie: Desserts
 zeit: 25
 aufwand: einfach
+hauptzutaten: [Mehl, Milch, Eier, Butterschmalz]
 portionen: 2
 wartezeit: 30 Min. kühlen
 tags: [vegetarisch]

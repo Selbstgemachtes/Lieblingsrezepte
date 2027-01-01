@@ -3,6 +3,7 @@ titel: Blumenkohl-Kokos-Suppe
 kategorie: Suppen
 zeit: 45
 aufwand: einfach
+hauptzutaten: [Blumenkohl, Kokosmilch, Kartoffeln, Lauch]
 portionen: 4
 tags: [vegan]
 frage: War der Blumenkohl nach 15 Minuten weich?

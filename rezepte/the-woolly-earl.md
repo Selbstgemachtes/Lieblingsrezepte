@@ -3,6 +3,7 @@ titel: The Woolly Earl
 kategorie: Getränke
 zeit: 5
 aufwand: einfach
+hauptzutaten: [Gin, Kokosmilch, Earl Grey]
 portionen: 1
 tags: [vegan]
 frage: Hat sich die Kokosmilch beim Schütteln gut verbunden?

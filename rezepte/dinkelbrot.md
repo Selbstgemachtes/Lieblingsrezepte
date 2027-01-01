@@ -3,6 +3,7 @@ titel: Dinkelbrot
 kategorie: Backen
 zeit: 75
 aufwand: einfach
+hauptzutaten: [Dinkelvollkornmehl, Saaten, frische Hefe]
 portionen: 1
 einheit: Kastenform (30 cm)
 tags: [vegan]

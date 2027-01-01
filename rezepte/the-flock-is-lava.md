@@ -3,6 +3,7 @@ titel: The Flock is Lava
 kategorie: Getränke
 zeit: 5
 aufwand: einfach
+hauptzutaten: [Rum, Ananassaft, Limettensaft]
 portionen: 1
 tags: [vegan]
 ---

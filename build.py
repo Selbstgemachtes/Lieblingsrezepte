@@ -31,7 +31,8 @@ ASSETS = (
 QUICK_MINUTES = 30
 TIN_SIZES = (20, 24, 26, 28)  # Springform diameters to choose from, in cm
 TIN = re.compile(r"^Springform \(Ø (\d+) cm\)$")
-REQUIRED = ("titel", "kategorie", "zeit", "aufwand", "portionen")
+REQUIRED = ("titel", "kategorie", "zeit", "aufwand", "hauptzutaten", "portionen")
+MAIN_INGREDIENTS = 4  # at most, on a card of the start page
 EFFORT = ("einfach", "mittel", "aufwendig")
 NUMBER = r"\d+\s*/\s*\d+|\d+(?:[.,]\d+)?"
 AMOUNT = re.compile(rf"^({NUMBER})(?:\s*[-–]\s*({NUMBER}))?\s+(.+)$")
@@ -197,6 +198,7 @@ def parse(path, categories, allowed_tags):
     for name in ("Zutaten", "Zubereitung"):
         if not any(kind == "item" for kind, _ in recipe[name]):
             raise RecipeError(f"Abschnitt '## {name}' fehlt oder ist leer")
+    check_main_ingredients(recipe)
     return recipe
 
 
@@ -207,21 +209,22 @@ def picture(recipe, base):
     return f'<img class="foto" src="{src}" alt="" loading="lazy">'
 
 
-def main_ingredients(recipe, site, limit=4):
-    """Names of the ingredients that tell recipes apart, without amounts and units. Everyday ones only fill up."""
-    spellings, basics, everyday = ingredient_names(site), site.get("grundzutaten") or [], site.get("alltaeglich") or []
-    names, common = [], []
-    for kind, text in recipe["Zutaten"]:
-        if kind != "item":
-            continue
-        match = AMOUNT.match(text)
-        name = UNIT.sub("", match.group(3)) if match else text
-        name = re.split(r"\s*\(|,|\s+(?:zum|zur|für)\s", name)[0].strip()
-        same = shopping_item(text, False, spellings)["name"]
-        found = common if same in everyday else names
-        if name and same not in basics and name not in found:
-            found.append(name)
-    return ", ".join((names + common)[:limit])
+def plain_name(text):
+    """The name of an ingredient as it is written in the recipe, without amount, unit, details and purpose."""
+    match = AMOUNT.match(text)
+    name = UNIT.sub("", match.group(3)) if match else text
+    return re.split(r"\s*\(|,|\s+(?:zum|zur|für)\s", name)[0].strip()
+
+
+def check_main_ingredients(recipe):
+    """The ingredients on the card are chosen by hand, but each must be one of the recipe's own."""
+    chosen = recipe["hauptzutaten"]
+    if not isinstance(chosen, list) or len(chosen) > MAIN_INGREDIENTS or len(set(map(str, chosen))) < len(chosen):
+        raise RecipeError(f"'hauptzutaten' muss eine Liste mit höchstens {MAIN_INGREDIENTS} verschiedenen Zutaten sein")
+    own = list(dict.fromkeys(plain_name(text) for kind, text in recipe["Zutaten"] if kind == "item"))
+    unknown = [str(name) for name in chosen if name not in own]
+    if unknown:
+        raise RecipeError(f"'hauptzutaten' nicht unter den Zutaten: {', '.join(unknown)} (möglich: {', '.join(own)})")
 
 
 def shopping_item(text, optional, names):
@@ -637,6 +640,7 @@ def card(recipe, colour, site, place, position):
     wait = f" + {recipe['wartezeit']}" if recipe.get("wartezeit") else ""
     note = f"{duration(recipe['zeit'])}{wait} · {recipe['aufwand']}"
     count = count_ingredients(recipe, site)
+    main = ", ".join(name.replace(" ", "\u00a0") for name in recipe["hauptzutaten"])  # keeps "Rote Bete" on one line
     return (
         f'<li class="karte" style="--k:{colour}" data-kategorie="{html.escape(recipe["kategorie"])}" '
         f'data-vegetarisch="{str("vegetarisch" in recipe["tags"]).lower()}" data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" data-neueste="{place}" data-name="{position}" '
@@ -644,7 +648,7 @@ def card(recipe, colour, site, place, position):
         f'data-suche="{html.escape(search_text(words))}"><a href="rezepte/{recipe["slug"]}.html">'
         f'<strong>{html.escape(recipe["titel"])}</strong>{picture(recipe, "")}<span class="text">'
         f'<span>{html.escape(note)}<span class="zutatenzahl" hidden> · {count}&nbsp;Zutaten</span></span>'
-        f"<span>{html.escape(main_ingredients(recipe, site))}</span></span></a></li>"
+        f"<span>{html.escape(main)}</span></span></a></li>"
     )
 
 

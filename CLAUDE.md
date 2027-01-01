@@ -107,6 +107,11 @@ cannot. Do not push a branch for work that goes to `main` directly.
   tags, so do not forget the tag either.
 - `zeit` is working and cooking time in minutes, with all batches. Waiting such as chilling goes into `wartezeit`,
   always with a duration and one word for it (`30 Min. kühlen`, not "abkühlen und kühlen"). `einheit` is `Stück` or the tin with its size (`Springform (Ø 26 cm)`); leave it out for portions.
+- `hauptzutaten` is the line on the start page card. It gives a quick impression of what the dish is about: two to four
+  ingredients, the most defining first, whatever their order in the recipe. Start with what the dish is built on (meat, fish,
+  tofu, the main vegetable or fruit, the spirit of a cocktail), then what gives it its character. Leave out seasoning, vinegar,
+  broth, binders and everyday things like flour or eggs, unless the dish consists of little else. Write each name exactly as
+  in the ingredient list, without amount and brackets.
 - `aufwand` rates the hands-on work, not the oven time: `einfach`, `mittel` or `aufwendig`, as defined in `README.md`.
   Compare with similar recipes. Feedback from someone who cooked it wins over the first guess.
 - Photos must be the contributor's own, without location data, and at most about 1600 px wide.

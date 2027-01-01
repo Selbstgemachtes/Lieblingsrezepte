@@ -3,6 +3,7 @@ titel: Kürbissuppe mit Koriander-Pesto
 kategorie: Suppen
 zeit: 50
 aufwand: mittel
+hauptzutaten: [Muskatkürbis, Apfel, Ingwer, Koriander]
 portionen: 4
 tags: [vegan]
 ---

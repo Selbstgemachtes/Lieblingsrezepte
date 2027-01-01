@@ -349,7 +349,7 @@ nebensache: [Rest, Reste, vom, von, aus, dem, der, die, ein, eine, einen, paar, 
   frisch, frische, frischer, frisches, reif, reife, reifer, klein, kleine, kleiner, groß, große, großer, gerieben,
   geriebene, geriebener, tiefgekühlt, tiefgekühlte, tiefgekühlter, TK, Kühlregal, Kühlschrank, Dose, Glas, Packung]
 
-# Stehen auf den Kacheln der Startseite nur, wenn ein Rezept sonst wenig Zutaten hat: sie sagen kaum etwas über das Gericht.
+# Zählen bei "Kochen, was da ist" weniger: sie sind oft sowieso da und sagen kaum etwas über das Gericht.
 alltaeglich: [Mehl, Zucker, Puderzucker, Vanillezucker, Backpulver, Butter, Margarine, Milch, Ei, Eigelb, Eiweiß,
   Mineralwasser, Zwiebel, Knoblauchzehe]
 

@@ -3,6 +3,7 @@ titel: Lebkuchen
 kategorie: Backen
 zeit: 100
 aufwand: aufwendig
+hauptzutaten: [gemahlene Mandeln, Lebkuchengewürz, Schokolade]
 portionen: 55
 einheit: Stück
 wartezeit: 1 Std. ruhen lassen

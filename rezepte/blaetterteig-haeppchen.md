@@ -3,6 +3,7 @@ titel: Blätterteig-Häppchen mit zweierlei Belag
 kategorie: Fingerfood
 zeit: 45
 aufwand: mittel
+hauptzutaten: [Blätterteig, Mozzarella, getrocknete Tomaten, Brie]
 portionen: 20
 einheit: Stück
 frage: Waren die Häppchen nach 12 Minuten durchgebacken?

@@ -3,6 +3,7 @@ titel: Quiche Lorraine
 kategorie: Hauptgerichte
 zeit: 75
 aufwand: mittel
+hauptzutaten: [Speck, Lauch, Gouda, Schlagsahne]
 portionen: 1
 einheit: Springform (Ø 26 cm)
 frage: War der Belag nach 25 Minuten fest?

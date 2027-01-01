@@ -3,6 +3,7 @@ titel: Quarktorte
 kategorie: Backen
 zeit: 105
 aufwand: mittel
+hauptzutaten: [Quark, Vanillepuddingpulver, Eiweiß]
 portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 2 Std. abkühlen

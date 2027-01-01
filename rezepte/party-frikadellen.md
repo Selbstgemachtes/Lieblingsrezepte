@@ -3,6 +3,7 @@ titel: Party-Frikadellen
 kategorie: Fingerfood
 zeit: 45
 aufwand: einfach
+hauptzutaten: [gemischtes Hackfleisch, Schmand, Zwiebel]
 portionen: 6
 frage: Ließ sich die Masse gut formen?
 ---

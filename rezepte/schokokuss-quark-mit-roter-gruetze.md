@@ -3,6 +3,7 @@ titel: Schokokuss-Quark mit roter Grütze
 kategorie: Desserts
 zeit: 30
 aufwand: einfach
+hauptzutaten: [Schokoküsse, Quark, rote Grütze, Kokosraspeln]
 portionen: 12
 tags: [vegetarisch]
 frage: Hat die Menge für 12 Portionen gereicht?

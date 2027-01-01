@@ -3,6 +3,7 @@ titel: Vietnamesische Frühlingsrollen
 kategorie: Fingerfood
 zeit: 90
 aufwand: aufwendig
+hauptzutaten: [Reispapier, Schweinehackfleisch, Glasnudeln, Pilze]
 portionen: 24
 einheit: Stück
 ---

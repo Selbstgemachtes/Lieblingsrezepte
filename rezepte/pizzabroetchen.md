@@ -3,6 +3,7 @@ titel: Pizzabrötchen
 kategorie: Fingerfood
 zeit: 50
 aufwand: einfach
+hauptzutaten: [Aufbackbrötchen, Kochschinken, Salami, Emmentaler]
 portionen: 40
 einheit: Hälften
 wartezeit: 30 Min. kühlen

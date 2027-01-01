@@ -3,6 +3,7 @@ titel: Mousse au Chocolat ohne Ei
 kategorie: Desserts
 zeit: 25
 aufwand: einfach
+hauptzutaten: [Zartbitterschokolade, Schlagsahne]
 portionen: 6
 wartezeit: 10 Min. kühlen
 tags: [vegetarisch]

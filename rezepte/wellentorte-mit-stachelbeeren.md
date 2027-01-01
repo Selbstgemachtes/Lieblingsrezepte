@@ -3,6 +3,7 @@ titel: Wellentorte mit Stachelbeeren
 kategorie: Backen
 zeit: 100
 aufwand: mittel
+hauptzutaten: [Stachelbeeren, Mandelblättchen, Schlagsahne]
 portionen: 1
 einheit: Springform (Ø 26 cm)
 wartezeit: 1 Std. abkühlen

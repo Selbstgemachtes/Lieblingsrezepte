@@ -12,9 +12,9 @@ Weißkohl, Möhren und Rote Bete mit gebratenen Kartoffelstiften, Hähnchen und 
 ## Zutaten
 - 2 Zwiebeln
 - 4 EL Essig (oder Zitronensaft)
-- 300 g Weißkohl
-- 300 g Möhren
-- 300 g Rote Bete (roh)
+- 200 g Weißkohl
+- 200 g Möhren
+- 200 g Rote Bete (roh)
 - 300 g Kartoffeln
 - 300 g Hähnchenbrust
 - 4 EL Öl
@@ -30,9 +30,10 @@ Weißkohl, Möhren und Rote Bete mit gebratenen Kartoffelstiften, Hähnchen und 
 5. Kartoffeln schälen und in dünne Stifte schneiden. Mit einem Tuch trocken tupfen.
 6. Die Hälfte des Öls in einer großen Pfanne erhitzen. Die Kartoffelstifte darin 12 bis 15 Minuten goldbraun braten, dabei öfter wenden. Salzen und herausnehmen. {Öl, Salz}
 7. Hähnchenbrust in Streifen schneiden. Im restlichen Öl 5 bis 6 Minuten braten, bis sie innen nicht mehr rosa ist. Mit Salz und Pfeffer würzen. {Hähnchenbrust, Salz, Pfeffer}
-8. Das Hähnchen in die Mitte einer großen Schale geben. Weißkohl, Möhren, Rote Bete, Kartoffeln und Zwiebelringe in Häufchen rundherum anrichten.
-9. Mit der Mayonnaise servieren. Erst am Tisch mischen, damit die Kartoffelstifte knusprig bleiben. {Mayonnaise}
+8. Von jeder vorbereiteten Zutat das gleiche Volumen abmessen, zum Beispiel immer dieselbe Schüssel voll.
+9. Das Hähnchen in die Mitte einer großen Schale geben. Weißkohl, Möhren, Rote Bete, Kartoffeln und Zwiebelringe in Häufchen rundherum anrichten.
+10. Mit der Mayonnaise servieren. Erst am Tisch mischen, damit die Kartoffelstifte knusprig bleiben. {Mayonnaise}
 
 ## Tipps
-- Alle Hauptzutaten kommen in gleicher Menge in die Schale. So lässt sich der Salat leicht vergrößern.
+- Wichtig ist das gleiche Volumen, nicht das gleiche Gewicht. Die Grammangaben sind Richtwerte für den Einkauf.
 - Rote Bete färbt stark. Beim Schälen und Raspeln am besten Handschuhe tragen.

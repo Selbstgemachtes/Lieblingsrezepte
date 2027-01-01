@@ -4,7 +4,7 @@
 @font-face { font-family: Kalam; src: url(schrift/kalam.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   color-scheme: light;
-  --grund: #fffdf5; --feld: #f3efe2; --schrift: #1d1f1c; --leise: #5c625a; --linie: #e6e7e2; --blatt: #fff; --karo: #e3eaef; --schatten: 0 2px 9px rgb(50 50 30 / .2); --fokus: #1c4fa0;
+  --grund: #f8f3e6; --feld: #ece5d3; --schrift: #1d1f1c; --leise: #5c625a; --linie: #e6e7e2; --blatt: #fff; --schatten: 0 2px 9px rgb(50 50 30 / .2); --fokus: #1c4fa0;
   --knopf: #1c6b48; /* buttons and ticks, on every page */
   --blass: color-mix(in srgb, #1c6b48 13%, #fff); /* small buttons, with text in --marke */
   --marke: #1c6b48; /* the green part of the site's title */
@@ -21,7 +21,7 @@
 @media screen {
   [data-modus="dunkel"] {
     color-scheme: dark;
-    --grund: #141614; --feld: #252825; --schrift: #eff1ec; --leise: #adb4aa; --linie: #30342f; --blatt: #242923; --karo: #1e221f; --schatten: 0 2px 9px rgb(0 0 0 / .5); --fokus: #a9c8ff; --marke: #7fc7a4; --blass: #22382e;
+    --grund: #141614; --feld: #252825; --schrift: #eff1ec; --leise: #adb4aa; --linie: #30342f; --blatt: #242923; --schatten: 0 2px 9px rgb(0 0 0 / .5); --fokus: #a9c8ff; --marke: #7fc7a4; --blass: #22382e;
   }
   [data-modus="dunkel"], [data-modus="dunkel"] :is(.karte, .rezept, .reiter button) {
     --ton: color-mix(in srgb, var(--k) 27%, #1c1f1c);
@@ -43,10 +43,8 @@ body {
   font: 1.0625rem/1.5 Figtree, system-ui, sans-serif;
   padding-bottom: env(safe-area-inset-bottom); overflow-x: clip;
 }
-/* A notebook: squared paper, with the text on white sheets, so that the squares never run through it. */
-body, .suche {
-  background: linear-gradient(var(--karo) 1px, transparent 0) 0 0 / 1.375rem 1.375rem, linear-gradient(90deg, var(--karo) 1px, transparent 0) 0 0 / 1.375rem 1.375rem, var(--grund);
-}
+/* A notebook: plain warm paper, with the text on white sheets. */
+body, .suche { background: var(--grund); }
 [hidden] { display: none !important; }
 h1, h2, h3 { font: var(--hand); }
 h1 { font-size: clamp(1.8rem, 8.2vw, 2.8rem); text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }

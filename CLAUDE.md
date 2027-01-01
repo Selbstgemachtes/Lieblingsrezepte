@@ -131,5 +131,5 @@ cannot. Do not push a branch for work that goes to `main` directly.
   They appear only in titles, pale areas and the strips of tape, but must be easy to tell apart there. Avoid red tones, which look like
   a warning.
 - Buttons are green on every page. The fonts are in `web/schrift/`: Kalam (handwriting) only for titles, Figtree for everything else.
-- The site looks like a notebook: squared paper, white sheets, tape in the category's colour. Longer text always lies on a sheet,
-  never on the squares, and is never at an angle.
+- The site looks like a notebook: plain warm paper without a pattern, white sheets, tape in the category's colour. Longer text always
+  lies on a sheet and is never at an angle.

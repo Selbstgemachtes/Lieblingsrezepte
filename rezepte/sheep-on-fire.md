@@ -12,17 +12,17 @@ Halb gefrorener Cocktail mit Rum, Mango, Passionsfrucht und Ginger Beer für ein
 
 ## Zutaten
 - 450 ml Rum
-- 800 ml Mangopüree
-- 750 ml Maracujasaft
+- 800 ml Mangosaft
+- 750 ml Maracujapüree
 - 150 ml Limettensaft
 - 400 ml Ginger Beer (kalt)
 
 ## Zubereitung
-1. Rum, Mangopüree, Maracujasaft und Limettensaft in einer großen Schüssel verrühren. {Rum, Mangopüree, Maracujasaft, Limettensaft}
+1. Rum, Mangosaft, Maracujapüree und Limettensaft in einer großen Schüssel verrühren. {Rum, Mangosaft, Maracujapüree, Limettensaft}
 2. In flache Dosen oder Gefrierbeutel füllen und mindestens 8 Stunden einfrieren.
 3. Mit einer Gabel auflockern oder kurz im Mixer zerkleinern, bis die Masse cremig ist.
 4. Das Ginger Beer vorsichtig unterrühren und den Cocktail sofort servieren. {Ginger Beer}
 
 ## Tipps
 - Durch den Alkohol wird die Masse nicht ganz fest.
-- Für Mangopüree reifes oder aufgetautes Mangofruchtfleisch pürieren.
+- Maracujapüree selbst machen: das Fruchtfleisch reifer Passionsfrüchte durch ein Sieb streichen.

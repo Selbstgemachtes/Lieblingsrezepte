@@ -208,7 +208,7 @@ einkaufsliste:
       getrocknete Tomaten, getrocknetes Basilikum, Gewürz, Gewürzgurken, Gewürzmischung, Glasnudeln, Gnocchi,
       Haferflocken, Honig, Kalbsfond, Kapern, Kardamom, Ketchup, Kichererbsen, Kidneybohnen, Klöße, Knoblauchpulver,
       Knödel, Kokosmilch, Kreuzkümmel, Kürbiskerne, Kürbiskernöl, Lasagneplatten, Leinsamen, Limettensaft, Linsen,
-      Mais, Mandarinen, Mangopüree, Marmelade, Maultaschen, Mayonnaise, Muskatnuss, Müsli, Nudeln, Nutella, Obstessig, Öl, Oliven,
+      Mais, Mandarinen, Maracujapüree, Marmelade, Maultaschen, Mayonnaise, Muskatnuss, Müsli, Nudeln, Nutella, Obstessig, Öl, Oliven,
       Olivenöl, Oregano, Paprikapulver, passierte Tomaten, Pesto, Pfeffer, Pfefferkörner, Pinienkerne, Pulver,
       Punschgewürz, Quinoa, Rapsöl, Reis, Reisessig, Reispapier, Remoulade, Röstzwiebeln, rote Grütze, rote Linsen,
       Rotkohl, Saaten, Salz, Sauce, Sauerkraut, schwarze Linsen, Semmelbrösel, Senf, Sesam, Sesamöl, Sojasauce, Sonnenblumenkerne,
@@ -226,7 +226,7 @@ einkaufsliste:
     Getränke: [Amaretto, Ananassaft, Apfelsaft, Aperol, Baileys, Bier, Bitter Lemon, Brandy, Campari, Cappuccino,
       Champagner, Cider, Club Mate, Cognac, Cola, Drink, Earl Grey, Earl-Grey-Sirup, Eistee, Energydrink, Espresso, Fanta, Früchtetee, Getränke, Gin,
       Ginger Ale, Ginger Beer, Grüntee, Hafermilch, Hefeweizen, Himbeersirup, Ingwertee, Kaffee, Kaffeebohnen, Kaffeekapseln,
-      Kaffeepads, Kaffeepulver, Kamillentee, Korn, Kräutertee, Likör, Limo, Limonade, Mandelmilch, Maracujasaft,
+      Kaffeepads, Kaffeepulver, Kamillentee, Korn, Kräutertee, Likör, Limo, Limonade, Mandelmilch, Mangosaft, Maracujasaft,
       Mineralwasser, Nektar, Orangenlikör, Orangensaft, Ouzo, Pfefferminztee, Pils, Prosecco, Punsch, Radler, Red Bull, Rotwein, Rum,
       Saft, Schnaps, Schorle, Schwarztee, Sekt, Sirup, Smoothie, Sojamilch, Spezi, Sprite, Tee, Teebeutel, Tequila,
       Tonic, Tonic Water, Wasser, Wein, Weinbrand, Weißwein, Wermut, Whiskey, Whisky, Wodka,
@@ -304,14 +304,14 @@ passt_auch:
   Lauchzwiebel: [Frühlingszwiebel]
   Leinsamen: [Saaten]
   Limette: [Limettensaft]
-  Mango: [Mangopüree]
+  Mango: [Mangosaft]
   Magerquark: [Quark]
   Mandeln: [Mandelblättchen]
   Marmelade: [Aprikosenmarmelade]
   Naturjoghurt: [veganer Joghurt]
   Nüsse: [gemahlene Haselnüsse, Haselnüsse, Walnusskerne]
   Orange: [Orangensaft, Orangenschale]
-  Passionsfrucht: [Maracujasaft]
+  Passionsfrucht: [Maracujapüree, Maracujasaft]
   passierte Tomaten: [stückige Tomaten]
   Pesto: [Basilikumpesto]
   Preiselbeeren: [Cranberrysauce]

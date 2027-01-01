@@ -17,11 +17,11 @@
   --tief: color-mix(in srgb, var(--k) 80%, #1d1f1c);
   --band: color-mix(in srgb, var(--k) 36%, #fff); /* sticky tape */
 }
-/* web/modus.js sets data-modus. Paper stays white. */
+/* web/modus.js sets data-modus. Warm like the paper in light mode, the sheets clearly lighter than the page. Paper stays white. */
 @media screen {
   [data-modus="dunkel"] {
     color-scheme: dark;
-    --grund: #141614; --feld: #252825; --schrift: #eff1ec; --leise: #adb4aa; --linie: #30342f; --blatt: #242923; --schatten: 0 2px 9px rgb(0 0 0 / .5); --fokus: #a9c8ff; --marke: #7fc7a4; --blass: #22382e;
+    --grund: #1b1916; --feld: #3d3831; --schrift: #f3efe6; --leise: #bcb5a8; --linie: #453f37; --blatt: #312d27; --schatten: 0 2px 9px rgb(0 0 0 / .45); --fokus: #a9c8ff; --marke: #8fd4b2; --blass: #26443a; --marker: 50%; --reihe: 40%;
   }
   [data-modus="dunkel"], [data-modus="dunkel"] :is(.karte, .rezept, .reiter button) {
     --ton: color-mix(in srgb, var(--k) 27%, #1c1f1c);
@@ -33,7 +33,10 @@
 @supports (color: oklch(from red l c h)) {
   :root, .karte, .rezept, .reiter button { --ton: oklch(from var(--k) .95 min(c * .27, .027) h); }
   @media screen {
-    [data-modus="dunkel"], [data-modus="dunkel"] :is(.karte, .rezept, .reiter button) { --ton: oklch(from var(--k) .3 min(c * .45, .042) h); }
+    [data-modus="dunkel"], [data-modus="dunkel"] :is(.karte, .rezept, .reiter button) {
+      /* The hue is turned a little: a pale orange would look like salmon. */
+      --ton: oklch(from var(--k) .35 min(c * .5, .05) calc(h + 8)); --tief: oklch(from var(--k) .86 min(c * .75, .08) calc(h + 8)); --band: oklch(from var(--k) .58 min(c * .95, .105) calc(h + 8));
+    }
   }
 }
 * { box-sizing: border-box; margin: 0; }
@@ -136,7 +139,9 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   -webkit-appearance: none; appearance: none; cursor: pointer; transition: background .15s;
 }
 .schalter input::before { content: ""; display: block; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--grund); transition: transform .15s; }
-.schalter input:checked { background: var(--knopf); }
+[data-modus="dunkel"] .schalter input { background: #6b645a; } /* quieter: off must not stand out more than on */
+[data-modus="dunkel"] .schalter input::before { background: #f3efe6; }
+.schalter input:checked, [data-modus="dunkel"] .schalter input:checked { background: var(--knopf); }
 .schalter input:checked::before { background: #fff; transform: translateX(1.15rem); }
 /* On a phone there is no room for the number of recipes; screen readers still announce it. */
 #anzahl { margin-left: auto; color: var(--leise); }
@@ -203,7 +208,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .formen button { padding: 0; background: none; color: var(--leise); }
 #backzeit { color: var(--leise); }
 /* Amounts are marked as with a highlighter. On the long shopping list every other row is tinted instead. */
-.zutaten b { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--band) 65%, transparent) 0); }
+.zutaten b { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--band) var(--marker, 65%), transparent) 0); }
 .zutaten b + b { margin-left: -.25em; padding-left: .25em; } /* no gap between number and unit */
 .einkaufsliste .zutaten li { padding-inline: .75rem; border-radius: .6rem; }
 .einkaufsliste .zutaten b { background: none; }
@@ -312,7 +317,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #vorrat-teil { margin-top: 2rem; }
 .schalterreihe { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; margin-bottom: .5rem; font-size: clamp(.9rem, 4.1vw, 1.0625rem); }
 .schalterreihe .schalter { gap: .45rem; }
-.einkaufsliste .zutaten li:nth-child(odd of :not([hidden])) { background: color-mix(in srgb, var(--ton) 60%, var(--blatt)); }
+.einkaufsliste .zutaten li:nth-child(odd of :not([hidden])) { background: color-mix(in srgb, var(--ton) var(--reihe, 60%), var(--blatt)); }
 #rezepte li { padding: .25rem 0 1rem; }
 .zeile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .25rem; }
 .zeile a { min-width: 0; padding: .5rem 0; font-weight: 600; overflow-wrap: break-word; hyphens: auto; }

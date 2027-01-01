@@ -640,6 +640,7 @@ def card(recipe, colour, site, place, position):
     wait = f" + {recipe['wartezeit']}" if recipe.get("wartezeit") else ""
     note = f"{duration(recipe['zeit'])}{wait} · {recipe['aufwand']}"
     count = count_ingredients(recipe, site)
+    main = ", ".join(name.replace(" ", "\u00a0") for name in recipe["hauptzutaten"])  # keeps "Rote Bete" on one line
     return (
         f'<li class="karte" style="--k:{colour}" data-kategorie="{html.escape(recipe["kategorie"])}" '
         f'data-vegetarisch="{str("vegetarisch" in recipe["tags"]).lower()}" data-zeit="{recipe["zeit"]}" data-aufwand="{EFFORT.index(recipe["aufwand"])}" data-zutaten="{count}" data-neueste="{place}" data-name="{position}" '
@@ -647,7 +648,7 @@ def card(recipe, colour, site, place, position):
         f'data-suche="{html.escape(search_text(words))}"><a href="rezepte/{recipe["slug"]}.html">'
         f'<strong>{html.escape(recipe["titel"])}</strong>{picture(recipe, "")}<span class="text">'
         f'<span>{html.escape(note)}<span class="zutatenzahl" hidden> · {count}&nbsp;Zutaten</span></span>'
-        f"<span>{html.escape(', '.join(recipe['hauptzutaten']))}</span></span></a></li>"
+        f"<span>{html.escape(main)}</span></span></a></li>"
     )
 
 

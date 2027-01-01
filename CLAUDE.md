@@ -128,8 +128,8 @@ cannot. Do not push a branch for work that goes to `main` directly.
 - Page text is German. Page templates, styles and the script are in `web/`.
 - Check changes at phone width (375 px), in light and dark mode, and in cooking mode.
 - Category colours carry white text, so they need a contrast of at least 4.5:1 against white.
-  They appear only in titles, pale areas and thin edges, but must be easy to tell apart there. Avoid red tones, which look like
+  They appear only in titles, pale areas and behind amounts, but must be easy to tell apart there. Avoid red tones, which look like
   a warning.
 - Buttons are green on every page. The fonts are in `web/schrift/`: Kalam (handwriting) only for titles, Figtree for everything else.
-- The site looks like a notebook: plain warm paper without a pattern, white sheets with a thin edge in the category's colour, no tape. Longer text always
+- The site looks like a notebook: plain warm paper without a pattern, plain white sheets without tape or coloured edges; on cards only the title has the category's colour. Longer text always
   lies on a sheet and is never at an angle.

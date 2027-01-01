@@ -15,7 +15,7 @@
 :root, .karte, .rezept, .reiter button {
   --ton: color-mix(in srgb, var(--k) 13%, #fff);
   --tief: color-mix(in srgb, var(--k) 80%, #1d1f1c);
-  --band: color-mix(in srgb, var(--k) 36%, #fff); /* coloured edges and the highlighter */
+  --band: color-mix(in srgb, var(--k) 36%, #fff); /* the highlighter */
 }
 /* web/modus.js sets data-modus. Warm like the paper in light mode, the sheets clearly lighter than the page. Paper stays white. */
 @media screen {
@@ -147,16 +147,12 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #anzahl { margin-left: auto; color: var(--leise); }
 @media (max-width: 30rem) { #anzahl { order: 1; flex-basis: 100%; margin: -.35rem 0 -.5rem; font-size: .95rem; } }  /* no room between switch and menu */
 .karten { display: grid; gap: 1rem 1.25rem; padding-top: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding-bottom: 2rem; }
-.karte { position: relative; --kante: inset .3rem 0 var(--band); }
-/* A thin edge in the category's colour: at the left of the cards, at the top of the larger sheets. */
-.spalten > section::before, .rueckmeldung.neu::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: .3rem; border-radius: .25rem .25rem 0 0; background: var(--band); pointer-events: none;
-}
+.karte { position: relative; }
 /* Only the sheet is at an angle, the text stays straight and sharp. */
-.karte > a:first-child::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: .25rem; background: var(--blatt); box-shadow: var(--kante), var(--schatten); transform: rotate(-.6deg); }
+.karte > a:first-child::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); transform: rotate(-.6deg); }
 .karte:nth-child(even) > a:first-child::before { transform: rotate(.7deg); }
 .karte > a:first-child {
-  display: grid; grid-template-columns: 1fr auto; align-content: start; height: 100%; padding: 1rem 1rem .85rem 1.2rem;
+  display: grid; grid-template-columns: 1fr auto; align-content: start; height: 100%; padding: 1rem 1rem .85rem;
   position: relative; isolation: isolate;
 }
 .karte strong { grid-column: 1 / -1; margin-bottom: .15rem; color: var(--tief); font: var(--hand); font-size: 1.35rem; overflow-wrap: break-word; hyphens: auto; }
@@ -166,7 +162,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 @media (hover: hover) {
   /* A soft glow in the category's colour */
   .karte > a:first-child::before { transition: box-shadow .2s; }
-  .karte > a:first-child:hover::before { box-shadow: var(--kante), var(--schatten), 0 0 1.75rem color-mix(in srgb, var(--k) 32%, transparent); }
+  .karte > a:first-child:hover::before { box-shadow: var(--schatten), 0 0 1.75rem color-mix(in srgb, var(--k) 32%, transparent); }
   .reiter button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
   .oben a:hover { color: var(--schrift); }
   .tags a:hover { background: color-mix(in srgb, var(--k) 14%, var(--ton)); }
@@ -382,7 +378,6 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 @media print {
   body { background: none; }
   .spalten > section, .datenschutz main { padding: 0; background: none; box-shadow: none; }
-  .spalten > section::before { display: none; }
 }
 /* The shopping list on paper or as a PDF: what is still to buy, on one page if possible. */
 @media print {

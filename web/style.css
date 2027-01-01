@@ -51,7 +51,7 @@ body, .suche {
 h1, h2, h3 { font: var(--hand); }
 h1 { font-size: clamp(1.8rem, 8.2vw, 2.8rem); text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
 h2 { font-size: 1.45rem; margin-bottom: .75rem; }
-h3 { font-size: 1.15rem; margin: 1.5rem 0 .5rem; }
+h3 { font-size: 1.15rem; margin: 1.25rem 0 .3rem; }
 ul, ol { list-style: none; padding: 0; }
 a { color: inherit; text-decoration: none; }
 b { font-weight: 700; }
@@ -82,11 +82,11 @@ button:disabled { opacity: .4; cursor: default; }
 /* Swiping sideways changes the category (web/app.js), so the browser must not use it to go back. */
 html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }
 .kopf, .suche, .start main { padding-inline: max(1rem, calc((100vw - 68rem) / 2)); }
-.kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .5rem; padding-top: calc(.75rem + env(safe-area-inset-top)); }
+.kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .5rem; padding-top: calc(.5rem + env(safe-area-inset-top)); }
 .kopf h1 { display: flex; align-items: center; gap: .45rem; font-size: clamp(1rem, 5.1vw, 1.6rem); hyphens: none; }
 .kopf h1 img { flex: none; width: 1.75rem; height: 1.75rem; }
 .kopf h1 b { color: var(--marke); }
-.kopf p { flex-basis: 100%; margin: .1rem 0 .25rem; color: var(--leise); font-size: .95rem; }
+.kopf p { flex-basis: 100%; margin: -.15rem 0 0; color: var(--leise); font-size: .95rem; }
 .oben { display: flex; align-items: center; margin-right: -.75rem; }
 .oben a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .5rem; color: var(--leise); font-weight: 500; }
 #modus { display: grid; place-items: center; width: 2.75rem; padding: 0; background: none; }
@@ -119,12 +119,12 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   background: var(--feld); color: var(--schrift); font: inherit; -webkit-appearance: none; appearance: none;
 }
 .suche input::placeholder { color: var(--leise); opacity: 1; }
-.reiter { display: flex; gap: .5rem; margin-inline: -1rem; padding: .6rem 1rem .4rem; overflow-x: auto; scrollbar-width: none; }
+.reiter { display: flex; gap: .5rem; margin-inline: -1rem; padding: .6rem 1rem .25rem; overflow-x: auto; scrollbar-width: none; }
 .reiter::-webkit-scrollbar { display: none; }
 .reiter button { flex: none; border-radius: 2rem; background: var(--ton); color: var(--tief); }
 .reiter button:first-child { background: var(--feld); color: var(--schrift); }
 .reiter button[aria-pressed="true"] { background: var(--schrift); color: var(--grund); }
-.uebersicht { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .75rem; padding: .25rem 0 .5rem; }
+.uebersicht { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .75rem; padding-bottom: .5rem; }
 /* Browsers draw menus in their own way, Firefox with its own spacing and arrow: here it is plain text like "Vegetarisch" beside it. */
 .uebersicht select {
   height: 2.75rem; margin: 0; padding: 0 1.3rem 0 0; border: 0; border-radius: .4rem; color: inherit; font: inherit; font-weight: 600; text-align: right; text-align-last: right;
@@ -142,11 +142,11 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .schalter input:checked::before { background: #fff; transform: translateX(1.15rem); }
 /* On a phone there is no room for the number of recipes; screen readers still announce it. */
 #anzahl { margin-left: auto; color: var(--leise); }
-@media (max-width: 30rem) { #anzahl { order: 1; flex-basis: 100%; font-size: .95rem; } }  /* no room between switch and menu */
-.karten { display: grid; gap: 1.5rem 1.25rem; padding-top: .9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding-bottom: 2rem; }
+@media (max-width: 30rem) { #anzahl { order: 1; flex-basis: 100%; margin: -.35rem 0 -.75rem; font-size: .95rem; } }  /* no room between switch and menu, but beside the first strip of tape */
+.karten { display: grid; gap: 1.4rem 1.25rem; padding-top: .9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); padding-bottom: 2rem; }
 .karte { position: relative; }
 /* A strip of tape in the category's colour. Only the sheet is at an angle, the text stays straight and sharp. */
-.karte::before, .spalten > section::before {
+.karte::before, .spalten > section::before, .rueckmeldung.neu::before {
   content: ""; position: absolute; z-index: 1; top: -.7rem; left: 38%; width: 5.5rem; height: 1.4rem;
   background: var(--band); opacity: .85; transform: rotate(-3deg); pointer-events: none;
 }
@@ -155,10 +155,10 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .karte > a:first-child::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); transform: rotate(-.6deg); }
 .karte:nth-child(even) > a:first-child::before { transform: rotate(.7deg); }
 .karte > a:first-child {
-  display: grid; grid-template-columns: 1fr auto; align-content: start; height: 100%; padding: 1.2rem 1.1rem 1rem;
+  display: grid; grid-template-columns: 1fr auto; align-content: start; height: 100%; padding: 1.05rem 1rem .85rem;
   position: relative; isolation: isolate;
 }
-.karte strong { grid-column: 1 / -1; margin-bottom: .3rem; color: var(--tief); font: var(--hand); font-size: 1.35rem; overflow-wrap: break-word; hyphens: auto; }
+.karte strong { grid-column: 1 / -1; margin-bottom: .15rem; color: var(--tief); font: var(--hand); font-size: 1.35rem; overflow-wrap: break-word; hyphens: auto; }
 .karte .foto { grid-column: 2; grid-row: 2; width: 4.5rem; height: 4.5rem; margin-left: .75rem; object-fit: cover; border-radius: .6rem; }
 .karte .text { grid-column: 1; min-width: 0; font-size: 1rem; line-height: 1.45; }
 .karte .text > span { display: block; }
@@ -175,23 +175,24 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .leer button { margin-top: 1rem; }
 
 /* Recipe page and shopping list: the category on a strip of tape, the text on sheets */
-.rezept { padding-inline: max(1rem, calc((100vw - 58rem) / 2)); }
-.register { width: fit-content; margin: calc(1.1rem + env(safe-area-inset-top)) 0 .7rem; padding: .15rem .9rem; background: var(--ton); box-shadow: inset 0 0 0 10rem color-mix(in srgb, var(--band) 45%, transparent); color: var(--tief); font-weight: 700; transform: rotate(-1.5deg); }
+.rezept { padding-inline: max(.8rem, calc((100vw - 58rem) / 2)); }
+.register { width: fit-content; margin: calc(1.1rem + env(safe-area-inset-top)) 0 .6rem; padding: .1rem .8rem; background: var(--ton); box-shadow: inset 0 0 0 10rem color-mix(in srgb, var(--band) 45%, transparent); color: var(--tief); font-weight: 700; transform: rotate(-1.5deg); }
 .rezept main { padding-bottom: 7rem; }
-.rezept header { padding-bottom: .5rem; }
+.rezept header { padding-bottom: .25rem; }
 .rezept h1 { color: var(--tief); }
 :is(.einkaufsliste, .zuhause, .datenschutz) h1 { padding-top: calc(1.25rem + env(safe-area-inset-top)); }
 .rezept header p { margin-top: .5rem; }
 .zuhause header p { font-size: clamp(.85em, (100vw - 2.3rem) / 20, 1em); text-wrap: balance; } /* on one line on narrow phones, too */
-.daten { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .6rem; font-weight: 600; }
+.daten { display: flex; flex-wrap: wrap; gap: 0 .35rem; margin-top: .4rem; font-weight: 600; }
+.daten li:last-child::before { content: "· "; }
 .rezept .foto { display: block; width: 100%; height: min(60vw, 24rem); object-fit: cover; margin-top: 1rem; border-radius: 1.1rem; }
-.spalten { display: grid; align-items: start; gap: 2rem; margin-top: 1.5rem; }
+.spalten { display: grid; align-items: start; gap: 1.75rem; margin-top: 1.4rem; }
 .spalten > * { min-width: 0; }
-.spalten > section, .datenschutz main { position: relative; padding: 1.3rem 1rem 1rem; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); }
+.spalten > section, .datenschutz main { position: relative; padding: 1.15rem .95rem 1rem; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); }
 .spalten > section + section::before { left: 15%; transform: rotate(2deg); }
 .menge { display: grid; gap: .75rem; margin-bottom: .75rem; }
 .titelzeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
-.titelzeile h2 { margin: 0; }
+.titelzeile h2 { margin: 0; padding-top: .2em; } /* the handwriting sits high in its line */
 .spalten > section > .titelzeile { min-height: 2.75rem; margin-bottom: .5rem; }
 /* What changes something is green, so that it can't be taken for a row of the list. */
 .zaehler { display: flex; align-items: center; gap: .6rem; max-width: 100%; margin-left: auto; } /* + is in the same place on every page */
@@ -211,11 +212,11 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .menge ~ #zutaten { margin-top: 1rem; }
 #rezepte li { border-bottom: 1px solid var(--linie); }
 #rezepte li:last-child { border: 0; }
-.zutaten label { display: flex; gap: .75rem; padding: .6rem 0; cursor: pointer; }
+.zutaten label { display: flex; gap: .7rem; padding: .48rem 0; cursor: pointer; }
 .zutaten input { flex: none; width: 1.35rem; height: 1.35rem; margin-top: .1rem; accent-color: var(--knopf); }
 .zutaten :checked + span { text-decoration: line-through; color: var(--leise); }
 .schritte { counter-reset: s; }
-.schritte li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; padding-block: .6rem; }
+.schritte li { counter-increment: s; display: grid; grid-template-columns: 1.75rem 1fr; padding-block: .5rem; }
 .schritte li::before { content: counter(s); color: var(--tief); font-weight: 800; }
 .tipps { margin-top: 1.75rem; }
 .tipps a { color: var(--tief); font-weight: 700; }
@@ -223,7 +224,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 .rueckmeldung { margin-top: 2rem; }
 .rueckmeldung .knopf { max-width: 22rem; }
 .rueckmeldung .leise { background: var(--feld); color: var(--schrift); }
-.rueckmeldung.neu { padding: 1.1rem; border-radius: 1.1rem; background: var(--ton); }
+.rueckmeldung.neu { position: relative; padding: 1.15rem .95rem 1rem; border-radius: .25rem; background: var(--blatt); box-shadow: var(--schatten); }
 .rueckmeldung.neu h2 { margin-bottom: .25rem; color: var(--tief); font-size: 1.2rem; }
 .rueckmeldung.neu .frage { margin-top: .4rem; font-weight: 600; }
 .rueckmeldung.neu .knopf { margin-top: .9rem; }
@@ -234,6 +235,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
   position: fixed; inset: auto 0 0; z-index: 1; display: flex; justify-content: center; gap: .5rem;
   padding: 2rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--grund) 2rem); pointer-events: none;
 }
+.rezept .leiste { padding-inline: .8rem; }
 .leiste > * { pointer-events: auto; }
 .knopf { display: flex; align-items: center; justify-content: center; }
 .knopf, .leiste button, #weiter { min-height: 3.25rem; background: var(--knopf); color: #fff; }
@@ -269,7 +271,7 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 :is(#gemeinsam-start, #einladen, #wirklich-beenden) { background: var(--knopf); color: #fff; }
 #teilen-zu { margin-top: .75rem; background: none; }
 #einkaufen { width: 100%; }
-#dazu { position: relative; display: flex; gap: .5rem; margin-top: 1.25rem; }
+#dazu { position: relative; display: flex; gap: .5rem; margin-top: .5rem; }
 :is(#dazu, .eigen form) input {
   flex: 1; min-width: 0; height: 3rem; padding: 0 1rem; border: 0; border-radius: .8rem;
   background: var(--feld); color: var(--schrift); font: inherit; -webkit-appearance: none; appearance: none;
@@ -310,9 +312,10 @@ html:has(> .start) { touch-action: pan-y pinch-zoom; overscroll-behavior-x: none
 #kaufen section:first-child h3 { margin-top: 0; }
 #zuletzt:not(:empty) { margin-top: .5rem; color: var(--leise); overflow-wrap: anywhere; }
 #vorrat-teil { margin-top: 2rem; }
-.schalterreihe { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .75rem; margin-bottom: .5rem; }
+.schalterreihe { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; margin-bottom: .5rem; font-size: clamp(.9rem, 4.1vw, 1.0625rem); }
+.schalterreihe .schalter { gap: .45rem; }
 .einkaufsliste .zutaten li:nth-child(odd of :not([hidden])) { background: color-mix(in srgb, var(--ton) 60%, var(--blatt)); }
-#rezepte li { padding: .75rem 0 1rem; }
+#rezepte li { padding: .25rem 0 1rem; }
 .zeile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .25rem; }
 .zeile a { min-width: 0; padding: .5rem 0; font-weight: 600; overflow-wrap: break-word; hyphens: auto; }
 .zeile + p { margin-bottom: .5rem; color: var(--leise); }
